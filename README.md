@@ -19,7 +19,7 @@ Each page shows when its information was last checked: directory pages give the 
 
 ## Source
 
-`source/` holds the three Word files of build 1211c (edition December 11, 2026): `Directory.docx`, `Basic Legal Concepts.docx` and `Resources for Native Nations.docx`. The site text comes only from these files. The few lines the site adds of its own (the AI note, the finder's lead-in, the home and About pages) are in `tools/build_site.py`.
+`source/` holds the three Word files of build 1211c (edition December 11, 2026): `Directory.docx`, `Basic Legal Concepts.docx` and `Resources for Native Nations.docx`. The site text comes only from these files. The few lines the site adds of its own (the AI note, the finder's lead-in, the opening paragraph of Resources for Native Nations and of the guide "Native Nations’ Sovereignty in U.S. Law", the home and About pages) are in `tools/build_site.py`.
 
 ## Building
 

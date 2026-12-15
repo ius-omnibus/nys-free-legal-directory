@@ -33,7 +33,25 @@ SITE_TEXT = {
                     "and a kind of problem: the county page, the directory sections to look in, in "
                     "the order the directory gives them, and the Basic Legal Concepts guides on that "
                     "problem. It does not decide anything about a person's situation.",
+    # Opening paragraphs written for the site (not in the Word files of build 1211c).
+    "rnn_opening": "This collection was made for Native people in and around New York, for their "
+                   "Nations, and for the lawyers and advocates who work alongside them. Several systems "
+                   "of law meet here: each Nation\u2019s own law, the law of the United States and the law "
+                   "of New York State. Finding help often means moving among all of them, and this "
+                   "collection is offered as a short first guide to that. Each Nation speaks for itself, "
+                   "and the collection tries to listen first. Where it sets systems of law side by side, "
+                   "the aim is only to show how they connect.",
+    "sovereignty_opening": "Native nations were governing themselves long before the United States or "
+                           "New York existed, and each nation has its own law and its own understanding "
+                           "of its sovereignty. This guide tells one part of that story: how U.S. and New "
+                           "York law have come to see Native nations. It is offered as a short introduction "
+                           "for anyone who lives or works where these systems of law meet. Each nation\u2019s "
+                           "own account is its own to give, and this guide is meant to sit beside those "
+                           "accounts as one more aid to finding the way.",
 }
+# Guide page that carries SITE_TEXT["sovereignty_opening"] above its summary.
+SOVEREIGNTY_GUIDE = "native-nations-sovereignty-in-u-s-law.html"
+OPENING_MARK = "<!--opening-->"
 
 DIR, BLC, RNN = "directory", "concepts", "native-nations"
 
@@ -776,6 +794,8 @@ def build(src: Path) -> None:
             h = link_quoted_titles(h, g["path"], guide_paths)
             h = link_section_refs(h, g["path"])
             h = keep_images(h, g["path"])
+            if g["path"].endswith("/" + SOVEREIGNTY_GUIDE):
+                h = f'<p class="opening">{html.escape(SITE_TEXT["sovereignty_opening"])}</p>' + h
             notes_soup = BeautifulSoup(notes_html, "lxml")
             autolink(notes_soup, notes_soup)
             notes_html = "".join(str(x) for x in (notes_soup.body or notes_soup).children)
@@ -854,12 +874,14 @@ def build(src: Path) -> None:
                 autolink(n, r_soup)
         h = html_of(body)
         if t == "Introduction":
-            h = cover(rgroups[0][1]) + h
+            h = cover(rgroups[0][1]) + OPENING_MARK + h
         h = fix_page_refs(h, path, rnn_resolver, guide_paths, missing)
         h = link_quoted_titles(h, path, guide_paths)
         h = link_named_refs(h, path, name_map)
         h = link_guide_mentions(h, path, guide_paths)
         h = keep_images(h, path)
+        if t == "Introduction":
+            h = h.replace(OPENING_MARK, f'<p>{html.escape(SITE_TEXT["rnn_opening"])}</p>', 1)
         site.add(Page(path=path, title="Resources for Native Nations" if t == "Introduction" else t,
                       body=h, part="native", side=nn_side,
                       crumbs=[] if t == "Introduction" else [{"label": "Resources for Native Nations", "href": f"{RNN}/index.html"}],

@@ -95,3 +95,4 @@ main a{overflow-wrap:anywhere}
   aside.side{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding-bottom:1rem}
 }
 .cover img{max-width:min(30rem,100%);height:auto;display:block;margin:1rem 0}
+.opening{border-left:.3rem solid var(--accent);padding:.1rem 0 .1rem 1rem;margin:0 0 1.5rem}
