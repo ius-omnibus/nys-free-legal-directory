@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }} · {{ site.short }}</title>
+<meta name="description" content="{{ page.description or site.description }}">
+<link rel="stylesheet" href="{{ root }}assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site"><div class="inner">
+  <a class="brand" href="{{ root }}index.html">{{ site.title }}</a>
+  <nav aria-label="Main">
+  {%- for item in site.nav %}
+    <a href="{{ root }}{{ item.href }}"{% if page.part == item.part %} aria-current="page"{% endif %}>{{ item.label }}</a>
+  {%- endfor %}
+  </nav>
+</div></header>
+<div class="wrap{% if page.side %} has-side{% endif %}">
+{%- if page.side %}
+<aside class="side" aria-label="{{ page.side.label }}">
+  <h2>{{ page.side.label }}</h2>
+  <ul>
+  {%- for s in page.side.links %}
+    <li{% if s.cls %} class="{{ s.cls }}"{% endif %}><a href="{{ root }}{{ s.href }}"{% if s.href == page.path %} aria-current="page"{% endif %}>{{ s.label }}</a></li>
+  {%- endfor %}
+  </ul>
+</aside>
+{%- endif %}
+<main id="main">
+{%- if page.crumbs %}
+<nav class="crumbs" aria-label="Breadcrumb"><ol>
+  {%- for c in page.crumbs %}<li>{% if c.href %}<a href="{{ root }}{{ c.href }}">{{ c.label }}</a>{% else %}{{ c.label }}{% endif %}</li>{% endfor %}
+</ol></nav>
+{%- endif %}
+<h1>{{ page.title }}</h1>
+{%- if page.checked %}
+<p class="checked">{{ page.checked }}</p>
+{%- endif %}
+{{ page.body }}
+</main>
+</div>
+<footer class="site"><div class="inner">
+  {%- for line in site.footer %}
+  <p>{{ line }}</p>
+  {%- endfor %}
+  <p>Edition {{ site.edition }}. Text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT. <a href="{{ root }}about.html">About this site</a>.</p>
+</div></footer>
+</body>
+</html>

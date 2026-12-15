@@ -1,0 +1,67 @@
+/* NYS Free Legal Help & Defense Funds Directory: site styles */
+:root{
+  --ink:#111;--paper:#fff;--muted:#333;--rule:#666;--accent:#0b3d91;--accent-ink:#fff;
+  --band:#eef2f8;--mark:#fff4c2;--max:46rem;
+}
+@media (prefers-color-scheme:dark){
+  :root{--ink:#f2f2f2;--paper:#111;--muted:#ddd;--rule:#aaa;--accent:#9cc3ff;--accent-ink:#000;--band:#1c2333;--mark:#4a3d00}
+}
+*{box-sizing:border-box}
+html{font-size:112.5%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6}
+a{color:var(--accent);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--paper);padding:.5rem;z-index:9}
+header.site{background:var(--accent);color:var(--accent-ink)}
+header.site .inner{max-width:72rem;margin:0 auto;padding:.75rem 1rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center}
+header.site a{color:var(--accent-ink);text-decoration:none;font-weight:600}
+header.site a.brand{font-size:1.15rem;margin-right:auto}
+header.site nav a{padding:.25rem 0;border-bottom:3px solid transparent}
+header.site nav a[aria-current=page]{border-bottom-color:var(--accent-ink)}
+header.site nav{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}
+.wrap{max-width:72rem;margin:0 auto;padding:1rem;display:grid;grid-template-columns:minmax(0,1fr);gap:2rem}
+@media (min-width:60rem){.wrap.has-side{grid-template-columns:16rem minmax(0,1fr)}}
+main{max-width:var(--max);min-width:0}
+aside.side{font-size:.92rem}
+aside.side h2{font-size:1rem;margin:.5rem 0}
+aside.side ul{list-style:none;padding:0;margin:0}
+aside.side li{margin:.2rem 0}
+aside.side a[aria-current=page]{font-weight:700;color:var(--ink)}
+nav.crumbs{font-size:.9rem;margin:.25rem 0 1rem}
+nav.crumbs ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.25rem}
+nav.crumbs li+li::before{content:"›";margin-right:.25rem;color:var(--muted)}
+h1{font-size:1.9rem;line-height:1.2;margin:.5rem 0 .75rem}
+h2{font-size:1.4rem;margin:2rem 0 .5rem;border-top:2px solid var(--rule);padding-top:.75rem}
+h3{font-size:1.15rem;margin:1.5rem 0 .4rem}
+h4{font-size:1rem;margin:1.2rem 0 .3rem}
+.checked{background:var(--band);border-left:6px solid var(--accent);padding:.6rem .9rem;margin:0 0 1.25rem}
+.entry{border:1px solid var(--rule);border-radius:6px;padding:.75rem 1rem;margin:.9rem 0}
+.entry p{margin:.2rem 0}
+.entry .name{font-weight:700;font-size:1.05rem}
+.entry .meta{font-size:.9rem;color:var(--muted);margin-top:.4rem}
+.see-also{font-style:italic}
+table{border-collapse:collapse;width:100%;margin:1rem 0}
+th,td{border:1px solid var(--rule);padding:.4rem .6rem;text-align:left;vertical-align:top}
+.notes{font-size:.92rem}
+.notes ol{padding-left:2.2rem}
+footer.site{border-top:2px solid var(--rule);margin-top:3rem}
+footer.site .inner{max-width:72rem;margin:0 auto;padding:1rem;font-size:.92rem}
+footer.site p{margin:.4rem 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:1rem 0}
+.card{border:2px solid var(--rule);border-radius:8px;padding:1rem}
+.card h2{border:0;margin:0 0 .4rem;padding:0;font-size:1.2rem}
+.grid-list{columns:14rem;column-gap:2rem;padding-left:1.2rem}
+form.finder{display:grid;gap:1rem;background:var(--band);padding:1rem;border-radius:8px}
+form.finder label{font-weight:700;display:block;margin-bottom:.25rem}
+form.finder select,form.finder input{font:inherit;padding:.45rem;width:100%;max-width:28rem;border:2px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink)}
+button{font:inherit;font-weight:700;padding:.5rem 1.1rem;border:0;border-radius:4px;background:var(--accent);color:var(--accent-ink);cursor:pointer;justify-self:start}
+#finder-results h2{font-size:1.2rem}
+mark{background:var(--mark);color:inherit}
+.search-hit{margin:.75rem 0}
+@media print{header.site,aside.side,footer.site nav,form.finder{display:none}}
+main img{max-width:100%;height:auto}
+main p > img[alt^="Map of New York State"]{max-width:22rem;display:block}
+.group-label{font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:.9rem;margin-top:2.5rem;color:var(--muted)}
+#finder-results{margin-top:1.5rem}
+#finder-results:focus{outline:none}
+aside.side li.l1{padding-left:1rem}aside.side li.l2{padding-left:2rem}aside.side li.l3{padding-left:3rem}
