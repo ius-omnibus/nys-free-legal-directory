@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <title>{{ page.title }} · {{ site.short }}</title>
 <meta name="description" content="{{ page.description or site.description }}">
 <link rel="stylesheet" href="{{ root }}assets/style.css">
@@ -18,16 +19,6 @@
   </nav>
 </div></header>
 <div class="wrap{% if page.side %} has-side{% endif %}">
-{%- if page.side %}
-<aside class="side" id="side" aria-label="{{ page.side.label }}">
-  <h2>{{ page.side.label }}</h2>
-  <ul>
-  {%- for s in page.side.links %}
-    <li{% if s.cls %} class="{{ s.cls }}"{% endif %}><a href="{{ root }}{{ s.href }}"{% if s.href == page.path %} aria-current="page"{% endif %}>{{ s.label }}</a></li>
-  {%- endfor %}
-  </ul>
-</aside>
-{%- endif %}
 <main id="main">
 {%- if page.crumbs %}
 <nav class="crumbs" aria-label="Breadcrumb"><ol>
@@ -43,6 +34,17 @@
 {%- endif %}
 {{ page.body }}
 </main>
+{%- if page.side %}
+<aside class="side" id="side" aria-label="{{ page.side.label }}">
+  <h2>{{ page.side.label }}</h2>
+  <ul>
+  {%- for s in page.side.links recursive %}
+    <li><a href="{{ root }}{{ s.href }}"{% if s.href == page.path %} aria-current="page"{% endif %}>{{ s.label }}</a>
+    {%- if s.children %}<ul>{{ loop(s.children) }}</ul>{% endif %}</li>
+  {%- endfor %}
+  </ul>
+</aside>
+{%- endif %}
 </div>
 <footer class="site"><div class="inner">
   {%- for line in site.footer %}

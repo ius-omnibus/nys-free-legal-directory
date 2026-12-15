@@ -56,13 +56,15 @@ def records(pages, repeated=frozenset()) -> dict:
                 if n.get("id"):  # the site gives ids only to the headings that divide a page
                     flush()
                     heading, anchor = _text(n), n["id"]
+                elif "courthouse" in (n.get("class") or []):
+                    buf.append(_text(n))
                 continue
             if {"see-also", "group-label", "page-note"} & set(n.get("class") or []):
                 continue
             if "entry" in (n.get("class") or []):
                 if (page.path, n.get("id", "")) in repeated:
                     continue
-                name = n.find("strong")
+                name = n.find(["h3", "h4", "h5", "h6"]) or n.find("strong")
                 add(pi, n.get("id", ""), _text(name).lstrip("▸ ") if name else page.title,
                     f"{page.title} · {heading}" if heading else page.title, _text(n), kind)
                 continue
@@ -76,8 +78,11 @@ def records(pages, repeated=frozenset()) -> dict:
                     add(pi, anchor, _text(name).rstrip(":") if name else heading, f"Common Forms · {heading}",
                         _text(li), "Common Forms")
                 continue
-            if n.name == "table" and "problems" in (n.get("class") or []):
-                for tb in n.find_all("tbody"):
+            table = n if n.name == "table" else n.find("table") if "table-scroll" in (n.get("class") or []) else None
+            if table is not None and "problems" in (table.get("class") or []):
+                for sr in table.select(".sr"):
+                    sr.decompose()
+                for tb in table.find_all("tbody"):
                     th = tb.find("th")
                     add(pi, tb.get("id", ""), _text(th), "Sections by Problem", _text(tb), kind)
                 continue

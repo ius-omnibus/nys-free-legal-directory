@@ -13,9 +13,16 @@ The repository is private while the site is being built.
 
 - **Search:** looks through the directory entries, the guides, the Glossary and Common Forms. It stands in for the book's Word Index, whose page numbers do not apply on the web. A place name also shows its county page.
 
-The pages follow the single-volume Directory: a county page lists the county's own programs and links to its area pages ("See also four resources under Central New York") instead of repeating them. The book's page references ("p. 22") are links.
+A county page follows its county file: the county's own programs and the regional ones that serve it are written out, and Statewide and National Services are linked ("See also three courts under Statewide"). The book's page references ("p. 22") are links.
 
 Each page shows when its information was last checked: directory pages give the range of the "Details checked" dates of their entries, and guide pages give their "Sources last accessed" line. Every page carries the book's own disclaimer (its author is not a lawyer, and it is not legal advice) and a note that AI research tools helped put it together.
+
+## Privacy and reading aids
+
+- What a reader types or chooses in the finder, the booklet and the search stays in the browser. It is kept after the `#` in the address, which a browser does not send to the server, and the pages ask browsers not to pass the address on to other sites (`referrer` set to `no-referrer`). The site sets no cookies and loads nothing from other sites.
+- Each entry's name is a heading, one level under its section. An entry marked with a triangle in the book is one level lower than the entry or courthouse line it belongs to.
+- Phone numbers are `tel:` links. A printed page uses light colours and shows the address of each outside link.
+- The finder, the booklet and the search report their results to screen readers in a status line.
 
 ## Source
 
@@ -41,7 +48,7 @@ The build prints any book reference it could not turn into a link. A new edition
 - `tools/search_index.py`: the records the search reads.
 - `tools/check_links.py`: the link check.
 - `tools/sitekit.py`: page model and writing.
-- `templates/page.html`, `assets/style.css`, `assets/finder.js`, `assets/booklet.js`, `assets/search.js`: the page frame, styles, finder, the cut-down booklet view of a directory page, and search.
+- `templates/page.html`, `assets/style.css`, `assets/finder.js`, `assets/booklet.js`, `assets/search.js`, `assets/home-search.js`: the page frame, styles, finder, the cut-down booklet view of a directory page, search, and the home page's search box.
 
 ## License
 

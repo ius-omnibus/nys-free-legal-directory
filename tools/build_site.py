@@ -15,7 +15,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-from bs4 import BeautifulSoup, Tag
+from PIL import Image
+from bs4 import BeautifulSoup, NavigableString, Tag
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from convert import (autolink, checked_dates, docx_to_soup, fmt_date, html_of,  # noqa: E402
@@ -264,6 +265,123 @@ def directory_book(docx: Path, media: Path) -> tuple[Book, dict]:
     return book, info
 
 
+# --------------------------------------------------------------------------- reading aids
+
+PHONE_RE = re.compile(r"(?<![\w(-])(?:\((\d{3})\) |1-(\d{3})-)(\d{3})-(\d{4})(?![\d-])")
+
+
+def link_phones(h: str) -> str:
+    """Make each ten-digit phone number a tel: link, so a phone can call it with one tap."""
+    def number(m):
+        digits = (m.group(1) or m.group(2)) + m.group(3) + m.group(4)
+        return f'<a href="tel:+1{digits}">{m.group(0)}</a>'
+
+    parts = re.split(r"(<a\b.*?</a>|<script\b.*?</script>|<[^>]+>)", h, flags=re.S)
+    return "".join(part if part.startswith("<") else PHONE_RE.sub(number, part) for part in parts)
+
+
+COURTHOUSE_RE = re.compile(r"<p>\s*<strong>Courthouse:.*?</strong>\s*</p>", re.S)
+
+
+def entry_headings(nodes: list, soup) -> list:
+    """Make each entry's name a heading under its section, so a screen reader can move from entry to entry.
+
+    An entry marked with a triangle belongs to the entry or the courthouse line above it; its heading
+    is one level lower.
+    """
+    level, parent = 2, False
+
+    def convert(box, lvl, has_parent=False):
+        first = box.find("p") if box.name == "div" else box
+        name = next((c for c in first.contents if not (isinstance(c, str) and not c.strip())), None)
+        if not (isinstance(name, Tag) and name.name == "strong"):
+            return box, False
+        sub = name.get_text().lstrip().startswith("▸")
+        head = soup.new_tag(f"h{min(lvl + (1 if sub and has_parent else 0), 6)}")
+        for c in list(name.contents):
+            head.append(c.extract())
+        if sub:
+            text = head.find(string=re.compile("▸"))
+            mark = soup.new_tag("span", attrs={"aria-hidden": "true"})
+            mark.string = "▸ "
+            text.replace_with(mark, NavigableString(str(text).lstrip().lstrip("▸").lstrip()))
+        name.extract()
+        while first.contents and ((isinstance(first.contents[0], str) and not first.contents[0].strip())
+                                  or (isinstance(first.contents[0], Tag) and first.contents[0].name == "br")):
+            first.contents[0].extract()
+        if box.name == "div":
+            first.replace_with(head) if not first.contents else first.insert_before(head)
+            return box, sub
+        new = soup.new_tag("div", attrs={k: box[k] for k in ("class", "id") if box.get(k)})
+        for sp in [c for c in box.contents if isinstance(c, Tag) and c.name == "span" and c.get("id") and not c.contents]:
+            new.append(sp.extract())
+        new.append(head)
+        for k in ("class", "id"):
+            if k in box.attrs:
+                del box[k]
+        if box.contents:
+            if box.parent is not None:
+                box.replace_with(new)
+            new.append(box)
+        elif box.parent is not None:
+            box.replace_with(new)
+        return new, sub
+
+    out = []
+    for n in nodes:
+        if isinstance(n, Tag):
+            if re.fullmatch(r"h[1-6]", n.name):
+                level, parent = int(n.name[1]), False
+            elif n.name == "p" and COURTHOUSE_RE.fullmatch(str(n).strip()):
+                # A courthouse line names the building; the courts marked with a triangle under it sit there.
+                head = soup.new_tag(f"h{min(level + 1, 6)}", attrs={"class": "courthouse"})
+                for c in list(n.strong.contents):
+                    head.append(c.extract())
+                if n.parent is not None:
+                    n.replace_with(head)
+                n, parent = head, True
+            elif "entry" in (n.get("class") or []):
+                n, sub = convert(n, level + 1, parent)
+                parent = True
+            else:
+                for box in n.select(".entry"):
+                    convert(box, level + 1)
+        out.append(n)
+    return out
+
+
+def nested_list(items: list, here: str) -> str:
+    """A nested list from (level, label, path) rows, so the levels are real and not only indents."""
+    root: list = []
+    stack = [(-1, root)]
+    for level, label, path in items:
+        node = (label, path, [])
+        while stack[-1][0] >= level:
+            stack.pop()
+        stack[-1][1].append(node)
+        stack.append((level, node[2]))
+
+    def render(nodes):
+        if not nodes:
+            return ""
+        return "<ul>" + "".join(f'<li><a href="{rel(here, path)}">{html.escape(label)}</a>{render(kids)}</li>'
+                                for label, path, kids in nodes) + "</ul>"
+    return render(root)
+
+
+def side_tree(items: list) -> list:
+    """(level, label, path) rows as nested {"href", "label", "children"} items for the side list."""
+    root: list = []
+    stack = [(-1, root)]
+    for level, label, path in items:
+        node = {"href": path, "label": label, "children": []}
+        while stack[-1][0] >= level:
+            stack.pop()
+        stack[-1][1].append(node)
+        stack.append((level, node["children"]))
+    return root
+
+
 # --------------------------------------------------------------------------- county files
 
 SEE_ALSO_FILE = re.compile(r"^See also (.+?) under (Statewide|National Services Available in NYS) in the "
@@ -446,6 +564,18 @@ def fix_page_refs(h: str, here: str, resolver, guide_paths: dict, missing: list)
             return f"“{m.group(1)}{m.group(2)}”"
         return f'“<a href="{url}">{m.group(1)}</a>{m.group(2)}”'
 
+    # "…National Services Available in NYS, right after the Statewide pages (p. 61)": the page number is the
+    # named page's, so the link goes on that name, not on the words next to the number.
+    if titles:
+        alt = "|".join(re.escape(html.escape(t, quote=False)) for t in sorted(set(titles.values()), key=len, reverse=True))
+
+        def earlier(m):
+            dest = resolver(m.group(3))
+            if not dest or "#" in dest or titles.get(dest) != html.unescape(m.group(1)):
+                return m.group(0)
+            return f'<a href="\x00{rel(here, dest)}">{m.group(1)}</a>{m.group(2)}'
+
+        h = re.sub(rf'(?<!\w)({alt})([^<>]{{1,80}}?) \(p\. <a href="#([\w-]+)">\d+</a>\)', earlier, h)
     h = PAGE_REF_QUOTED.sub(quoted, h)
     h = PAGE_REF_NAMED.sub(named, h)
     h = PAGE_REF_PHRASE.sub(named, h)
@@ -663,9 +793,9 @@ def link_note_refs(h: str, nums: set) -> str:
         if n not in nums:
             return m.group(0)
         if n in seen:  # a note cited twice: only the first place gets the id the note links back to
-            return f'<sup><a href="#n-{n}">{n}</a></sup>'
+            return f'<sup><a href="#n-{n}" aria-label="Note {n}">{n}</a></sup>'
         seen.add(n)
-        return f'<sup><a href="#n-{n}" id="r-{n}">{n}</a></sup>'
+        return f'<sup><a href="#n-{n}" id="r-{n}" aria-label="Note {n}">{n}</a></sup>'
     return re.sub(r"<sup>(\d+)</sup>", sub, h)
 
 
@@ -690,6 +820,7 @@ def build(src: Path) -> None:
 
     img_dir = OUT / "img"
     images: dict[str, str] = {}
+    sizes: dict[str, tuple] = {}
 
     def keep_images(h: str, here: str) -> str:
         def sub(m):
@@ -697,7 +828,11 @@ def build(src: Path) -> None:
             if not src_path.exists():
                 return m.group(0)
             name = images.setdefault(str(src_path), f"{len(images):03d}{src_path.suffix}")
-            return f'src="{rel(here, "img/" + name)}"'
+            if str(src_path) not in sizes:
+                with Image.open(src_path) as im:
+                    sizes[str(src_path)] = im.size
+            w, hgt = sizes[str(src_path)]
+            return f'src="{rel(here, "img/" + name)}" width="{w}" height="{hgt}"'
         h = re.sub(r'src="([^"]+)"', sub, h)
         return re.sub(r'\sstyle="width:[^"]*"', "", h)
 
@@ -771,24 +906,26 @@ def build(src: Path) -> None:
     name_map["Statewide"] = f"{DIR}/statewide.html"
     name_map["For All Native Nations (programs for every Native nation)"] = f"{RNN}/for-all-native-nations.html"
 
-    # side navigation for the Directory: the Contents tree
-    dir_side_links = [{"href": f"{DIR}/index.html", "label": "Directory contents"},
-                      {"href": f"{DIR}/users-guide.html", "label": "User’s Guide"}]
+    # side navigation for the Directory: the Contents tree, as nested lists
+    tree_rows = []  # (level, label, path), each page once
     parent_of = {}
     stack = []
     for level, label, anc in d["tree"]:
         path = resolver(anc)
-        if not path or not path.startswith(DIR + "/") or "#" in path:
+        if not path or not path.startswith(DIR + "/") or "#" in path or path == UG:
             continue
-        if any(x["href"] == path for x in dir_side_links):
+        if any(row[2] == path for row in tree_rows):
             continue
-        dir_side_links.append({"href": path, "label": label, "cls": f"l{min(level, 3)}" if level else ""})
+        tree_rows.append((level, label, path))
         while stack and stack[-1][0] >= level:
             stack.pop()
         parent_of[path] = [(lab, p) for _, lab, p in stack]
         stack.append((level, label, path))
-    dir_side_links.append({"href": f"{DIR}/places.html", "label": "Index of Places"})
-    dir_side = {"label": "Directory", "links": dir_side_links}
+    dir_side = {"label": "Directory",
+                "links": [{"href": f"{DIR}/index.html", "label": "Directory contents"},
+                          {"href": UG, "label": "User’s Guide"}]
+                         + side_tree(tree_rows)
+                         + [{"href": f"{DIR}/places.html", "label": "Index of Places"}]}
 
     def dir_crumbs(path):
         cr = [{"label": "Directory", "href": f"{DIR}/index.html"}]
@@ -805,7 +942,7 @@ def build(src: Path) -> None:
         cf = pg.get("county_file")
         if cf:
             body, soup = county_body(cf, pg["path"]), cf["soup"]
-        body = mark_entries(body, soup)
+        body = entry_headings(mark_entries(body, soup), soup)
         for n in body:
             if isinstance(n, Tag) and n.name in ("h2",):
                 code = section_code(n.get_text(" ").strip())
@@ -870,18 +1007,13 @@ def build(src: Path) -> None:
                   checked=edition_line))
 
     # Directory index: intro + tree
-    items = []
-    for level, label, anc in d["tree"]:
-        p = resolver(anc)
-        if p and "#" not in p:
-            items.append(f'<li class="lvl{level}" style="margin-left:{level * 1.25}rem">'
-                         f'<a href="{rel(DIR + "/index.html", p)}">{html.escape(label)}</a></li>')
+    contents = nested_list([(0, "User’s Guide", UG)] + tree_rows, f"{DIR}/index.html")
     intro = fix_page_refs(html_of(d["dir_intro"]), f"{DIR}/index.html", resolver, guide_paths, missing)
     body = (keep_images(cover(d["front"]), f"{DIR}/index.html") + intro + '<p><a href="users-guide.html">User’s Guide</a>: how the directory is arranged, '
             'its sections, and the Sections by Problem table. <a href="places.html">Index of Places</a>: '
             'every county, city, town and village, with its county page.</p>'
-            '<h2 id="contents">Statewide, national, area and county pages</h2><ul style="list-style:none;padding:0">'
-            + "\n".join(items) + "</ul>")
+            '<h2 id="contents">Statewide, national, area and county pages</h2>'
+            + contents.replace("<ul>", '<ul class="tree">', 1))
     site.add(Page(path=f"{DIR}/index.html", title="Directory", body=body, part="directory",
                   side=None, checked=edition_line))
 
@@ -990,7 +1122,7 @@ def build(src: Path) -> None:
         return rnn_anchor.get(a_id)
 
     for t, path, body in nn_pages:
-        body = mark_entries(body, r_soup)
+        body = entry_headings(mark_entries(body, r_soup), r_soup)
         for n in body:
             if isinstance(n, Tag):
                 if n.name in ("h2", "h3"):
@@ -1030,6 +1162,9 @@ def build(src: Path) -> None:
     site.add(Page(path="about.html", title="About this site", part="about",
                   body=about_page(), checked=edition_line))
 
+    for page in site.pages.values():
+        if page.part in ("directory", "concepts", "native"):
+            page.body = link_phones(page.body)
     search_data = search_records(site.pages.values(), repeated)
     site.write()
     import json as _json2
@@ -1092,7 +1227,7 @@ def problems_table(ug_nodes, problems, here, section_labels):
         for i, p in enumerate(problems):
             rows.append(f'<tbody id="problem-{i + 1}"><tr><th scope="row">{html.escape(p["label"])}</th>{cells(p["sections"])}</tr>')
             for alt in p["alt"]:
-                rows.append(f'<tr class="alt"><td class="or">or</td>{cells(alt)}</tr>')
+                rows.append(f'<tr class="alt"><th scope="row" class="or"><span class="sr">{html.escape(p["label"])}: </span>or</th>{cells(alt)}</tr>')
             if p["guides"]:
                 links = "; ".join(
                     (f'<a href="{rel(here, g["href"])}"><em>{html.escape(g["title"])}</em></a>' if g["href"]
@@ -1101,7 +1236,9 @@ def problems_table(ug_nodes, problems, here, section_labels):
                 rows.append(f'<tr class="read"><td colspan="4">{note}Read in Basic Legal Concepts: {links}.</td></tr>')
             rows.append("</tbody>")
         rows.append("</table>")
-        out.append(BeautifulSoup("".join(rows), "lxml").table)
+        box = ('<div class="table-scroll" role="region" aria-label="Sections by Problem table" tabindex="0">'
+               + "".join(rows) + "</div>")
+        out.append(BeautifulSoup(box, "lxml").div)
         placed = True
     return out
 
@@ -1204,7 +1341,8 @@ def finder_page() -> str:
   <input id="place" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="place-list"
          autocomplete="off" placeholder="For example: Cortland, or Brooklyn">
   <div id="place-list" class="picklist" role="listbox" aria-label="Places"></div>
-  <ul id="place-chosen" class="chosen" aria-live="polite" aria-label="Places chosen"></ul>
+  <ul id="place-chosen" class="chosen" aria-label="Places chosen"></ul>
+  <p id="place-status" class="sr" role="status"></p>
 </section>
 <section class="step" aria-labelledby="step-problem">
   <h2 id="step-problem">2. What the problem is about</h2>
@@ -1220,7 +1358,8 @@ def finder_page() -> str:
   <div id="kinds" role="group" aria-labelledby="step-kinds"></div>
 </section>
 </div>
-<div id="finder-results" aria-live="polite"></div>
+<p id="finder-status" class="sr" role="status"></p>
+<div id="finder-results"></div>
 <noscript><p>The finder needs JavaScript. The <a href="directory/index.html">Directory contents</a> and the
 <a href="directory/users-guide.html#sections-by-problem">Sections by Problem</a> table lead to the same pages.</p></noscript>
 <script src="assets/finder-data.js"></script>
@@ -1242,7 +1381,7 @@ def search_page() -> str:
     return """
 <p>The search looks through the directory entries, the guides, the Glossary and Common Forms for the words typed.
 Words inside quotation marks are matched as a phrase. A county, city, town or village name also shows its county page.</p>
-<form class="finder" id="search" role="search">
+<form class="finder step" id="search" role="search">
   <div><label for="q">Words to search for</label>
   <input id="q" type="search" autocomplete="off"></div>
   <div><label for="scope">Search in</label>
@@ -1251,12 +1390,12 @@ Words inside quotation marks are matched as a phrase. A county, city, town or vi
   <option>Resources for Native Nations</option></select></div>
   <button type="submit">Search</button>
 </form>
-<div id="search-results" aria-live="polite"></div>
+<p id="search-status" role="status"></p>
+<div id="search-results"></div>
 <noscript><p>The search needs JavaScript. The <a href="directory/index.html">Directory contents</a>, the
 <a href="concepts/index.html">Basic Legal Concepts volumes</a> and the <a href="concepts/glossary.html">Glossary</a>
 lead to the same pages.</p></noscript>
 <script src="assets/finder-data.js"></script>
-<script src="assets/search-data.js"></script>
 <script src="assets/search.js"></script>
 """
 
@@ -1266,10 +1405,11 @@ def home_page(d, b) -> str:
     return f"""
 <p>Free legal help, court help and funds that pay for a lawyer, bail or other costs, for every county
 of New York State, with plain-language guides to the law. Edition {html.escape(SITE['edition'])}.</p>
-<form class="home-search" action="search.html" method="get" role="search">
+<form class="home-search" id="home-search" action="search.html" role="search">
   <label for="hq">Search the directory and guides</label>
-  <div class="row"><input id="hq" name="q" type="search" autocomplete="off"><button type="submit">Search</button></div>
+  <div class="row"><input id="hq" type="search" autocomplete="off"><button type="submit">Search</button></div>
 </form>
+<script src="assets/home-search.js"></script>
 <div class="cards">
  <div class="card"><h2><a href="finder.html">Find pages by place and problem</a></h2>
   <p>A county, city, town or village, and a kind of problem, lead to the county page, the sections to look in and the guides on that problem.</p></div>

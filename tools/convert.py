@@ -94,10 +94,10 @@ def autolink(soup_fragment: Tag | BeautifulSoup, soup: BeautifulSoup) -> None:
             parts.append(s[pos:m.start()])
             url, www, email = m.group(1), m.group(2), m.group(3)
             if url:
-                a = soup.new_tag("a", href=url)
+                a = soup.new_tag("a", href=url, attrs={"class": "url"})  # the text is the address
                 a.string = url
             elif www:
-                a = soup.new_tag("a", href="https://" + www)
+                a = soup.new_tag("a", href="https://" + www, attrs={"class": "url"})
                 a.string = www
             else:
                 a = soup.new_tag("a", href="mailto:" + email)

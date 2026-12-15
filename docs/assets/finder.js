@@ -6,6 +6,10 @@
   var $ = function(id){ return document.getElementById(id); };
   var placeIn = $('place'), list = $('place-list'), chosen = $('place-chosen');
   var topicsEl = $('topics'), wordIn = $('word'), probsEl = $('problems'), kindsEl = $('kinds'), out = $('finder-results');
+  var placeStatus = $('place-status'), resultStatus = $('finder-status'), timers = {};
+  /* One short line for a screen reader, once the typing or ticking pauses. */
+  function say(node, text, wait){ clearTimeout(timers[node.id]); timers[node.id] = setTimeout(function(){ node.textContent = text; }, wait || 0); }
+  function count(n, one, many){ return n + ' ' + (n === 1 ? one : many); }
   var KIND_HEAD = {county:'Counties', city:'Cities', town:'Towns', village:'Villages', place:'Other places'};
   var KIND_WORD = {city:'city', town:'town', village:'village', place:'place'};
   var ORDER = ['county','city','town','village','place'], MAX = 40;
@@ -55,6 +59,7 @@
       list.appendChild(grp);
     });
     if(!any) list.appendChild(el('div', {'class':'pick-more'}, 'No county, city, town or village in the list starts with these letters.'));
+    if(q) say(placeStatus, any ? count(options.length, 'place matches.', 'places match.') : 'No place matches.', 700);
   }
   function setActive(i){
     if(active >= 0 && options[active]) options[active].setAttribute('aria-selected', 'false');
@@ -78,12 +83,13 @@
     if(!state.places.some(function(x){ return same(x, p); })) state.places.push(p);
     placeIn.value = '';
     renderChosen();
-    if(!quiet){ renderPlaces(); render(); }
+    if(!quiet){ renderPlaces(); render(); say(placeStatus, 'Added ' + placeText(p) + '. ' + count(state.places.length, 'place chosen.', 'places chosen.')); }
   }
   chosen.addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('button') : null; if(!b) return;
-    state.places.splice(+b.getAttribute('data-i'), 1);
-    renderChosen(); render(); placeIn.focus();
+    var gone = state.places.splice(+b.getAttribute('data-i'), 1)[0];
+    renderChosen(); renderPlaces(); render(); placeIn.focus();
+    say(placeStatus, 'Removed ' + placeText(gone) + '. ' + count(state.places.length, 'place chosen.', 'places chosen.'));
   });
   placeIn.addEventListener('input', renderPlaces);
   placeIn.addEventListener('keydown', function(e){
@@ -187,8 +193,8 @@
     var place = counties.length > 0;
     var probs = state.probs.map(function(i){ return D.problems[i]; });
     var q = query(), qs = q.toString();
-    history.replaceState(null, '', qs ? '?' + qs : location.pathname);
-    if(!place && !probs.length){ out.appendChild(el('p', {}, 'No place or problem is chosen yet.')); return; }
+    history.replaceState(null, '', location.pathname + (qs ? '#' + qs : ''));
+    if(!place && !probs.length){ out.appendChild(el('p', {}, 'No place or problem is chosen yet.')); say(resultStatus, '', 0); return; }
     out.appendChild(el('h2', {}, 'Pages for these choices'));
     if(place) out.appendChild(el('p', {}, state.places.map(placeLine).join(' ')));
     if(!probs.length){
@@ -196,6 +202,7 @@
       counties.forEach(function(name){ var li0 = el('li'); li0.appendChild(link(D.counties[name].href, name + ': the whole county page')); ul0.appendChild(li0); });
       out.appendChild(ul0);
       out.appendChild(el('p', {}, 'With a problem chosen as well, the finder cuts each county page down to the sections for that problem and lists the guides.'));
+      say(resultStatus, 'Results updated: ' + count(counties.length, 'county page.', 'county pages.'), 900);
       return;
     }
     var union = [], rnn = false, guides = [], seenG = {};
@@ -205,12 +212,14 @@
       });
       p.guides.forEach(function(g){ if(!seenG[g.href]){ seenG[g.href] = 1; guides.push(g); } });
     });
+    var pages = 0;
     function part(page, name, note){
       var have = union.filter(function(code){ return page.sections.indexOf(code) >= 0; });
       var li = el('li');
       if(!have.length){ li.appendChild(document.createTextNode(name + ': no entries in these sections.')); return li; }
       var u = new URLSearchParams(qs); u.set('s', union.join(','));
-      li.appendChild(link(page.href + '?' + u.toString(), name + ', cut down to ' + (have.length === 1 ? 'Section ' : 'Sections ') + listOf(have)));
+      pages++;
+      li.appendChild(link(page.href + '#' + u.toString(), name + ', cut down to ' + (have.length === 1 ? 'Section ' : 'Sections ') + listOf(have)));
       if(note) li.appendChild(document.createTextNode(' ' + note));
       return li;
     }
@@ -229,6 +238,8 @@
       lg.appendChild(ug); ol.appendChild(lg);
     }
     out.appendChild(ol);
+    if(pages > 1) out.appendChild(el('p', {}, 'Each of these ' + pages + ' pages prints on its own.'));
+    say(resultStatus, 'Results updated: ' + count(pages, 'booklet page', 'booklet pages') + ' and ' + count(guides.length, 'guide.', 'guides.'), 900);
     if(!place) out.appendChild(el('p', {}, 'With a place chosen as well, the booklet starts with that county’s page.'));
     if(!union.length && !rnn) out.appendChild(el('p', {}, 'No section is left with these kinds of help unchecked.'));
 
@@ -260,7 +271,7 @@
 
   /* ---- start, with any choices carried in the address ---- */
   (function(){
-    var q = new URLSearchParams(location.search), pks = q.getAll('pk'), pcs = q.getAll('pc');
+    var q = new URLSearchParams(location.hash.length > 1 ? location.hash.slice(1) : location.search), pks = q.getAll('pk'), pcs = q.getAll('pc');
     q.getAll('place').forEach(function(name, k){
       var n = norm(name), pk = pks[k], pc = pcs[k], hit = null;
       D.places.forEach(function(p){ if(!hit && norm(p.name) === n && (!pk || p.kind === pk) && (!pc || p.county === pc)) hit = p; });

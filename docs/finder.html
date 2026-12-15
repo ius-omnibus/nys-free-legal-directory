@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <title>Find pages by place and problem · NYS Free Legal Help Directory</title>
 <meta name="description" content="Free legal help, court help and defense funds in New York State, county by county, with plain-language guides to the law.">
 <link rel="stylesheet" href="assets/style.css">
@@ -34,7 +35,8 @@
   <input id="place" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="place-list"
          autocomplete="off" placeholder="For example: Cortland, or Brooklyn">
   <div id="place-list" class="picklist" role="listbox" aria-label="Places"></div>
-  <ul id="place-chosen" class="chosen" aria-live="polite" aria-label="Places chosen"></ul>
+  <ul id="place-chosen" class="chosen" aria-label="Places chosen"></ul>
+  <p id="place-status" class="sr" role="status"></p>
 </section>
 <section class="step" aria-labelledby="step-problem">
   <h2 id="step-problem">2. What the problem is about</h2>
@@ -50,7 +52,8 @@
   <div id="kinds" role="group" aria-labelledby="step-kinds"></div>
 </section>
 </div>
-<div id="finder-results" aria-live="polite"></div>
+<p id="finder-status" class="sr" role="status"></p>
+<div id="finder-results"></div>
 <noscript><p>The finder needs JavaScript. The <a href="directory/index.html">Directory contents</a> and the
 <a href="directory/users-guide.html#sections-by-problem">Sections by Problem</a> table lead to the same pages.</p></noscript>
 <script src="assets/finder-data.js"></script>
