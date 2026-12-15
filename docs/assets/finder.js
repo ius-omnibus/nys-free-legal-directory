@@ -10,7 +10,7 @@
   var data;
   function el(tag, attrs, text){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text)e.textContent=text;return e;}
   function link(href,label){var li=el('li');li.appendChild(el('a',{href:root+href},label));return li;}
-  fetch(root+'assets/finder-data.json').then(function(r){return r.json();}).then(function(d){
+  (function(d){
     data=d;
     d.places.forEach(function(p){list.appendChild(el('option',{value:p.label}));});
     d.problems.forEach(function(p,i){issueIn.appendChild(el('option',{value:String(i)},p.label));});
@@ -18,7 +18,7 @@
     if(q.get('place'))placeIn.value=q.get('place');
     if(q.get('issue'))issueIn.value=q.get('issue');
     if(q.get('place')||q.get('issue'))show();
-  });
+  })(window.FINDER_DATA);
   function findPlace(v){
     v=(v||'').trim().toLowerCase(); if(!v) return null;
     var hit=null;
@@ -40,7 +40,7 @@
     if(place){
       out.appendChild(el('h3',{},place.county));
       var ul=el('ul');ul.appendChild(link(c.href,place.county+': the county page'));
-      if(place.kind!=='county') ul.appendChild(el('li',{},place.name+' is in '+place.county+'.'));
+      if(place.kind!=='county' && place.county.indexOf(place.name)!==0) ul.appendChild(el('li',{},place.name+' is in '+place.county+'.'));
       out.appendChild(ul);
       out.appendChild(el('p',{},'For help with a court case, the directory uses the page for the county where the court is, which may not be the county where the person lives.'));
     }

@@ -703,7 +703,9 @@ def build(src: Path) -> None:
                   body=about_page(), checked=edition_line))
 
     site.write()
-    site.write_json("assets/finder-data.json", finder_data)
+    import json as _json
+    (OUT / "assets" / "finder-data.js").write_text(
+        "window.FINDER_DATA = " + _json.dumps(finder_data, ensure_ascii=False) + ";\n", encoding="utf-8")
     img_dir.mkdir(parents=True, exist_ok=True)
     for srcp, name in images.items():
         shutil.copy(srcp, img_dir / name)
@@ -790,6 +792,7 @@ def finder_page() -> str:
 <div id="finder-results" aria-live="polite"></div>
 <noscript><p>The finder needs JavaScript. The <a href="directory/index.html">Directory contents</a> and the
 <a href="directory/users-guide.html#sections-by-problem">Sections by Problem</a> table lead to the same pages.</p></noscript>
+<script src="assets/finder-data.js"></script>
 <script src="assets/finder.js"></script>
 """
 
