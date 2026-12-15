@@ -60,8 +60,38 @@ mark{background:var(--mark);color:inherit}
 .search-hit{margin:.75rem 0}
 @media print{header.site,aside.side,footer.site nav,form.finder{display:none}}
 main img{max-width:100%;height:auto}
-main p > img[alt^="Map of New York State"]{max-width:22rem;display:block}
+main p > img[alt^="Map of New York State"]{max-width:min(22rem,100%);display:block}
 .group-label{font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:.9rem;margin-top:2.5rem;color:var(--muted)}
 #finder-results{margin-top:1.5rem}
 #finder-results:focus{outline:none}
 aside.side li.l1{padding-left:1rem}aside.side li.l2{padding-left:2rem}aside.side li.l3{padding-left:3rem}
+table.problems{font-size:.95rem}
+table.problems th[scope=row]{width:40%}
+table.problems tr.alt td.or{text-align:right;font-style:italic;border-left:0}
+table.problems tr.read td{background:var(--band)}
+table.problems tbody{border-top:3px solid var(--rule)}
+.notes a.back{text-decoration:none;margin-left:.25rem}
+sup a{text-decoration:none;padding:0 .1em}
+:target{scroll-margin-top:1rem;background:var(--mark)}
+ol.results{list-style:none;padding:0}
+.search-hit{margin:1rem 0;padding-bottom:.75rem;border-bottom:1px solid var(--rule)}
+.search-hit a{font-weight:700;font-size:1.05rem}
+.search-hit .where{font-size:.88rem;color:var(--muted)}
+.search-hit .snip{margin-top:.2rem}
+form.home-search{margin:1rem 0 1.5rem}
+form.home-search label{font-weight:700;display:block;margin-bottom:.25rem}
+form.home-search .row{display:flex;gap:.5rem;flex-wrap:wrap}
+form.home-search input{font:inherit;padding:.5rem;flex:1 1 16rem;max-width:30rem;border:2px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink)}
+main a{overflow-wrap:anywhere}
+.to-side{display:none;font-size:.92rem}
+@media (max-width:59.99rem){
+  .wrap.has-side aside.side{order:2;border-top:2px solid var(--rule);padding-top:1rem}
+  .wrap.has-side main{order:1}
+  .to-side{display:block}
+  main table{display:block;overflow-x:auto}
+  h1{font-size:1.6rem}
+}
+@media (min-width:60rem){
+  aside.side{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding-bottom:1rem}
+}
+.cover img{max-width:min(30rem,100%);height:auto;display:block;margin:1rem 0}

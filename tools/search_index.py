@@ -1,0 +1,84 @@
+"""Make the records the site search reads: one per directory entry, guide part, Glossary word and form."""
+from __future__ import annotations
+
+import re
+
+from bs4 import BeautifulSoup, Tag
+
+KINDS = {"directory": "Directory", "concepts": "Basic Legal Concepts", "native": "Resources for Native Nations"}
+
+
+def _text(node) -> str:
+    if isinstance(node, Tag):
+        for sup in node.find_all("sup"):
+            sup.decompose()
+        t = node.get_text(" ")
+    else:
+        t = str(node)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def records(pages) -> dict:
+    page_list, recs = [], []
+
+    def add(pi, anchor, title, heading, text, kind):
+        recs.append([pi, anchor, title, heading, text, kind])
+
+    for page in pages:
+        if page.part not in KINDS or page.path.endswith(("places.html", "/index.html")):
+            continue
+        pi = len(page_list)
+        page_list.append([page.path, page.title])
+        soup = BeautifulSoup(page.body, "lxml")
+        body = soup.body
+        if body is None:
+            continue
+        for sec in body.select("section.notes"):
+            sec.decompose()
+        kind = KINDS[page.part]
+        is_glossary = page.path.endswith("glossary.html")
+        is_forms = page.path.endswith("common-forms.html")
+        heading, anchor, buf = "", "", []
+
+        def flush():
+            nonlocal buf
+            text = " ".join(t for t in buf if t)
+            if text:
+                add(pi, anchor, page.title if not heading else heading, page.title if heading else "", text, kind)
+            buf = []
+
+        for n in body.children:
+            if not isinstance(n, Tag):
+                continue
+            if n.name in ("h2", "h3", "h4"):
+                if n.get("id"):  # the site gives ids only to the headings that divide a page
+                    flush()
+                    heading, anchor = _text(n), n["id"]
+                continue
+            if "see-also" in (n.get("class") or []) or "group-label" in (n.get("class") or []):
+                continue
+            if "entry" in (n.get("class") or []):
+                name = n.find("strong")
+                add(pi, n.get("id", ""), _text(name).lstrip("▸ ") if name else page.title,
+                    f"{page.title} · {heading}" if heading else page.title, _text(n), kind)
+                continue
+            if is_glossary and n.name == "p" and n.get("id", "").startswith("g-"):
+                term = n.find("strong")
+                add(pi, n["id"], _text(term).rstrip(":"), heading, _text(n), "Glossary")
+                continue
+            if is_forms and n.name == "ul":
+                for li in n.find_all("li", recursive=False):
+                    name = li.find("strong")
+                    add(pi, anchor, _text(name).rstrip(":") if name else heading, f"Common Forms · {heading}",
+                        _text(li), "Common Forms")
+                continue
+            if n.name == "table" and "problems" in (n.get("class") or []):
+                for tb in n.find_all("tbody"):
+                    th = tb.find("th")
+                    add(pi, tb.get("id", ""), _text(th), "Sections by Problem", _text(tb), kind)
+                continue
+            if n.name == "p" and n.find("img") and not _text(n):
+                continue
+            buf.append(_text(n))
+        flush()
+    return {"pages": page_list, "recs": recs}

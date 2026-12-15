@@ -35,7 +35,7 @@
       out.appendChild(link('directory/index.html','Directory: all counties'));
       return;
     }
-    var h=el('h2',{},'Pages to read');out.appendChild(h);
+    var h=el('h2',{},'Pages found');out.appendChild(h);
     var c=place?data.counties[place.county]:null;
     if(place){
       out.appendChild(el('h3',{},place.county));
@@ -45,6 +45,7 @@
       out.appendChild(el('p',{},'For help with a court case, the directory uses the page for the county where the court is, which may not be the county where the person lives.'));
     }
     function sectionItem(code){
+      if(code==='RNN'){ var r=el('li'); r.appendChild(el('a',{href:root+'native-nations/index.html'},'Resources for Native Nations')); return r; }
       var s=data.sections[code]; if(!s) return null;
       var li=el('li'); li.appendChild(el('strong',{},code+' '+s.label+': '));
       var any=false;
@@ -73,7 +74,7 @@
     } else if(place){
       out.appendChild(el('p',{},'With a problem picked as well, the finder lists the sections to look in.'));
     }
-    if(!place && !prob) out.appendChild(el('p',{},'Pick a place, an issue, or both.'));
+    if(!place && !prob) out.appendChild(el('p',{},'No place or problem is chosen yet.'));
     out.setAttribute('tabindex','-1'); out.focus();
     var q=new URLSearchParams();if(placeIn.value.trim())q.set('place',placeIn.value.trim());if(issueIn.value!=='')q.set('issue',issueIn.value);
     history.replaceState(null,'','?'+q.toString());

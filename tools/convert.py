@@ -44,7 +44,10 @@ def docx_to_soup(docx: Path, media_dir: Path) -> BeautifulSoup:
         check=True, capture_output=True, text=True,
     ).stdout
     html = html.replace("&nbsp;", " ").replace("&#8203;", "").replace("&#173;", "").replace("&shy;", "")
-    return BeautifulSoup(clean_text(html), "lxml")
+    soup = BeautifulSoup(clean_text(html), "lxml")
+    for sp in soup.select("span.anchor"):  # the book's bookmarks; the site makes its own ids
+        sp.decompose()
+    return soup
 
 
 def split_by(nodes, tag: str):

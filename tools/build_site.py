@@ -20,12 +20,15 @@ from bs4 import BeautifulSoup, Tag
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from convert import (autolink, checked_dates, docx_to_soup, fmt_date, html_of,  # noqa: E402
                      split_by, top_nodes)
+from search_index import records as search_records  # noqa: E402
 from sitekit import OUT, REPO, SITE, Page, Site, slugify  # noqa: E402
 
 SITE_TEXT = {
     "ai_note": "Research tools that use artificial intelligence (AI) helped find and check the "
                "information in this directory and its guides. Each directory entry gives the date "
                "its details were last checked, and each guide names its sources in its notes.",
+    "nnl_copy": "On this site, the copy of this volume in Resources for Native Nations is the same set of "
+                "pages as in Basic Legal Concepts:",
     "finder_intro": "The finder points to the pages of this directory for a place in New York State "
                     "and a kind of problem: the county page, the directory sections to look in, in "
                     "the order the directory gives them, and the Basic Legal Concepts guides on that "
@@ -82,21 +85,38 @@ class Book:
 ENTRY_REF_RE = re.compile(r"Ref\. ((?:[A-Z]+-\d+[a-z]?)(?:; [A-Z]+-\d+[a-z]?)*)")
 
 
-def mark_entries(nodes, soup) -> None:
-    """Give each directory entry a box and an id per reference number."""
+def mark_entries(nodes, soup) -> list:
+    """Give each directory entry a box and an id per reference number. Returns the new node list."""
+    def starts_with_name(p):
+        first = next((c for c in p.contents if not (isinstance(c, str) and not c.strip())), None)
+        return isinstance(first, Tag) and first.name == "strong"
+
+    out = []
     for n in nodes:
         if not isinstance(n, Tag):
+            out.append(n)
             continue
         for p in ([n] if n.name == "p" else n.find_all("p")):
             m = ENTRY_REF_RE.search(p.get_text())
             if not m:
                 continue
-            p["class"] = p.get("class", []) + ["entry"]
             refs = m.group(1).split("; ")
-            p["id"] = "e" + refs[0].replace("-", "")
+            box = p
+            prev = out[-1] if out else None
+            if (p is n and not starts_with_name(p) and isinstance(prev, Tag) and prev.name == "p"
+                    and starts_with_name(prev) and not ENTRY_REF_RE.search(prev.get_text())):
+                # The name is in its own paragraph: put both in one box.
+                box = soup.new_tag("div")
+                out.pop()
+                box.append(prev.extract())
+                box.append(p.extract())
+                n = box
+            box["class"] = box.get("class", []) + ["entry"]
+            box["id"] = "e" + refs[0].replace("-", "")
             for extra in refs[1:]:
-                span = soup.new_tag("span", id="e" + extra.replace("-", ""))
-                p.insert(0, span)
+                box.insert(0, soup.new_tag("span", id="e" + extra.replace("-", "")))
+        out.append(n)
+    return out
 
 
 def directory_book(docx: Path, media: Path) -> tuple[Book, dict]:
@@ -223,6 +243,7 @@ PAGE_REF_NAMED = re.compile(
     r"([A-Z0-9][\w’'.&–\- ]*?(?: \([^()<]*\))?) \(p\. <a href=\"#([\w-]+)\">\d+</a>\)")
 PAGE_REF_PHRASE = re.compile(
     r"((?:Section \d\.\d(?: \([^()<]*\))?)|(?:the User’s Guide)|(?:[A-Z](?:(?!\. )[\w’'.&– ])*?\([^()<]*\))),? p\. <a href=\"#([\w-]+)\">\d+</a>")
+PAGE_REF_QUOTED = re.compile(r"“([^”<]+?)(,?)” \(p\. <a href=\"#([\w-]+)\">\d+</a>\)")
 PAGE_REF_COMMA = re.compile(
     r"([A-Z][\w’'.&– ]*?(?: \([^()<]*\))?), p\. <a href=\"#([\w-]+)\">\d+</a>")
 PAGE_REF_UNDER = re.compile(r"under ([^,<>]+?), p\. <a href=\"#([\w-]+)\">\d+</a>")
@@ -234,14 +255,26 @@ QUOTED_TITLE = re.compile(r"“([^”<]{4,90}?)(,?)”")
 def resolve_anchor(a_id: str, anchors: dict, entries: dict, county_by_code: dict, area_by_code: dict) -> str | None:
     if a_id in anchors:
         return anchors[a_id]
-    m = re.match(r"^e([A-Z]+\d+[a-z]?)(.*)$", a_id)
+    m = re.match(r"^e([A-Z]+\d+)(.*)$", a_id)
     if m:
-        ref, code = m.groups()
-        page = area_by_code.get(code) or county_by_code.get(code)
-        if page is None:
+        ref, rest = m.groups()
+        page = None
+        if rest in area_by_code:
+            page = area_by_code[rest]
+        elif rest.startswith("c") and rest[1:] in county_by_code:
+            page = county_by_code[rest[1:]]
+        elif rest[:1].islower():  # a reference number with a letter, such as ORG-0001a
+            ref, rest = ref + rest[0], rest[1:]
+            if rest in area_by_code:
+                page = area_by_code[rest]
+            elif rest.startswith("c") and rest[1:] in county_by_code:
+                page = county_by_code[rest[1:]]
+        if page is None and not rest:
             pages = entries.get(ref, [])
             page = pages[0] if pages else None
-        return f"{page}#e{ref}" if page else None
+        if page and page in entries.get(ref, []):
+            return f"{page}#e{ref}"
+        return page
     m = re.match(r"^s(\d)(\d)c(\w+)$", a_id)
     if m:
         page = county_by_code.get(m.group(3))
@@ -264,18 +297,22 @@ def fix_page_refs(h: str, here: str, resolver, guide_paths: dict, missing: list)
         if t is None:
             missing.append((here, a_id))
             return None
-        return rel(here, t)
+        return "\x00" + rel(here, t)  # marked as done, so the last pass leaves it alone
 
     def named(m):
         url = target(m.group(2))
         if url is None:
             return m.group(1)
         name = m.group(1)
+        lead = ""
+        for pre in ("See ", "see "):
+            if name.startswith(pre):
+                lead, name = pre, name[len(pre):]
         dest = resolver(m.group(2)) or ""
         dest_title = titles.get(dest.partition("#")[0], "") if "#" not in dest else ""
         if dest_title and " " not in name.strip() and name.strip().lower() not in dest_title.lower():
-            return f'{name} (<a href="{url}">{dest_title}</a>)'
-        return f'<a href="{url}">{name}</a>'
+            return f'{lead}{name} (<a href="{url}">{dest_title}</a>)'
+        return f'{lead}<a href="{url}">{name}</a>'
 
     def under(m):
         url = target(m.group(2))
@@ -284,8 +321,15 @@ def fix_page_refs(h: str, here: str, resolver, guide_paths: dict, missing: list)
     def left(m):
         url = target(m.group(2))
         lead = m.group(1) or ""
-        return f'{lead}(<a href="{url}">go to it</a>)' if url is not None else ""
+        return f'{lead}(<a href="{url}">link</a>)' if url is not None else ""
 
+    def quoted(m):
+        url = target(m.group(3))
+        if url is None:
+            return f"“{m.group(1)}{m.group(2)}”"
+        return f'“<a href="{url}">{m.group(1)}</a>{m.group(2)}”'
+
+    h = PAGE_REF_QUOTED.sub(quoted, h)
     h = PAGE_REF_NAMED.sub(named, h)
     h = PAGE_REF_PHRASE.sub(named, h)
     h = PAGE_REF_UNDER.sub(under, h)
@@ -301,11 +345,13 @@ def fix_page_refs(h: str, here: str, resolver, guide_paths: dict, missing: list)
     h = BLC_REF.sub(blc, h)
     # Any other internal link to the old book anchors.
     def other(m):
+        if re.match(r"^s-\d-\d$", m.group(1)):  # the site's own section anchors
+            return m.group(0)
         url = target(m.group(1))
         return f'href="{url}"' if url is not None else 'href="#"'
 
-    h = re.sub(r'href="#([\w-]+)"', lambda m: other(m) if not m.group(1).startswith(("n-", "s-")) else m.group(0), h)
-    return h
+    h = re.sub(r'href="#([\w-]+)"', other, h)
+    return h.replace("\x00", "")
 
 
 def link_named_refs(h: str, here: str, name_map: dict) -> str:
@@ -318,11 +364,87 @@ def link_named_refs(h: str, here: str, name_map: dict) -> str:
     def paren(m):
         return f'<a href="{rel(here, name_map[m.group(1)])}">{m.group(1)}</a>'
 
-    h = re.sub(rf"(?<![\w>])({alt}) \(pp?\. \d+(?:–\d+)?\)", paren, h)
-    h = re.sub(rf"(?<![\w>])({alt}), pp?\. \d+(?:–\d+)?", paren, h)
+    h = re.sub(rf"(?<!\w)({alt}) \(pp?\. \d+(?:–\d+)?\)", paren, h)
+    h = re.sub(rf"(?<!\w)({alt}), pp?\. \d+(?:–\d+)?", paren, h)
+    h = re.sub(rf"(?<!\w)({alt}) \(Directory, pp?\. \d+(?:–\d+)?\)",
+               lambda m: paren(m) + " (Directory)", h)
     # Book names with a page number: keep the name, drop the number.
     h = re.sub(r"(Basic Legal Concepts|Resources for Native Nations|the Directory|Directory), pp?\. \d+(?:–\d+)?", r"\1", h)
     return h
+
+
+SECTION_NAMES = ["1.1 Courts", "1.2 Court Services", "2.1 Civil Legal Help", "2.2 Criminal and Family Court",
+                 "2.3 Law School Clinics", "2.4 Specialized Legal Help", "2.5 Financial Assistance",
+                 "3.1 Legal Hotlines", "3.2 Guides &amp; Websites", "4.1 Government Offices", "4.2 Crisis Hotlines",
+                 "4.3 Community Support", "4.4 Support for Adjacent Issues", "4.5 Adjacent Financial Assistance"]
+UG = f"{DIR}/users-guide.html"
+
+
+def link_section_refs(h: str, here: str) -> str:
+    """In a "Related Directory Sections:" line, link each section to its description in the User's Guide."""
+    alt = "|".join(re.escape(n) for n in sorted(SECTION_NAMES, key=len, reverse=True))
+
+    def line(m):
+        def one(mm):
+            code = mm.group(1)[:3]
+            return f'<a href="{rel(here, UG + "#s-" + code.replace(".", "-"))}">{mm.group(1)}</a>'
+        return re.sub(rf"({alt})", one, m.group(0))
+
+    return re.sub(r"<p>Related Directory Sections:.*?</p>", line, h, flags=re.S)
+
+
+def link_guide_mentions(h: str, here: str, guide_paths: dict) -> str:
+    """ "Title, Basic Legal Concepts" with a known guide title becomes a link."""
+    def sub(m):
+        p = guide_paths.get(norm_title(html.unescape(m.group(1))))
+        if not p:
+            return m.group(0)
+        return f'<a href="{rel(here, p)}">{m.group(1)}</a>, Basic Legal Concepts'
+    return re.sub(r"(?<![\w>])([A-Z][^(),;<>]{3,80}), Basic Legal Concepts", sub, h)
+
+
+def subheadings(h: str, tag: str) -> str:
+    """A paragraph that is only bold text is a subheading in the book: make it a real heading with an id."""
+    used = set()
+
+    def sub(m):
+        inner = m.group(1)
+        if "<strong>" in inner:
+            return m.group(0)
+        sid = slugify(html.unescape(re.sub(r"<[^>]+>", "", inner)))[:60] or "part"
+        base, i = sid, 2
+        while sid in used:
+            sid, i = f"{base}-{i}", i + 1
+        used.add(sid)
+        return f'<{tag} id="{sid}">{inner}</{tag}>'
+
+    return re.sub(r"<p><strong>(.*?)</strong></p>", sub, h)
+
+
+def glossary_ids(h: str) -> str:
+    """Give each Glossary entry an id, and link "See X" to the entry it names."""
+    ids, alias = {}, {}
+
+    def entry(m):
+        term = re.sub(r"<[^>]+>", "", m.group(1)).rstrip(":").strip()
+        gid = "g-" + slugify(html.unescape(term))
+        while gid in ids.values():
+            gid += "-2"
+        key = norm_title(html.unescape(term))
+        ids[key] = gid
+        for part in key.split(" / "):  # "Assigned counsel / 18-B", "Veto (pocket veto)"
+            alias.setdefault(part.strip(), gid)
+            alias.setdefault(re.sub(r"\s*\(.*?\)", "", part).strip(), gid)
+        return f'<p id="{gid}"><strong>{m.group(1)}</strong>'
+
+    h = re.sub(r"<p><strong>(.*?)</strong>", entry, h)
+
+    def see(m):
+        key = norm_title(html.unescape(m.group(2)))
+        gid = ids.get(key) or alias.get(key)
+        return f'{m.group(1)}<a href="#{gid}"><em>{m.group(2)}</em></a>' if gid else m.group(0)
+
+    return re.sub(r"(See (?:also )?|; |, | and )<em>([^<]+)</em>", see, h)
 
 
 def norm_title(t: str) -> str:
@@ -367,18 +489,20 @@ def blc_book(docx: Path, media: Path) -> dict:
         volumes.append({"num": num, "name": name, "intro": vintro, "guides": guides})
     # Notes, by guide title, in order.
     notes = {}
-    order = []
+    forms_notes = []
     for nhead, nbody in split_by(parts["Notes"], "h2"):
         if nhead is None:
             continue
+        is_forms = nhead.get_text(" ").strip() == "Common Forms"
         for ghead, gbody in split_by(nbody, "h3"):
             if ghead is None:
                 continue
-            t = ghead.get_text(" ").strip()
-            order.append(t)
-            notes.setdefault(t, []).append(gbody)
+            if is_forms:
+                forms_notes.append(gbody)
+            else:
+                notes.setdefault(ghead.get_text(" ").strip(), []).append(gbody)
     return {"soup": soup, "front": groups[0][1], "intro": intro, "volumes": volumes,
-            "notes": notes, "notes_order": order, "forms": parts["Common Forms"],
+            "notes": notes, "forms_notes": forms_notes, "forms": parts["Common Forms"],
             "glossary": parts["Glossary"], "notes_intro": split_by(parts["Notes"], "h2")[0][1]}
 
 
@@ -415,11 +539,16 @@ def render_notes(note_bodies, soup) -> tuple[str, str, set]:
 
 
 def link_note_refs(h: str, nums: set) -> str:
+    seen = set()
+
     def sub(m):
         n = int(m.group(1))
-        if n in nums:
-            return f'<sup><a href="#n-{n}" id="r-{n}">{n}</a></sup>'
-        return m.group(0)
+        if n not in nums:
+            return m.group(0)
+        if n in seen:  # a note cited twice: only the first place gets the id the note links back to
+            return f'<sup><a href="#n-{n}">{n}</a></sup>'
+        seen.add(n)
+        return f'<sup><a href="#n-{n}" id="r-{n}">{n}</a></sup>'
     return re.sub(r"<sup>(\d+)</sup>", sub, h)
 
 
@@ -492,7 +621,7 @@ def build(src: Path) -> None:
         if t in ("Resources for Native Nations", "Notes"):
             continue
         if t == "Native Nations and the Law":
-            continue  # the same text as Basic Legal Concepts, Volume 17; linked instead
+            continue  # the same text as Basic Legal Concepts, Volume 17; a contents page stands for the copy
         path = f"{RNN}/index.html" if t == "Introduction" else f"{RNN}/{slugify(t)}.html"
         nn_pages.append((t, path, body))
     # ---- names of pages, for "Name (p. 12)" references in the text
@@ -505,6 +634,7 @@ def build(src: Path) -> None:
         if t != "Introduction":
             name_map.setdefault(t, path)
     name_map["Statewide"] = f"{DIR}/statewide.html"
+    name_map["For All Native Nations (programs for every Native nation)"] = f"{RNN}/for-all-native-nations.html"
 
     # side navigation for the Directory: the Contents tree
     dir_side_links = [{"href": f"{DIR}/index.html", "label": "Directory contents"},
@@ -536,7 +666,7 @@ def build(src: Path) -> None:
     for pg in d["pages"]:
         body = pg["body"]
         soup = d["soup"]
-        mark_entries(body, soup)
+        body = mark_entries(body, soup)
         for n in body:
             if isinstance(n, Tag) and n.name in ("h2",):
                 code = section_code(n.get_text(" ").strip())
@@ -556,6 +686,7 @@ def build(src: Path) -> None:
         h = fix_page_refs(h, pg["path"], resolver, guide_paths, missing)
         h = link_named_refs(h, pg["path"], name_map)
         h = link_quoted_titles(h, pg["path"], guide_paths)
+        h = link_guide_mentions(h, pg["path"], guide_paths)
         h = keep_images(h, pg["path"])
         site.add(Page(path=pg["path"], title=pg["title"], body=h, part="directory",
                       crumbs=dir_crumbs(pg["path"]), side=dir_side,
@@ -569,8 +700,9 @@ def build(src: Path) -> None:
             code = section_code(t)
             n["id"] = f"s-{code.replace('.', '-')}" if code else slugify(t)
     problems = parse_problems(ug, guide_paths)
-    h = html_of(ug)
     path = f"{DIR}/users-guide.html"
+    ug = problems_table(ug, problems, path, section_labels)
+    h = html_of(ug)
     h = fix_page_refs(h, path, resolver, guide_paths, missing)
     h = link_named_refs(h, path, name_map)
     h = link_quoted_titles(h, path, guide_paths)
@@ -586,7 +718,8 @@ def build(src: Path) -> None:
             n["id"] = slugify(n.get_text(" "))
     path = f"{DIR}/places.html"
     h = fix_page_refs(html_of(ib), path, resolver, guide_paths, missing)
-    h = re.sub(r", (?:p\. )?\(?<a href=\"([^\"]+)\">go to it</a>\)?", r' (<a href="\1">page</a>)', h)
+    h = link_named_refs(h, path, name_map)
+    h = re.sub(r", (?:p\. )?\(?<a href=\"([^\"]+)\">link</a>\)?", r' (<a href="\1">page</a>)', h)
     h = re.sub(r"<p>([^<]*?) — ([^<,]*?) \(<a href=\"([^\"]+)\">page</a>\)</p>",
                r'<p>\1 — <a href="\3">\2</a></p>', h)
     h = re.sub(r"<p>([^<]*?) \(<a href=\"([^\"]+)\">page</a>\)</p>", r'<p><a href="\2">\1</a></p>', h)
@@ -612,6 +745,10 @@ def build(src: Path) -> None:
 
     # ---- Basic Legal Concepts pages
     blc_index_items = []
+    blc_side = {"label": "Basic Legal Concepts",
+                "links": [{"href": vol_paths[v["num"]], "label": f"Volume {v['num']}: {v['name']}"} for v in b["volumes"]]
+                         + [{"href": f"{BLC}/common-forms.html", "label": "Common Forms"},
+                            {"href": f"{BLC}/glossary.html", "label": "Glossary"}]}
     for v in b["volumes"]:
         vpath = vol_paths[v["num"]]
         side = {"label": f"Volume {v['num']}: {v['name']}",
@@ -623,7 +760,7 @@ def build(src: Path) -> None:
         site.add(Page(path=vpath, title=f"Volume {v['num']}: {v['name']}",
                       body=vintro + f"<ul>{glist}</ul>", part="concepts",
                       crumbs=[{"label": "Basic Legal Concepts", "href": f"{BLC}/index.html"}],
-                      side=side, checked=edition_line))
+                      side=blc_side, checked=edition_line))
         blc_index_items.append(f'<li><a href="volume-{v["num"]:02d}.html">Volume {v["num"]}: '
                                f'{html.escape(v["name"])}</a> ({len(v["guides"])} guides)</li>')
         for g in v["guides"]:
@@ -634,9 +771,10 @@ def build(src: Path) -> None:
                     if n.name in ("h4", "h5") and n.has_attr("id"):
                         del n["id"]
                     autolink(n, b["soup"])
-            h = html_of(g["body"])
+            h = subheadings(html_of(g["body"]), "h2")
             h = link_note_refs(h, nums)
             h = link_quoted_titles(h, g["path"], guide_paths)
+            h = link_section_refs(h, g["path"])
             h = keep_images(h, g["path"])
             notes_soup = BeautifulSoup(notes_html, "lxml")
             autolink(notes_soup, notes_soup)
@@ -660,16 +798,25 @@ def build(src: Path) -> None:
         path = f"{BLC}/{slug}.html"
         h = html_of(body_nodes)
         if key == "forms":
-            nb = b["notes"].get("Common Forms", [])
-            accessed, notes_html, nums = render_notes(nb, b["soup"])
+            h = subheadings(h, "h3")
+            accessed, notes_html, nums = render_notes(b["forms_notes"], b["soup"])
             h = link_note_refs(h, nums)
+            notes_soup = BeautifulSoup(notes_html, "lxml")
+            autolink(notes_soup, notes_soup)
+            notes_html = "".join(str(x) for x in (notes_soup.body or notes_soup).children)
             if nums:
-                h += '<section class="notes"><h2 id="notes-h">Notes</h2>' + notes_html + "</section>"
+                h += ('<section class="notes" aria-labelledby="notes-h"><h2 id="notes-h">Notes</h2>'
+                      + (f"<p><em>{html.escape(accessed)}</em></p>" if accessed else "") + notes_html + "</section>")
+            page_checked = accessed or edition_line
+        else:
+            h = glossary_ids(h)
+            page_checked = edition_line
         h = link_quoted_titles(h, path, guide_paths)
+        h = link_section_refs(h, path)
         site.add(Page(path=path, title=title, body=h, part="concepts",
                       crumbs=[{"label": "Basic Legal Concepts", "href": f"{BLC}/index.html"}],
-                      checked=edition_line))
-    blc_intro = html_of(b["intro"])
+                      side=blc_side, checked=page_checked))
+    blc_intro = keep_images(cover(b["front"]), f"{BLC}/index.html") + html_of(b["intro"])
     site.add(Page(path=f"{BLC}/index.html", title="Basic Legal Concepts",
                   body=blc_intro + "<ul>" + "".join(blc_index_items) + "</ul>"
                        '<p><a href="common-forms.html">Common Forms</a> · <a href="glossary.html">Glossary</a></p>',
@@ -677,32 +824,73 @@ def build(src: Path) -> None:
 
     nn_side = {"label": "Resources for Native Nations",
                "links": [{"href": p, "label": "Introduction" if t == "Introduction" else t} for t, p, _ in nn_pages]
-                        + ([{"href": vol17, "label": "Native Nations and the Law (Basic Legal Concepts, Volume 17)"}] if vol17 else [])}
+                        + ([{"href": f"{RNN}/native-nations-and-the-law.html", "label": "Native Nations and the Law"}] if vol17 else [])}
+    compact = lambda x: re.sub(r"[^A-Za-z0-9]", "", x)
+    rnn_anchor = {"aNAT": f"{RNN}/for-all-native-nations.html", "fmNationMaps": f"{RNN}/index.html#nation-maps"}
+    nnl_path = f"{RNN}/native-nations-and-the-law.html"
+    if vol17:
+        rnn_anchor["rnnNNL"] = nnl_path
+    for v in b["volumes"]:
+        for g in v["guides"]:
+            rnn_anchor.setdefault("g" + compact(g["title"]), g["path"])
     for t, path, body in nn_pages:
+        rnn_anchor["n" + compact(t)] = path
+        for n in body:
+            if isinstance(n, Tag) and n.name == "h2":
+                rnn_anchor.setdefault("pn" + compact(n.get_text(" ")), f"{path}#{slugify(n.get_text(' '))}")
+        for ref in ENTRY_REF_RE.findall(text_of(body)):
+            for r_ in ref.split("; "):
+                rnn_anchor.setdefault("e" + r_.replace("-", "") + "NAT", f"{path}#e{r_.replace('-', '')}")
+
+    def rnn_resolver(a_id):
+        return rnn_anchor.get(a_id)
+
+    for t, path, body in nn_pages:
+        body = mark_entries(body, r_soup)
         for n in body:
             if isinstance(n, Tag):
                 if n.name in ("h2", "h3"):
                     n["id"] = slugify(n.get_text(" "))
                 autolink(n, r_soup)
         h = html_of(body)
+        if t == "Introduction":
+            h = cover(rgroups[0][1]) + h
+        h = fix_page_refs(h, path, rnn_resolver, guide_paths, missing)
         h = link_quoted_titles(h, path, guide_paths)
         h = link_named_refs(h, path, name_map)
+        h = link_guide_mentions(h, path, guide_paths)
         h = keep_images(h, path)
         site.add(Page(path=path, title="Resources for Native Nations" if t == "Introduction" else t,
                       body=h, part="native", side=nn_side,
                       crumbs=[] if t == "Introduction" else [{"label": "Resources for Native Nations", "href": f"{RNN}/index.html"}],
                       checked=checked_line(body) or edition_line))
 
+    if vol17:
+        v17 = next(v for v in b["volumes"] if v["num"] == 17)
+        glist = "".join(f'<li><a href="{rel(nnl_path, g["path"])}">{html.escape(g["title"])}</a></li>' for g in v17["guides"])
+        site.add(Page(path=nnl_path, title="Native Nations and the Law", part="native", side=nn_side,
+                      crumbs=[{"label": "Resources for Native Nations", "href": f"{RNN}/index.html"}],
+                      body=html_of(v17["intro"]) + f'<p>{SITE_TEXT["nnl_copy"]} '
+                           f'<a href="{rel(nnl_path, vol17)}">Volume 17: {html.escape(v17["name"])}</a>.</p><ul>{glist}</ul>',
+                      checked=edition_line))
+
     # ---- Finder, home, about
     finder_data = finder_json(d, d_book, resolver, problems, section_labels, page_sections)
     site.add(Page(path="finder.html", title="Find pages by place and problem", part="finder",
                   body=finder_page(), checked=edition_line))
+    site.add(Page(path="search.html", title="Search", part="search", body=search_page(), checked=edition_line))
     site.add(Page(path="index.html", title=SITE["title"], part="home",
-                  body=home_page(d, b), checked=edition_line))
+                  body=home_page(d, b) + keep_images(cover(d["front"]), "index.html"), checked=edition_line))
     site.add(Page(path="about.html", title="About this site", part="about",
                   body=about_page(), checked=edition_line))
 
+    search_data = search_records(site.pages.values())
     site.write()
+    import json as _json2
+    (OUT / "assets" / "search-data.js").write_text(
+        "window.SEARCH_DATA = " + _json2.dumps(search_data, ensure_ascii=False, separators=(",", ":")) + ";\n",
+        encoding="utf-8")
+    print(f"search: {len(search_data['recs'])} records")
     import json as _json
     (OUT / "assets" / "finder-data.js").write_text(
         "window.FINDER_DATA = " + _json.dumps(finder_data, ensure_ascii=False) + ";\n", encoding="utf-8")
@@ -718,6 +906,59 @@ def build(src: Path) -> None:
 
 
 # --------------------------------------------------------------------------- finder
+
+def problems_table(ug_nodes, problems, here, section_labels):
+    """Replace the print layout of Sections by Problem with a table; the words stay the book's."""
+    out, on, lead_done, placed = [], False, False, False
+
+    def cell(code):
+        if code == "RNN":
+            return f'<a href="{rel(here, RNN + "/index.html")}">RNN</a>'
+        label = section_labels.get(code, "")
+        return f'<a href="#s-{code.replace(".", "-")}">{code}</a> {html.escape(label)}'
+
+    def cells(codes):
+        codes = (codes + ["", "", ""])[:3]
+        return "".join(f"<td>{cell(c) if c else ''}</td>" for c in codes)
+
+    for n in ug_nodes:
+        if isinstance(n, Tag) and n.name == "h2":
+            on = n.get_text(" ").strip() == "Sections by Problem"
+            lead_done = False
+            out.append(n)
+            continue
+        if not on:
+            out.append(n)
+            continue
+        if not isinstance(n, Tag):
+            continue
+        t = re.sub(r"\s+", " ", n.get_text(" ")).strip()
+        if not lead_done:
+            if t.startswith("Problem "):
+                lead_done = True
+            else:
+                out.append(n)
+            continue
+        if placed:
+            continue
+        rows = ['<table class="problems"><thead><tr><th scope="col">Problem</th><th scope="col">1st</th>'
+                '<th scope="col">2nd</th><th scope="col">3rd</th></tr></thead>']
+        for i, p in enumerate(problems):
+            rows.append(f'<tbody id="problem-{i + 1}"><tr><th scope="row">{html.escape(p["label"])}</th>{cells(p["sections"])}</tr>')
+            for alt in p["alt"]:
+                rows.append(f'<tr class="alt"><td class="or">or</td>{cells(alt)}</tr>')
+            if p["guides"]:
+                links = "; ".join(
+                    (f'<a href="{rel(here, g["href"])}"><em>{html.escape(g["title"])}</em></a>' if g["href"]
+                     else f'<em>{html.escape(g["title"])}</em>') for g in p["guides"])
+                note = "RNN is the separate resource “Resources for Native Nations.” " if "RNN" in p["sections"] else ""
+                rows.append(f'<tr class="read"><td colspan="4">{note}Read in Basic Legal Concepts: {links}.</td></tr>')
+            rows.append("</tbody>")
+        rows.append("</table>")
+        out.append(BeautifulSoup("".join(rows), "lxml").table)
+        placed = True
+    return out
+
 
 def parse_problems(ug_nodes, guide_paths) -> list:
     """The Sections by Problem table: each problem, its sections in order, and its guides."""
@@ -735,12 +976,12 @@ def parse_problems(ug_nodes, guide_paths) -> list:
         strong = n.find("strong")
         if strong and t.startswith(strong.get_text(" ").strip()):
             label = re.sub(r"\s+", " ", strong.get_text(" ")).strip()
-            codes = re.findall(r"\b\d\.\d\b", t[len(label):])
+            codes = re.findall(r"\b(?:\d\.\d|RNN)\b", t[len(label):])
             cur = {"label": label, "sections": codes, "alt": [], "guides": []}
             out.append(cur)
         elif cur and t.startswith("or "):
-            cur["alt"].append(re.findall(r"\b\d\.\d\b", t))
-        elif cur and t.startswith("Read"):
+            cur["alt"].append(re.findall(r"\b(?:\d\.\d|RNN)\b", t))
+        elif cur and "Read in Basic Legal Concepts" in t:
             for em in n.find_all("em"):
                 title = em.get_text(" ").strip()
                 p = guide_paths.get(norm_title(title))
@@ -797,11 +1038,48 @@ def finder_page() -> str:
 """
 
 
+def cover(front_nodes) -> str:
+    """The cover drawing of a book, as a figure."""
+    for n in front_nodes:
+        if isinstance(n, Tag):
+            img = n if n.name == "img" else n.find("img")
+            if img is not None:
+                return f'<p class="cover">{img}</p>'
+    return ""
+
+
+def search_page() -> str:
+    return """
+<p>The search looks through the directory entries, the guides, the Glossary and Common Forms for the words typed.
+Words inside quotation marks are matched as a phrase. A county, city, town or village name also shows its county page.</p>
+<form class="finder" id="search" role="search">
+  <div><label for="q">Words to search for</label>
+  <input id="q" type="search" autocomplete="off"></div>
+  <div><label for="scope">Search in</label>
+  <select id="scope"><option value="">Everything</option><option>Directory</option>
+  <option>Basic Legal Concepts</option><option>Glossary</option><option>Common Forms</option>
+  <option>Resources for Native Nations</option></select></div>
+  <button type="submit">Search</button>
+</form>
+<div id="search-results" aria-live="polite"></div>
+<noscript><p>The search needs JavaScript. The <a href="directory/index.html">Directory contents</a>, the
+<a href="concepts/index.html">Basic Legal Concepts volumes</a> and the <a href="concepts/glossary.html">Glossary</a>
+lead to the same pages.</p></noscript>
+<script src="assets/finder-data.js"></script>
+<script src="assets/search-data.js"></script>
+<script src="assets/search.js"></script>
+"""
+
+
 def home_page(d, b) -> str:
     intro = next((p for p in d["users_guide"] if isinstance(p, Tag) and p.name == "p"), None)
     return f"""
 <p>Free legal help, court help and funds that pay for a lawyer, bail or other costs, for every county
 of New York State, with plain-language guides to the law. Edition {html.escape(SITE['edition'])}.</p>
+<form class="home-search" action="search.html" method="get" role="search">
+  <label for="hq">Search the directory and guides</label>
+  <div class="row"><input id="hq" name="q" type="search" autocomplete="off"><button type="submit">Search</button></div>
+</form>
 <div class="cards">
  <div class="card"><h2><a href="finder.html">Find pages by place and problem</a></h2>
   <p>A county, city, town or village, and a kind of problem, lead to the county page, the sections to look in and the guides on that problem.</p></div>

@@ -19,7 +19,7 @@
 </div></header>
 <div class="wrap{% if page.side %} has-side{% endif %}">
 {%- if page.side %}
-<aside class="side" aria-label="{{ page.side.label }}">
+<aside class="side" id="side" aria-label="{{ page.side.label }}">
   <h2>{{ page.side.label }}</h2>
   <ul>
   {%- for s in page.side.links %}
@@ -35,6 +35,9 @@
 </ol></nav>
 {%- endif %}
 <h1>{{ page.title }}</h1>
+{%- if page.side %}
+<p class="to-side"><a href="#side">Pages in {{ page.side.label }}</a> (list below)</p>
+{%- endif %}
 {%- if page.checked %}
 <p class="checked">{{ page.checked }}</p>
 {%- endif %}

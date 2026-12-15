@@ -18,7 +18,8 @@ SITE = {
     "description": "Free legal help, court help and defense funds in New York State, county by county, with plain-language guides to the law.",
     "edition": "",  # filled from the source
     "nav": [
-        {"label": "Find", "href": "finder.html", "part": "finder"},
+        {"label": "Finder", "href": "finder.html", "part": "finder"},
+        {"label": "Search", "href": "search.html", "part": "search"},
         {"label": "Directory", "href": "directory/index.html", "part": "directory"},
         {"label": "Basic Legal Concepts", "href": "concepts/index.html", "part": "concepts"},
         {"label": "Native Nations", "href": "native-nations/index.html", "part": "native"},
