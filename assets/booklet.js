@@ -99,8 +99,10 @@
       guides.forEach(function(g, i){ if(i) lg.appendChild(document.createTextNode('; ')); lg.appendChild(el('a', {href:root + g.href}, g.title)); });
       ol.appendChild(lg);
     }
-    parts.appendChild(el('p', {'class':'booklet-head'}, 'Parts of the booklet. Each of the ' + pages + ' directory pages prints on its own.'));
+    parts.appendChild(el('p', {'class':'booklet-head'}, 'Parts of the booklet:'));
     parts.appendChild(ol);
+    var one = el('p', {'class':'booklet-one'}); one.appendChild(el('a', {href:root + 'booklet.html' + state}, 'The whole booklet on one page, for printing'));
+    parts.appendChild(one);
   };
   document.head.appendChild(sc);
 })();

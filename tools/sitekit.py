@@ -17,6 +17,8 @@ SITE = {
     "short": "NYS Free Legal Help Directory",
     "description": "Free legal help, court help and defense funds in New York State, county by county, with plain-language guides to the law.",
     "edition": "",  # filled from the source
+    # Where the Quick exit button goes: a plain page with no tie to legal help.
+    "exit": "https://www.weather.gov/",
     "nav": [
         {"label": "Finder", "href": "finder.html", "part": "finder"},
         {"label": "Search", "href": "search.html", "part": "search"},

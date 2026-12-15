@@ -11,6 +11,8 @@ The repository is private while the site is being built.
 - **Resources for Native Nations:** the introduction, For All Native Nations, and a page for each Nation. In the book, this resource ends with a copy of the volume "Native Nations and the Law". On the site, a contents page stands for that copy and links to the same guides in Basic Legal Concepts, Volume 17.
 - **Finder:** a reader picks one or more places where the case or problem is (the 62 counties are listed; cities, towns and villages appear as letters are typed), then one or more topics (the Basic Legal Concepts volumes) and one or more problems from the Sections by Problem table, and may uncheck any of the directory's four kinds of help. The finder then offers a booklet: each county page, Statewide and National Services cut down to the sections for those problems, and the guides. It points to pages only.
 
+- **Booklet on one page:** `booklet.html` joins the booklet's county, Statewide and National pages, cut down to the chosen sections, so that the whole booklet prints at once. It reads each page from a small file in `assets/parts/`, written by the build.
+
 - **Search:** looks through the directory entries, the guides, the Glossary and Common Forms. It stands in for the book's Word Index, whose page numbers do not apply on the web. A place name also shows its county page.
 
 A county page follows its county file: the county's own programs and the regional ones that serve it are written out, and Statewide and National Services are linked ("See also three courts under Statewide"). The book's page references ("p. 22") are links.
@@ -23,6 +25,7 @@ Each page shows when its information was last checked: directory pages give the 
 - Each entry's name is a heading, one level under its section. An entry marked with a triangle in the book is one level lower than the entry or courthouse line it belongs to.
 - Phone numbers are `tel:` links. A printed page uses light colours and shows the address of each outside link.
 - The finder, the booklet and the search report their results to screen readers in a status line.
+- Every page has a Quick exit button that leaves the site for a weather page (set in `tools/sitekit.py`). It replaces the page in the tab's history; it does not clear the browser's history.
 
 ## Source
 
@@ -48,7 +51,7 @@ The build prints any book reference it could not turn into a link. A new edition
 - `tools/search_index.py`: the records the search reads.
 - `tools/check_links.py`: the link check.
 - `tools/sitekit.py`: page model and writing.
-- `templates/page.html`, `assets/style.css`, `assets/finder.js`, `assets/booklet.js`, `assets/search.js`, `assets/home-search.js`: the page frame, styles, finder, the cut-down booklet view of a directory page, search, and the home page's search box.
+- `templates/page.html`, `assets/style.css`, `assets/finder.js`, `assets/booklet.js`, `assets/search.js`, `assets/home-search.js`, `assets/booklet-page.js`, `assets/site.js`: the page frame, styles, finder, the cut-down booklet view of a directory page, search, the home page's search box, the one-page booklet, and the Quick exit button.
 
 ## License
 

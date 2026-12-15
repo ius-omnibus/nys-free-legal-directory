@@ -41,6 +41,8 @@ SITE_TEXT = {
     "finder_topics": "The topics are the volumes of Basic Legal Concepts. Each topic opens a short list of "
                      "problems from the directory's Sections by Problem table, and more than one problem can "
                      "be checked. More than one topic can be open at a time.",
+    "booklet_intro": "This page joins the booklet’s directory pages into one, cut down to the sections chosen "
+                     "in the finder, so that the whole booklet prints at once.",
     "finder_kinds": "The directory sorts its sections into four kinds of help. All four are included unless "
                     "a box is unchecked.",
     # Opening paragraphs written for the site (not in the Word files of build 1211c).
@@ -1156,6 +1158,8 @@ def build(src: Path) -> None:
     finder_data = finder_json(d, problems, section_labels, page_sections, b["volumes"])
     site.add(Page(path="finder.html", title="Find pages by place and problem", part="finder",
                   body=finder_page(), checked=edition_line))
+    site.add(Page(path="booklet.html", title="Booklet", part="finder", body=booklet_page(), checked=edition_line,
+                  crumbs=[{"label": "Finder", "href": "finder.html"}]))
     site.add(Page(path="search.html", title="Search", part="search", body=search_page(), checked=edition_line))
     site.add(Page(path="index.html", title=SITE["title"], part="home",
                   body=home_page(d, b) + keep_images(cover(d["front"]), "index.html"), checked=edition_line))
@@ -1175,6 +1179,18 @@ def build(src: Path) -> None:
     import json as _json
     (OUT / "assets" / "finder-data.js").write_text(
         "window.FINDER_DATA = " + _json.dumps(finder_data, ensure_ascii=False) + ";\n", encoding="utf-8")
+    # The one-page booklet reads each directory page it may need as a small script file, which also
+    # works when the site is opened from a folder and not from a web server.
+    parts_dir, part_problems = OUT / "assets" / "parts", []
+    parts_dir.mkdir(parents=True, exist_ok=True)
+    booklet_pages = [c["href"] for c in finder_data["counties"].values()] + [finder_data["statewide"]["href"],
+                                                                           finder_data["national"]["href"]]
+    for path in booklet_pages:
+        part = booklet_part(site.pages[path], set(site.pages), part_problems)
+        (parts_dir / (Path(path).stem + ".js")).write_text(
+            "window.BOOKLET_PART && window.BOOKLET_PART(" + _json.dumps(part, ensure_ascii=False, separators=(",", ":")) + ");\n",
+            encoding="utf-8")
+    print(f"booklet: {len(booklet_pages)} parts" + (f"; {len(part_problems)} links did not resolve: {part_problems[:10]}" if part_problems else ""))
     img_dir.mkdir(parents=True, exist_ok=True)
     for srcp, name in images.items():
         shutil.copy(srcp, img_dir / name)
@@ -1184,6 +1200,73 @@ def build(src: Path) -> None:
         for m in missing[:20]:
             print("  ", m, file=sys.stderr)
     print(f"{len(site.pages)} pages, {len(images)} images -> {OUT}")
+
+
+# --------------------------------------------------------------------------- booklet
+
+def booklet_part(page, known: set, problems: list) -> dict:
+    """One directory page as data for the one-page booklet: its opening lines and each numbered section.
+
+    The booklet page sits at the top of the site and joins several pages, so ids are dropped (they would
+    repeat), headings go one level down, and links are rewritten to work from the top of the site.
+    """
+    soup = BeautifulSoup(page.body, "html.parser")
+    pre, sections, cur = [], [], None
+    for n in list(soup.contents):
+        if isinstance(n, Tag):
+            cls = n.get("class") or []
+            if n.name == "h2":
+                m = re.fullmatch(r"s-(\d)-(\d)", n.get("id", ""))
+                cur = [f"{m[1]}.{m[2]}" if m else "", n.get_text(" ", strip=True), []]
+                if m:
+                    sections.append(cur)
+                continue
+            if "group-label" in cls or "page-note" in cls:
+                continue
+            if cur is None and n.name == "p" and n.get_text().lstrip().startswith("On this page:"):
+                continue
+        (pre if cur is None else cur[2]).append(n)
+
+    def fragment(nodes) -> str:
+        box = BeautifulSoup("".join(str(n) for n in nodes), "html.parser")
+        for t in box.find_all(True):
+            if t.name == "span" and t.get("id") and not t.contents:
+                t.decompose()
+                continue
+            if t.get("id"):
+                del t["id"]
+            if re.fullmatch(r"h[2-5]", t.name):
+                t.name = f"h{int(t.name[1]) + 1}"
+            for attr in ("href", "src"):
+                v = t.get(attr)
+                if not v or re.match(r"[a-z][a-z0-9+.-]*:", v):
+                    continue
+                if v.startswith("#"):
+                    v = page.path + v
+                elif v.startswith("../"):
+                    v = v[3:]
+                else:
+                    problems.append(f"{page.path}: {v}")
+                if attr == "href" and v.split("#")[0] not in known:
+                    problems.append(f"{page.path}: {v}")
+                t[attr] = v
+        return str(box).strip()
+
+    return {"href": page.path, "title": page.title, "checked": page.checked, "pre": fragment(pre),
+            "sections": [[code, label, fragment(nodes)] for code, label, nodes in sections]}
+
+
+def booklet_page() -> str:
+    return f"""
+<p>{html.escape(SITE_TEXT['booklet_intro'])}</p>
+<p id="booklet-status" role="status"></p>
+<div id="booklet-top"></div>
+<div id="booklet-body"></div>
+<noscript><p>The booklet needs JavaScript. The <a href="directory/index.html">Directory contents</a> and the
+<a href="directory/users-guide.html#sections-by-problem">Sections by Problem</a> table lead to the same pages.</p></noscript>
+<script src="assets/finder-data.js"></script>
+<script src="assets/booklet-page.js"></script>
+"""
 
 
 # --------------------------------------------------------------------------- finder

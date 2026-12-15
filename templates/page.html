@@ -10,6 +10,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
+<a class="quick-exit" id="quick-exit" href="{{ site.exit }}" rel="noreferrer">Quick exit<span class="sr"> (leaves this site and opens a weather page)</span></a>
 <header class="site"><div class="inner">
   <a class="brand" href="{{ root }}index.html">{{ site.title }}</a>
   <nav aria-label="Main">
@@ -52,6 +53,7 @@
   {%- endfor %}
   <p>Edition {{ site.edition }}. Text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT. <a href="{{ root }}about.html">About this site</a>.</p>
 </div></footer>
+<script src="{{ root }}assets/site.js"></script>
 {%- if page.part == 'directory' %}
 <script src="{{ root }}assets/booklet.js"></script>
 {%- endif %}

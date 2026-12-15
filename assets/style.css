@@ -149,12 +149,32 @@ ul.tree>li li{font-weight:400}
   .chips button[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-5px}
   header.site nav a[aria-current=page]{border-bottom-color:CanvasText}
 }
+/* Quick exit: always in reach at the bottom corner of the window. */
+.quick-exit{position:fixed;right:.75rem;bottom:.75rem;z-index:20;background:#b00020;color:#fff;font-weight:700;text-decoration:none;padding:.55rem 1rem;border:2px solid #fff;border-radius:6px;box-shadow:0 0 0 2px #b00020}
+.quick-exit:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+footer.site .inner{padding-bottom:4.5rem}
+.booklet-one{font-weight:700}
+.booklet-contents h2{font-size:1.2rem;margin-top:1.25rem}
+.booklet-part>h2{font-size:1.6rem;border-top:4px solid var(--accent);margin-top:3rem}
+.booklet-part h2:focus,.booklet-part h3:focus{outline:none}
+.booklet-section{font-size:1.3rem;border-top:2px solid var(--rule);padding-top:.6rem;margin-top:2rem}
+.booklet-pre img{max-width:min(18rem,100%);display:block}
+.booklet-whole{font-size:.92rem;margin-top:1.5rem}
+#booklet-status{font-weight:700}
+#booklet-status:empty{display:none}
+@page{margin:.6in}
 @media print{
   :root{--ink:#000;--paper:#fff;--muted:#222;--rule:#555;--accent:#0b3d91;--accent-ink:#fff;--band:#fff;--mark:#fff}
-  header.site,aside.side,nav.crumbs,.to-side,.booklet-actions,.skip{display:none}
-  .wrap,.wrap.has-side{display:block}
+  header.site,aside.side,nav.crumbs,.to-side,.booklet-actions,.skip,.quick-exit,.booklet-whole,.booklet-one,#booklet-status{display:none}
+  .booklet-part{break-before:page}
+  footer.site .inner{padding-bottom:1rem}
+  /* Paper: the book's own 11 point size, with tighter boxes, so a booklet takes fewer sheets. */
+  html{font-size:11pt}
+  body{line-height:1.4}
+  .wrap,.wrap.has-side{display:block;padding:0}
   main{max-width:none}
-  .entry{break-inside:avoid}
+  .entry{break-inside:avoid;margin:.5rem 0;padding:.4rem .7rem}
+  .entry h2,.entry h3,.entry h4,.entry h5,.entry h6{line-height:1.4}
   h1,h2,h3,h4,h5,h6{break-after:avoid}
   .table-scroll{overflow:visible}
   /* A printed page shows where each outside link leads, unless the link's words are the address already. */

@@ -238,7 +238,11 @@
       lg.appendChild(ug); ol.appendChild(lg);
     }
     out.appendChild(ol);
-    if(pages > 1) out.appendChild(el('p', {}, 'Each of these ' + pages + ' pages prints on its own.'));
+    if(pages){
+      var u1 = new URLSearchParams(qs); u1.set('s', union.join(','));
+      var one = el('p', {'class':'booklet-one'}); one.appendChild(link('booklet.html#' + u1.toString(), 'The whole booklet on one page, for printing'));
+      out.appendChild(one);
+    }
     say(resultStatus, 'Results updated: ' + count(pages, 'booklet page', 'booklet pages') + ' and ' + count(guides.length, 'guide.', 'guides.'), 900);
     if(!place) out.appendChild(el('p', {}, 'With a place chosen as well, the booklet starts with that county’s page.'));
     if(!union.length && !rnn) out.appendChild(el('p', {}, 'No section is left with these kinds of help unchecked.'));
