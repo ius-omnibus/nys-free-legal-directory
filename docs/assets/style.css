@@ -51,14 +51,10 @@ footer.site p{margin:.4rem 0}
 .card{border:2px solid var(--rule);border-radius:8px;padding:1rem}
 .card h2{border:0;margin:0 0 .4rem;padding:0;font-size:1.2rem}
 .grid-list{columns:14rem;column-gap:2rem;padding-left:1.2rem}
-form.finder{display:grid;gap:1rem;background:var(--band);padding:1rem;border-radius:8px}
-form.finder label{font-weight:700;display:block;margin-bottom:.25rem}
-form.finder select,form.finder input{font:inherit;padding:.45rem;width:100%;max-width:28rem;border:2px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink)}
 button{font:inherit;font-weight:700;padding:.5rem 1.1rem;border:0;border-radius:4px;background:var(--accent);color:var(--accent-ink);cursor:pointer;justify-self:start}
 #finder-results h2{font-size:1.2rem}
 mark{background:var(--mark);color:inherit}
 .search-hit{margin:.75rem 0}
-@media print{header.site,aside.side,footer.site nav,form.finder{display:none}}
 main img{max-width:100%;height:auto}
 main p > img[alt^="Map of New York State"]{max-width:min(22rem,100%);display:block}
 .group-label{font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:.9rem;margin-top:2.5rem;color:var(--muted)}
@@ -96,3 +92,37 @@ main a{overflow-wrap:anywhere}
 }
 .cover img{max-width:min(30rem,100%);height:auto;display:block;margin:1rem 0}
 .opening{border-left:.3rem solid var(--accent);padding:.1rem 0 .1rem 1rem;margin:0 0 1.5rem}
+.finder{display:grid;gap:1rem}
+.finder .step{background:var(--band);padding:.25rem 1rem 1rem;border-radius:8px}
+.finder .step h2{border:0;margin:.75rem 0 .25rem;padding:0;font-size:1.25rem}
+.finder .step p{margin:.25rem 0 .75rem}
+.finder label{font-weight:700;display:block;margin:.5rem 0 .25rem}
+.finder input:not([type=checkbox]){font:inherit;padding:.45rem;width:100%;max-width:28rem;border:2px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink)}
+.picklist{max-width:28rem;max-height:15rem;overflow-y:auto;border:2px solid var(--rule);border-top:0;border-radius:0 0 4px 4px;background:var(--paper)}
+.picklist [role=option]{padding:.3rem .6rem;cursor:pointer}
+.picklist [role=option]:hover,.picklist [role=option][aria-selected=true]{background:var(--accent);color:var(--accent-ink)}
+.pick-head{position:sticky;top:0;background:var(--band);border-top:2px solid var(--rule);border-bottom:1px solid var(--rule);padding:.15rem .6rem;font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em}
+.picklist [role=group]:first-child .pick-head{border-top:0}
+.pick-more{padding:.3rem .6rem;font-size:.9rem;color:var(--muted)}
+.finder .chosen{font-weight:700;margin:.5rem 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chips button{font-weight:600;padding:.35rem .7rem;border:2px solid var(--accent);background:var(--paper);color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.finder fieldset{border:2px solid var(--rule);border-radius:4px;margin:1rem 0 0;padding:.5rem .9rem .75rem;background:var(--paper)}
+.finder legend{font-weight:700;padding:0 .3rem}
+.finder label.check{font-weight:400;display:block;margin:.35rem 0;padding-left:1.7rem;text-indent:-1.7rem}
+.finder label.check input{width:1.1rem;height:1.1rem;margin:0 .35rem 0 0;vertical-align:-.15rem}
+.booklet-parts>li{margin:.35rem 0}
+.booklet{border:2px solid var(--accent);border-radius:8px;padding:.5rem 1rem;margin:0 0 1.5rem}
+.booklet p{margin:.4rem 0}
+.booklet ul{margin:.2rem 0 .5rem}
+.booklet-actions{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center}
+.booklet-actions button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+.trim-hide{display:none}
+.finder .also{font-weight:700;margin:.75rem 0 .25rem}
+@media print{
+  header.site,aside.side,nav.crumbs,.to-side,.booklet-actions{display:none}
+  .wrap,.wrap.has-side{display:block}
+  main{max-width:none}
+  .entry{break-inside:avoid}
+}

@@ -9,7 +9,7 @@ The repository is private while the site is being built.
 - **Directory:** the User's Guide, Statewide, National Services Available in NYS, every area page and all 62 county pages, and the Index of Places.
 - **Basic Legal Concepts:** the 19 volumes, one page per guide with its notes, plus Common Forms and the Glossary.
 - **Resources for Native Nations:** the introduction, For All Native Nations, and a page for each Nation. In the book, this resource ends with a copy of the volume "Native Nations and the Law". On the site, a contents page stands for that copy and links to the same guides in Basic Legal Concepts, Volume 17.
-- **Finder:** a reader picks a county, city, town or village and a problem from the Sections by Problem table. The finder lists the county page, the sections to look in, in the book's order, and the guides for that problem. It points to pages only.
+- **Finder:** a reader picks the place where the case or problem is (the 62 counties are listed; cities, towns and villages appear as letters are typed), then a topic (the Basic Legal Concepts volumes) and one or more problems from the Sections by Problem table, and may uncheck any of the directory's four kinds of help. The finder then offers a booklet: the county page, Statewide and National Services cut down to the sections for those problems, and the guides. It points to pages only.
 
 - **Search:** looks through the directory entries, the guides, the Glossary and Common Forms. It stands in for the book's Word Index, whose page numbers do not apply on the web. A place name also shows its county page.
 
@@ -19,7 +19,7 @@ Each page shows when its information was last checked: directory pages give the 
 
 ## Source
 
-`source/` holds the three Word files of build 1211c (edition December 11, 2026): `Directory.docx`, `Basic Legal Concepts.docx` and `Resources for Native Nations.docx`. The site text comes only from these files. The few lines the site adds of its own (the AI note, the finder's lead-in, the opening paragraph of Resources for Native Nations and of the guide "Native Nations’ Sovereignty in U.S. Law", the home and About pages) are in `tools/build_site.py`.
+`source/` holds the Word files of build 1211c (edition December 11, 2026): `Directory.docx`, `Basic Legal Concepts.docx`, `Resources for Native Nations.docx`, and the 62 county files in `1 Directory/Counties/`. The county pages come from the county files, where each county's resources are written out in full; their "see the Statewide file" lines become links. The site text comes only from these files. The few lines the site adds of its own (the AI note, the finder's lead-in and step notes, the opening paragraph of Resources for Native Nations and of the guide "Native Nations’ Sovereignty in U.S. Law", the home and About pages) are in `tools/build_site.py`.
 
 ## Building
 
@@ -32,7 +32,7 @@ python3 -m http.server -d docs 8000    # preview at http://localhost:8000
 python3 tools/check_links.py           # checks every internal link and anchor in docs/
 ```
 
-The build prints any book reference it could not turn into a link. A new edition is built by replacing the three files in `source/`, running the build, and running the link check.
+The build prints any book reference it could not turn into a link. A new edition is built by replacing the files in `source/`, running the build, and running the link check.
 
 ## Layout
 
@@ -41,7 +41,7 @@ The build prints any book reference it could not turn into a link. A new edition
 - `tools/search_index.py`: the records the search reads.
 - `tools/check_links.py`: the link check.
 - `tools/sitekit.py`: page model and writing.
-- `templates/page.html`, `assets/style.css`, `assets/finder.js`, `assets/search.js`: the page frame, styles, finder and search.
+- `templates/page.html`, `assets/style.css`, `assets/finder.js`, `assets/booklet.js`, `assets/search.js`: the page frame, styles, finder, the cut-down booklet view of a directory page, and search.
 
 ## License
 

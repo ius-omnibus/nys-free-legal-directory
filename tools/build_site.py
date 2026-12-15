@@ -33,6 +33,14 @@ SITE_TEXT = {
                     "and a kind of problem: the county page, the directory sections to look in, in "
                     "the order the directory gives them, and the Basic Legal Concepts guides on that "
                     "problem. It does not decide anything about a person's situation.",
+    "finder_place": "For help with a court case, the directory uses the page for the county where the court "
+                    "is, which may not be the county where the person lives. The list shows the 62 counties; "
+                    "cities, towns and villages appear as letters are typed.",
+    "finder_topics": "The topics are the volumes of Basic Legal Concepts. Each topic opens a short list of "
+                     "problems from the directory's Sections by Problem table, and more than one problem can "
+                     "be checked.",
+    "finder_kinds": "The directory sorts its sections into four kinds of help. All four are included unless "
+                    "a box is unchecked.",
     # Opening paragraphs written for the site (not in the Word files of build 1211c).
     "rnn_opening": "This collection was made for Native people in and around New York, for their "
                    "Nations, and for the lawyers and advocates who work alongside them. Several systems "
@@ -253,6 +261,96 @@ def directory_book(docx: Path, media: Path) -> tuple[Book, dict]:
         "ixPlaces": f"{DIR}/places.html#cities-towns-and-villages",
     })
     return book, info
+
+
+# --------------------------------------------------------------------------- county files
+
+SEE_ALSO_FILE = re.compile(r"^See also (.+?) under (Statewide|National Services Available in NYS) in the "
+                           r"(?:Statewide|National Services) file\.$")
+IN_THIS_FILE = re.compile(r"^In this file: (Sections [\d. to]+)\. Separate files in the set: (.+)$")
+PLACE_KINDS = {"Cities": "city", "Towns": "town", "Villages": "village"}
+
+
+def county_files(folder: Path, tmp: Path) -> dict:
+    """The county files of the build, each with every resource for the county written out.
+
+    Returns page title -> {"soup", "body" (the nodes after the title), "places" [(name, kind)]}.
+    """
+    out = {}
+    for f in sorted(folder.glob("*.docx")):
+        soup = docx_to_soup(f, tmp / ("c-" + slugify(f.stem)))
+        nodes = top_nodes(soup)
+        at = next(i for i, n in enumerate(nodes) if isinstance(n, Tag) and n.name == "h1")
+        places, on = [], False
+        for n in nodes[at + 1:]:
+            if not isinstance(n, Tag):
+                continue
+            if n.name == "h2":
+                on = n.get_text(" ").strip() == "Places in this county"
+            elif on and n.name == "p":
+                m = re.match(r"^(Cities|Towns|Villages): (.*?)\.?$", re.sub(r"\s+", " ", n.get_text(" ")).strip())
+                if m:
+                    places += [(x.strip(), PLACE_KINDS[m.group(1)]) for x in m.group(2).split(", ") if x.strip()]
+        out[nodes[at].get_text(" ").strip()] = {"soup": soup, "body": nodes[at + 1:], "places": places}
+    return out
+
+
+def county_body(cf: dict, here: str) -> list:
+    """A county file's text as a site page: its "see the Statewide file" lines become links."""
+    soup, out, code = cf["soup"], [], None
+    pages = {"Statewide": f"{DIR}/statewide.html", "National Services Available in NYS": f"{DIR}/national.html"}
+    separate = {"Statewide": f"{DIR}/statewide.html", "National Services": f"{DIR}/national.html",
+                "Resources for Native Nations": f"{RNN}/index.html", "User’s Guide": UG,
+                "Basic Legal Concepts": f"{BLC}/index.html", "Common Forms": f"{BLC}/common-forms.html",
+                "Glossary": f"{BLC}/glossary.html"}
+
+    def fragment(markup: str) -> Tag:
+        return BeautifulSoup(markup, "lxml").body.contents[0]
+
+    for n in cf["body"]:
+        if isinstance(n, Tag) and n.name == "h2":
+            code = section_code(n.get_text(" ").strip())
+        elif isinstance(n, Tag) and n.name == "p":
+            t = re.sub(r"\s+", " ", n.get_text(" ")).strip()
+            m = SEE_ALSO_FILE.match(t)
+            if m and code:
+                target = pages[m.group(2)] + "#s-" + code.replace(".", "-")
+                n = fragment(f'<p><em>See also</em> {html.escape(m.group(1))} under '
+                             f'<a href="{rel(here, target)}">{html.escape(m.group(2))}</a>.</p>')
+            m = IN_THIS_FILE.match(t)
+            if m:
+                rest = html.escape(m.group(2), quote=False)
+                for name in sorted(separate, key=len, reverse=True):
+                    rest = re.sub(rf"(?<![\w>]){re.escape(html.escape(name, quote=False))}(?![\w<])",
+                                  f'<a href="{rel(here, separate[name])}">{html.escape(name, quote=False)}</a>',
+                                  rest, count=1)
+                n = fragment(f"<p>On this page: {html.escape(m.group(1))}. Separate pages: {rest}</p>")
+        out.append(n)
+    return out
+
+
+def county_links(h: str, here: str, name_map: dict) -> str:
+    """Link the page names a county file gives in plain words: areas, neighbors, sections."""
+    def names(m, sep):
+        parts = []
+        for part in m.group(2).split(sep):
+            key = part.strip()
+            target = name_map.get(key) or name_map.get(key + " County")
+            parts.append(f'<a href="{rel(here, target)}">{key}</a>' if target and target != here else key)
+        return m.group(1) + sep.join(parts) + m.group(3)
+
+    h = re.sub(r"(<p>Also part of: )(.*?)(</p>)", lambda m: names(m, " · "), h)
+    h = re.sub(r"(<p>Neighboring counties: )(.*?)(</p>)", lambda m: names(m, ", "), h)
+    counties = sorted((k for k, v in name_map.items() if k.endswith(" County")), key=len, reverse=True)
+    alt = "|".join(re.escape(k) for k in counties)
+
+    def other_county(m):
+        target = name_map[m.group(1)] + f"#s-{m.group(3)}-{m.group(4)}"
+        return f'<a href="{rel(here, target)}">{m.group(1)}, {m.group(2)}</a>'
+
+    h = re.sub(rf"(?<!\w)({alt}), (Section (\d)\.(\d))", other_county, h)
+    return re.sub(r"\b([Ss]ee |New York City pages, )(Section (\d)\.(\d)(?: \([^()<]*\))?)",
+                  r'\1<a href="#s-\3-\4">\2</a>', h)
 
 
 # --------------------------------------------------------------------------- page references
@@ -578,6 +676,7 @@ def build(src: Path) -> None:
     missing: list = []
 
     d_book, d = directory_book(src / "1 Directory" / "Directory.docx", tmp / "dmedia")
+    cfiles = county_files(src / "1 Directory" / "Counties", tmp / "cmedia")
     b = blc_book(src / "2 Basic Legal Concepts" / "Basic Legal Concepts.docx", tmp / "bmedia")
     r_soup = docx_to_soup(src / "3 Resources for Native Nations" / "Resources for Native Nations.docx", tmp / "rmedia")
 
@@ -622,6 +721,23 @@ def build(src: Path) -> None:
         for ref in ENTRY_REF_RE.findall(text_of(pg["body"])):
             for r_ in ref.split("; "):
                 entries.setdefault(r_.replace("-", ""), []).append(pg["path"])
+    # County pages come from the county files, where each county's resources are written out in full.
+    book_entries = {ref: list(paths) for ref, paths in entries.items()}  # where the one-volume book puts each entry
+    repeated: set = set()  # (page, entry id) pairs that repeat an entry kept elsewhere; search lists it once
+    for pg in d["pages"]:
+        if pg["kind"] != "county":
+            continue
+        cf = cfiles.get(pg["h1"])
+        if cf is None:
+            raise SystemExit(f"no county file for {pg['h1']}")
+        pg["county_file"] = cf
+        for ref in ENTRY_REF_RE.findall(text_of(cf["body"])):
+            ids = [r_.replace("-", "") for r_ in ref.split("; ")]
+            for r_ in ids:
+                if pg["path"] not in entries.setdefault(r_, []):
+                    entries[r_].append(pg["path"])
+            if pg["path"] not in book_entries.get(ids[0], [pg["path"]]):
+                repeated.add((pg["path"], "e" + ids[0]))
     county_by_code = {a[1:]: p for a, p in d["county_pages"].items()}
     area_by_code = {a[1:]: p for a, p in d["area_pages"].items()}
 
@@ -663,8 +779,9 @@ def build(src: Path) -> None:
         path = resolver(anc)
         if not path or not path.startswith(DIR + "/") or "#" in path:
             continue
-        prefix = " " * level
-        dir_side_links.append({"href": path, "label": prefix + label})
+        if any(x["href"] == path for x in dir_side_links):
+            continue
+        dir_side_links.append({"href": path, "label": label, "cls": f"l{min(level, 3)}" if level else ""})
         while stack and stack[-1][0] >= level:
             stack.pop()
         parent_of[path] = [(lab, p) for _, lab, p in stack]
@@ -684,6 +801,9 @@ def build(src: Path) -> None:
     for pg in d["pages"]:
         body = pg["body"]
         soup = d["soup"]
+        cf = pg.get("county_file")
+        if cf:
+            body, soup = county_body(cf, pg["path"]), cf["soup"]
         body = mark_entries(body, soup)
         for n in body:
             if isinstance(n, Tag) and n.name in ("h2",):
@@ -699,8 +819,11 @@ def build(src: Path) -> None:
                 autolink(n, soup)
         h = html_of(body)
         h = re.sub(r"<p><em>See also</em>", '<p class="see-also"><em>See also</em>', h)
+        h = re.sub(r"<p>(From the NYS Free Legal Help)", r'<p class="page-note">\1', h)
         h = re.sub(r"<p>((?:Courts and Court Help|Free Lawyers and Legal Funds|Legal Information|Other Help, not legal help) \([^)<]*\))</p>",
                    r'<p class="group-label">\1</p>', h)
+        if cf:
+            h = county_links(h, pg["path"], name_map)
         h = fix_page_refs(h, pg["path"], resolver, guide_paths, missing)
         h = link_named_refs(h, pg["path"], name_map)
         h = link_quoted_titles(h, pg["path"], guide_paths)
@@ -753,7 +876,7 @@ def build(src: Path) -> None:
             items.append(f'<li class="lvl{level}" style="margin-left:{level * 1.25}rem">'
                          f'<a href="{rel(DIR + "/index.html", p)}">{html.escape(label)}</a></li>')
     intro = fix_page_refs(html_of(d["dir_intro"]), f"{DIR}/index.html", resolver, guide_paths, missing)
-    body = (intro + '<p><a href="users-guide.html">User’s Guide</a>: how the directory is arranged, '
+    body = (keep_images(cover(d["front"]), f"{DIR}/index.html") + intro + '<p><a href="users-guide.html">User’s Guide</a>: how the directory is arranged, '
             'its sections, and the Sections by Problem table. <a href="places.html">Index of Places</a>: '
             'every county, city, town and village, with its county page.</p>'
             '<h2 id="contents">Statewide, national, area and county pages</h2><ul style="list-style:none;padding:0">'
@@ -897,7 +1020,7 @@ def build(src: Path) -> None:
                       checked=edition_line))
 
     # ---- Finder, home, about
-    finder_data = finder_json(d, d_book, resolver, problems, section_labels, page_sections)
+    finder_data = finder_json(d, problems, section_labels, page_sections, b["volumes"])
     site.add(Page(path="finder.html", title="Find pages by place and problem", part="finder",
                   body=finder_page(), checked=edition_line))
     site.add(Page(path="search.html", title="Search", part="search", body=search_page(), checked=edition_line))
@@ -906,7 +1029,7 @@ def build(src: Path) -> None:
     site.add(Page(path="about.html", title="About this site", part="about",
                   body=about_page(), checked=edition_line))
 
-    search_data = search_records(site.pages.values())
+    search_data = search_records(site.pages.values(), repeated)
     site.write()
     import json as _json2
     (OUT / "assets" / "search-data.js").write_text(
@@ -1011,32 +1134,60 @@ def parse_problems(ug_nodes, guide_paths) -> list:
     return out
 
 
-def finder_json(d, d_book, resolver, problems, section_labels, page_sections) -> dict:
-    counties = {}
-    places = []
-    for anc, name in d["county_anchor"].items():
-        p = d["county_pages"].get(anc)
-        short = re.sub(r"^The ", "", name)
-        counties[short] = {"href": p, "sections": page_sections.get(p, [])}
-        places.append({"label": short, "name": short, "kind": "county", "county": short})
-        m = re.match(r"^(.*?) \((.*?)\)$", short)
-        if m:
-            places.append({"label": m.group(2), "name": m.group(2), "kind": "county", "county": short})
+HELP_KINDS = ["Courts and Court Help", "Free Lawyers and Legal Funds", "Legal Information",
+              "Other Help, not legal help"]  # the Directory's four groups of sections, 1.x to 4.x
+
+
+def finder_json(d, problems, section_labels, page_sections, volumes) -> dict:
+    counties, places = {}, []
     by_anchor = {anc: re.sub(r"^The ", "", n) for anc, n in d["county_anchor"].items()}
+    files = {pg["anc"]: pg.get("county_file") for pg in d["pages"] if pg["kind"] == "county"}
+    listed: dict[str, set] = {}
+    for anc, short in by_anchor.items():
+        p = d["county_pages"].get(anc)
+        counties[short] = {"href": p, "sections": page_sections.get(p, [])}
+        places.append({"name": short, "kind": "county", "county": short})
+        m = re.match(r"^(.*?) \((.*?)\)$", short)
+        if m:  # "Brooklyn (Kings County)" is also found as "Kings County"
+            places.append({"name": m.group(2), "kind": "county", "county": short})
+        # Cities, towns and villages, from "Places in this county" in the county file.
+        for name, kind in (files.get(anc) or {}).get("places", []):
+            places.append({"name": name, "kind": kind, "county": short})
+            listed.setdefault(short, set()).add(name)
+    # Other places the Index of Places names (county seats that are not a city, town or village).
     for name, anc in d["places"]:
         c = by_anchor.get(anc)
-        if c:
-            places.append({"label": f"{name} ({c})", "name": name, "kind": "place", "county": c})
+        if not c or name in listed.get(c, ()):
+            continue
+        first = re.sub(r",.*$", "", name)
+        if c.startswith(first) or first in c.split(" (")[0]:
+            continue  # the five boroughs are already in the list as counties
+        places.append({"name": name, "kind": "place", "county": c})
+
     sections = {code: {"label": label, "statewide": f"{DIR}/statewide.html#s-{code.replace('.', '-')}",
                        "national": f"{DIR}/national.html#s-{code.replace('.', '-')}"}
                 for code, label in section_labels.items()}
-    probs = []
-    for p in problems:
-        codes = list(dict.fromkeys(p["sections"] + [c for alt in p["alt"] for c in alt]))
-        probs.append({"label": p["label"], "sections": p["sections"], "alt": p["alt"],
-                      "guides": [g for g in p["guides"] if g["href"]]})
+    probs = [{"label": p["label"], "sections": p["sections"], "alt": p["alt"],
+              "guides": [g for g in p["guides"] if g["href"]]} for p in problems]
+
+    # Topics: the volumes of Basic Legal Concepts. A problem is under each volume that holds one of its guides;
+    # a problem with no guide goes with the problem before it in the table.
+    volume_of = {g["path"]: v["num"] for v in volumes for g in v["guides"]}
+    topics = [{"label": v["name"], "volume": v["num"], "problems": []} for v in volumes]
+    by_num = {t["volume"]: t for t in topics}
+    last = None
+    for i, p in enumerate(probs):
+        nums = list(dict.fromkeys(volume_of[g["href"]] for g in p["guides"] if g["href"] in volume_of))
+        if not nums and last is not None:
+            nums = [last]
+        for n in nums:
+            by_num[n]["problems"].append(i)
+        if nums:
+            last = nums[0]
     sw, nat = f"{DIR}/statewide.html", f"{DIR}/national.html"
     return {"places": places, "counties": counties, "sections": sections, "problems": probs,
+            "topics": [t for t in topics if t["problems"]],
+            "kinds": [{"label": label, "digit": str(i + 1)} for i, label in enumerate(HELP_KINDS)],
             "statewide": {"href": sw, "sections": page_sections.get(sw, [])},
             "national": {"href": nat, "sections": page_sections.get(nat, [])}}
 
@@ -1044,14 +1195,30 @@ def finder_json(d, d_book, resolver, problems, section_labels, page_sections) ->
 def finder_page() -> str:
     return f"""
 <p>{html.escape(SITE_TEXT['finder_intro'])}</p>
-<form class="finder" id="finder">
-  <div><label for="place">Place: county, city, town or village</label>
-  <input id="place" list="places" autocomplete="off" placeholder="For example: Cortland, or Brooklyn">
-  <datalist id="places"></datalist></div>
-  <div><label for="issue">Problem</label>
-  <select id="issue"><option value="">(any problem)</option></select></div>
-  <button type="submit">Show pages</button>
-</form>
+<div class="finder" id="finder">
+<section class="step" aria-labelledby="step-place">
+  <h2 id="step-place">1. Where the case or problem is</h2>
+  <p>{html.escape(SITE_TEXT['finder_place'])}</p>
+  <label for="place">County, city, town or village where the case or problem is</label>
+  <input id="place" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="place-list"
+         autocomplete="off" placeholder="For example: Cortland, or Brooklyn">
+  <div id="place-list" class="picklist" role="listbox" aria-label="Places"></div>
+  <p id="place-chosen" class="chosen" aria-live="polite"></p>
+</section>
+<section class="step" aria-labelledby="step-problem">
+  <h2 id="step-problem">2. What the problem is about</h2>
+  <p>{html.escape(SITE_TEXT['finder_topics'])}</p>
+  <div id="topics" class="chips" role="group" aria-label="Topics"></div>
+  <label for="word">Or a word from the problem, such as rent or custody</label>
+  <input id="word" autocomplete="off">
+  <fieldset id="problems" hidden></fieldset>
+</section>
+<section class="step" aria-labelledby="step-kinds">
+  <h2 id="step-kinds">3. Kinds of help</h2>
+  <p>{html.escape(SITE_TEXT['finder_kinds'])}</p>
+  <div id="kinds" role="group" aria-labelledby="step-kinds"></div>
+</section>
+</div>
 <div id="finder-results" aria-live="polite"></div>
 <noscript><p>The finder needs JavaScript. The <a href="directory/index.html">Directory contents</a> and the
 <a href="directory/users-guide.html#sections-by-problem">Sections by Problem</a> table lead to the same pages.</p></noscript>

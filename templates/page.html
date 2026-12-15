@@ -50,5 +50,8 @@
   {%- endfor %}
   <p>Edition {{ site.edition }}. Text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT. <a href="{{ root }}about.html">About this site</a>.</p>
 </div></footer>
+{%- if page.part == 'directory' %}
+<script src="{{ root }}assets/booklet.js"></script>
+{%- endif %}
 </body>
 </html>

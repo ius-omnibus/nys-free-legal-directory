@@ -18,7 +18,9 @@ def _text(node) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
-def records(pages) -> dict:
+def records(pages, repeated=frozenset()) -> dict:
+    """`repeated` holds (page path, entry id) pairs to leave out: an entry written out on many
+    county pages is listed once, on the page where the one-volume Directory has it."""
     page_list, recs = [], []
 
     def add(pi, anchor, title, heading, text, kind):
@@ -55,9 +57,11 @@ def records(pages) -> dict:
                     flush()
                     heading, anchor = _text(n), n["id"]
                 continue
-            if "see-also" in (n.get("class") or []) or "group-label" in (n.get("class") or []):
+            if {"see-also", "group-label", "page-note"} & set(n.get("class") or []):
                 continue
             if "entry" in (n.get("class") or []):
+                if (page.path, n.get("id", "")) in repeated:
+                    continue
                 name = n.find("strong")
                 add(pi, n.get("id", ""), _text(name).lstrip("▸ ") if name else page.title,
                     f"{page.title} · {heading}" if heading else page.title, _text(n), kind)
