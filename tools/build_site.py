@@ -41,6 +41,17 @@ SITE_TEXT = {
     "finder_topics": "The topics are the volumes of Basic Legal Concepts. Each topic opens a short list of "
                      "problems from the directory's Sections by Problem table, and more than one problem can "
                      "be checked. More than one topic can be open at a time.",
+    # Privacy and safety note on the About page (wording approved December 15, 2026).
+    "privacy": [
+        "This site asks for no name and no account, sets no cookies and does not track readers. What a reader "
+        "types in the search or chooses in the finder stays in the reader’s own browser and is not sent to the site.",
+        "The site is hosted on GitHub Pages. GitHub records the internet (IP) address of each visitor for security "
+        "purposes, as it does for every site it hosts. A link to another organization opens that organization’s "
+        "own website, which has its own privacy practices.",
+        "A browser keeps its own list of the pages opened on a phone or computer. The Quick exit button on every "
+        "page leaves this site at once and opens a weather page. It does not remove the pages from that list. "
+        "A private or incognito window keeps no list once it is closed.",
+    ],
     "booklet_intro": "This page joins the booklet’s directory pages into one, cut down to the sections chosen "
                      "in the finder, so that the whole booklet prints at once.",
     "finder_kinds": "The directory sorts its sections into four kinds of help. All four are included unless "
@@ -1514,6 +1525,8 @@ The pages are made directly from the text of that edition.</p>
 <h2>What this site is</h2>
 <p>{html.escape(SITE['footer'][0])}</p>
 <p>{html.escape(SITE_TEXT['ai_note'])}</p>
+<h2 id="privacy">Privacy and safety</h2>
+{"".join(f"<p>{html.escape(t)}</p>" for t in SITE_TEXT['privacy'])}
 <h2>Dates</h2>
 <p>Each directory entry ends with the date its details were last compared with the organization’s own website
 or an official page. Each guide gives the date its sources were last accessed. Programs, phone numbers and laws
