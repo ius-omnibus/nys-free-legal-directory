@@ -104,11 +104,12 @@ main a{overflow-wrap:anywhere}
 .pick-head{position:sticky;top:0;background:var(--band);border-top:2px solid var(--rule);border-bottom:1px solid var(--rule);padding:.15rem .6rem;font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em}
 .picklist [role=group]:first-child .pick-head{border-top:0}
 .pick-more{padding:.3rem .6rem;font-size:.9rem;color:var(--muted)}
-.finder .chosen{font-weight:700;margin:.5rem 0 0}
+.finder .chosen{list-style:none;padding:0;margin:.5rem 0 0;max-width:36rem}
+.finder .chosen li{display:flex;gap:.75rem;align-items:center;justify-content:space-between;font-weight:700;border:2px solid var(--rule);border-radius:4px;background:var(--paper);padding:.3rem .3rem .3rem .7rem;margin:.35rem 0}
+.finder .chosen button{font-weight:600;padding:.2rem .6rem;border:2px solid var(--accent);background:var(--paper);color:var(--ink);flex:none}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem}
 .chips button{font-weight:600;padding:.35rem .7rem;border:2px solid var(--accent);background:var(--paper);color:var(--ink)}
 .chips button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
-.chips button.star{font-weight:800;border-width:4px;padding:.25rem .6rem}
 .finder fieldset{border:2px solid var(--rule);border-radius:4px;margin:1rem 0 0;padding:.5rem .9rem .75rem;background:var(--paper)}
 .finder legend{font-weight:700;padding:0 .3rem}
 .finder label.check{font-weight:400;display:block;margin:.35rem 0;padding-left:1.7rem;text-indent:-1.7rem}

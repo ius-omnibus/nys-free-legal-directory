@@ -9,7 +9,7 @@
   var KIND_HEAD = {county:'Counties', city:'Cities', town:'Towns', village:'Villages', place:'Other places'};
   var KIND_WORD = {city:'city', town:'town', village:'village', place:'place'};
   var ORDER = ['county','city','town','village','place'], MAX = 40;
-  var state = {place:null, topic:null, word:'', probs:[], kinds:{}};
+  var state = {places:[], topics:[], word:'', probs:[], kinds:{}};
   D.kinds.forEach(function(k){ state.kinds[k.digit] = true; });
 
   function el(tag, attrs, text){ var e = document.createElement(tag); for(var k in attrs) e.setAttribute(k, attrs[k]); if(text != null) e.textContent = text; return e; }
@@ -33,6 +33,7 @@
     var groups = {};
     D.places.forEach(function(p, i){
       var n = norm(p.name), hit;
+      if(state.places.some(function(x){ return same(x, p); })) return;
       if(!q) hit = p.kind === 'county' && p.name === p.county ? 1 : 0;
       else hit = n.indexOf(q) === 0 ? 2 : (n.indexOf(' ' + q) >= 0 || n.indexOf('(' + q) >= 0 ? 1 : 0);
       if(hit) (groups[p.kind] = groups[p.kind] || []).push([hit, i]);
@@ -54,7 +55,6 @@
       list.appendChild(grp);
     });
     if(!any) list.appendChild(el('div', {'class':'pick-more'}, 'No county, city, town or village in the list starts with these letters.'));
-    list.hidden = false; placeIn.setAttribute('aria-expanded', 'true');
   }
   function setActive(i){
     if(active >= 0 && options[active]) options[active].setAttribute('aria-selected', 'false');
@@ -65,25 +65,36 @@
       options[i].scrollIntoView({block:'nearest'});
     }
   }
-  function choosePlace(p, quiet){
-    state.place = p;
-    placeIn.value = p ? placeText(p) : '';
-    list.hidden = !!p; placeIn.setAttribute('aria-expanded', p ? 'false' : 'true');
-    chosen.textContent = p ? placeLine(p) : '';
-    if(!quiet) render();
+  function same(a, b){ return a.name === b.name && a.kind === b.kind && a.county === b.county; }
+  function renderChosen(){
+    chosen.innerHTML = '';
+    state.places.forEach(function(p, i){
+      var li = el('li'); li.appendChild(el('span', {}, placeLine(p)));
+      var rm = el('button', {type:'button', 'data-i':i, 'aria-label':'Remove ' + placeText(p)}, 'Remove');
+      li.appendChild(rm); chosen.appendChild(li);
+    });
   }
-  placeIn.addEventListener('input', function(){ state.place = null; chosen.textContent = ''; renderPlaces(); render(); });
-  placeIn.addEventListener('focus', function(){ if(state.place){ placeIn.select(); } else if(list.hidden) renderPlaces(); });
+  function choosePlace(p, quiet){
+    if(!state.places.some(function(x){ return same(x, p); })) state.places.push(p);
+    placeIn.value = '';
+    renderChosen();
+    if(!quiet){ renderPlaces(); render(); }
+  }
+  chosen.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button') : null; if(!b) return;
+    state.places.splice(+b.getAttribute('data-i'), 1);
+    renderChosen(); render(); placeIn.focus();
+  });
+  placeIn.addEventListener('input', renderPlaces);
   placeIn.addEventListener('keydown', function(e){
     if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
-      if(list.hidden) renderPlaces();
       if(!options.length) return;
       e.preventDefault();
       var n = options.length, i = active + (e.key === 'ArrowDown' ? 1 : -1);
       setActive(i < 0 ? n - 1 : i >= n ? 0 : i);
     } else if(e.key === 'Enter'){
       e.preventDefault();
-      var pick = active >= 0 ? options[active] : (options.length === 1 ? options[0] : null);
+      var pick = active >= 0 ? options[active] : (placeIn.value.trim() && options.length ? options[0] : null);
       if(pick) choosePlace(D.places[+pick.getAttribute('data-i')]);
     } else if(e.key === 'Escape'){ setActive(-1); }
   });
@@ -95,9 +106,7 @@
 
   /* ---- 2. problem ---- */
   D.topics.forEach(function(t, i){
-    var b = el('button', {type:'button', 'aria-pressed':'false', 'data-t':i});
-    if(t.star){ b.className = 'star'; b.appendChild(el('span', {'aria-hidden':'true'}, '★ ')); }
-    b.appendChild(document.createTextNode(t.label));
+    var b = el('button', {type:'button', 'aria-pressed':'false', 'data-t':i}, t.label);
     topicsEl.appendChild(b);
   });
   function wordHits(){
@@ -111,42 +120,42 @@
   }
   function renderProblems(){
     Array.prototype.forEach.call(topicsEl.children, function(b){
-      b.setAttribute('aria-pressed', String(state.topic !== null && +b.getAttribute('data-t') === state.topic));
+      b.setAttribute('aria-pressed', String(state.topics.indexOf(+b.getAttribute('data-t')) >= 0));
     });
     probsEl.innerHTML = '';
-    var ids, legend;
-    if(state.word.trim()){ ids = wordHits(); legend = 'Problems with “' + state.word.trim() + '”'; }
-    else if(state.topic !== null){ ids = D.topics[state.topic].problems; legend = 'Problems under ' + D.topics[state.topic].label; }
-    else { ids = []; legend = ''; }
-    var extra = state.probs.filter(function(i){ return ids.indexOf(i) < 0; });
-    if(!legend && !extra.length){ probsEl.hidden = true; return; }
-    probsEl.hidden = false;
-    function boxes(list){
-      list.forEach(function(i){
+    var listed = {};
+    function group(legend, ids, empty){
+      var fs = el('fieldset'); fs.appendChild(el('legend', {}, legend));
+      if(!ids.length && empty) fs.appendChild(el('p', {}, empty));
+      ids.forEach(function(i){
+        listed[i] = 1;
         var lab = el('label', {'class':'check'}), cb = el('input', {type:'checkbox', value:String(i)});
         cb.checked = state.probs.indexOf(i) >= 0;
         lab.appendChild(cb); lab.appendChild(document.createTextNode(' ' + D.problems[i].label));
-        probsEl.appendChild(lab);
+        fs.appendChild(lab);
       });
+      probsEl.appendChild(fs);
     }
-    probsEl.appendChild(el('legend', {}, legend || 'Problems chosen'));
-    if(legend && !ids.length) probsEl.appendChild(el('p', {}, 'No problem in the list has these words.'));
-    boxes(ids);
-    if(legend && extra.length) probsEl.appendChild(el('p', {'class':'also'}, 'Also chosen:'));
-    boxes(extra);
+    if(state.word.trim()) group('Problems with “' + state.word.trim() + '”', wordHits(), 'No problem in the list has these words.');
+    state.topics.forEach(function(ti){ group('Problems under ' + D.topics[ti].label, D.topics[ti].problems); });
+    var extra = state.probs.filter(function(i){ return !listed[i]; });
+    if(extra.length) group('Also chosen', extra);
+  }
+  function syncBoxes(){
+    Array.prototype.forEach.call(probsEl.querySelectorAll('input'), function(cb){ cb.checked = state.probs.indexOf(+cb.value) >= 0; });
   }
   topicsEl.addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('button') : null; if(!b) return;
-    var t = +b.getAttribute('data-t');
-    state.topic = state.topic === t ? null : t; state.word = ''; wordIn.value = '';
+    var ti = +b.getAttribute('data-t'), at = state.topics.indexOf(ti);
+    if(at >= 0) state.topics.splice(at, 1); else state.topics.push(ti);
     renderProblems(); render();
   });
-  wordIn.addEventListener('input', function(){ state.word = wordIn.value; if(state.word.trim()) state.topic = null; renderProblems(); render(); });
+  wordIn.addEventListener('input', function(){ state.word = wordIn.value; renderProblems(); render(); });
   probsEl.addEventListener('change', function(e){
     var i = +e.target.value, at = state.probs.indexOf(i);
     if(e.target.checked && at < 0) state.probs.push(i);
     if(!e.target.checked && at >= 0) state.probs.splice(at, 1);
-    render();
+    syncBoxes(); render();
   });
 
   /* ---- 3. kinds of help ---- */
@@ -162,10 +171,10 @@
   /* ---- results ---- */
   function kept(codes){ return codes.filter(function(c){ return c === 'RNN' || state.kinds[c.charAt(0)]; }); }
   function query(){
-    var q = new URLSearchParams(), p = state.place;
-    if(p){ q.set('place', p.name); q.set('pk', p.kind); q.set('pc', p.county); }
+    var q = new URLSearchParams();
+    state.places.forEach(function(p){ q.append('place', p.name); q.append('pk', p.kind); q.append('pc', p.county); });
     if(state.probs.length) q.set('p', state.probs.join(','));
-    if(state.topic !== null) q.set('t', String(state.topic));
+    if(state.topics.length) q.set('t', state.topics.join(','));
     var off = D.kinds.filter(function(k){ return !state.kinds[k.digit]; });
     if(off.length) q.set('k', D.kinds.filter(function(k){ return state.kinds[k.digit]; }).map(function(k){ return k.digit; }).join(''));
     return q;
@@ -173,17 +182,20 @@
   function link(href, label){ return el('a', {href:root + href}, label); }
   function render(){
     out.innerHTML = '';
-    var place = state.place, c = place ? D.counties[place.county] : null;
+    var counties = [];
+    state.places.forEach(function(p){ if(counties.indexOf(p.county) < 0) counties.push(p.county); });
+    var place = counties.length > 0;
     var probs = state.probs.map(function(i){ return D.problems[i]; });
     var q = query(), qs = q.toString();
     history.replaceState(null, '', qs ? '?' + qs : location.pathname);
     if(!place && !probs.length){ out.appendChild(el('p', {}, 'No place or problem is chosen yet.')); return; }
     out.appendChild(el('h2', {}, 'Pages for these choices'));
-    if(place) out.appendChild(el('p', {}, placeLine(place)));
+    if(place) out.appendChild(el('p', {}, state.places.map(placeLine).join(' ')));
     if(!probs.length){
-      var ul0 = el('ul'), li0 = el('li'); li0.appendChild(link(c.href, place.county + ': the whole county page')); ul0.appendChild(li0);
+      var ul0 = el('ul');
+      counties.forEach(function(name){ var li0 = el('li'); li0.appendChild(link(D.counties[name].href, name + ': the whole county page')); ul0.appendChild(li0); });
       out.appendChild(ul0);
-      out.appendChild(el('p', {}, 'With a problem chosen as well, the finder cuts the county page down to the sections for that problem and lists the guides.'));
+      out.appendChild(el('p', {}, 'With a problem chosen as well, the finder cuts each county page down to the sections for that problem and lists the guides.'));
       return;
     }
     var union = [], rnn = false, guides = [], seenG = {};
@@ -206,7 +218,7 @@
     out.appendChild(el('p', {}, probs.map(function(p){ return p.label; }).join(' · ')));
     var ol = el('ol', {'class':'booklet-parts'});
     if(union.length){
-      if(c) ol.appendChild(part(c, place.county));
+      counties.forEach(function(name){ ol.appendChild(part(D.counties[name], name)); });
       ol.appendChild(part(D.statewide, 'Statewide'));
       ol.appendChild(part(D.national, 'National Services'));
     }
@@ -226,7 +238,7 @@
       var li = el('li'), any = false, frag = '#s-' + code.replace('.', '-');
       li.appendChild(el('strong', {}, code + ' ' + s.label + ': '));
       function add(href, label){ if(any) li.appendChild(document.createTextNode(' · ')); li.appendChild(link(href, label)); any = true; }
-      if(c && c.sections.indexOf(code) >= 0) add(c.href + frag, place.county);
+      counties.forEach(function(name){ var c = D.counties[name]; if(c.sections.indexOf(code) >= 0) add(c.href + frag, name); });
       if(D.statewide.sections.indexOf(code) >= 0) add(D.statewide.href + frag, 'Statewide');
       if(D.national.sections.indexOf(code) >= 0) add(D.national.href + frag, 'National Services');
       if(!any) li.appendChild(document.createTextNode(place ? 'no entries on these pages' : 'no statewide or national entries'));
@@ -243,27 +255,28 @@
         out.appendChild(ordered(row));
       });
     });
-    if(c){ var pw = el('p'); pw.appendChild(link(c.href, 'The whole ' + place.county + ' page')); out.appendChild(pw); }
+    counties.forEach(function(name){ var pw = el('p'); pw.appendChild(link(D.counties[name].href, 'The whole ' + name + ' page')); out.appendChild(pw); });
   }
 
   /* ---- start, with any choices carried in the address ---- */
   (function(){
-    var q = new URLSearchParams(location.search), name = q.get('place');
-    if(name){
-      var n = norm(name), pk = q.get('pk'), pc = q.get('pc'), hit = null;
+    var q = new URLSearchParams(location.search), pks = q.getAll('pk'), pcs = q.getAll('pc');
+    q.getAll('place').forEach(function(name, k){
+      var n = norm(name), pk = pks[k], pc = pcs[k], hit = null;
       D.places.forEach(function(p){ if(!hit && norm(p.name) === n && (!pk || p.kind === pk) && (!pc || p.county === pc)) hit = p; });
       if(!hit) D.places.forEach(function(p){ if(!hit && (norm(p.name) === n || norm(p.name).indexOf(n + ' (') === 0 || norm(p.name + ' (' + p.county + ')') === n)) hit = p; });
       if(hit) choosePlace(hit, true); else placeIn.value = name;
-    }
+    });
     (q.get('p') || q.get('issue') || '').split(',').forEach(function(x){
       if(/^\d+$/.test(x) && D.problems[+x] && state.probs.indexOf(+x) < 0) state.probs.push(+x);
     });
-    if(/^\d+$/.test(q.get('t') || '') && D.topics[+q.get('t')]) state.topic = +q.get('t');
+    (q.get('t') || '').split(',').forEach(function(x){
+      if(/^\d+$/.test(x) && D.topics[+x] && state.topics.indexOf(+x) < 0) state.topics.push(+x);
+    });
     if(q.get('k') !== null) D.kinds.forEach(function(k){
       state.kinds[k.digit] = q.get('k').indexOf(k.digit) >= 0;
       kindsEl.querySelector('input[value="' + k.digit + '"]').checked = state.kinds[k.digit];
     });
-    if(!state.place) renderPlaces();
-    renderProblems(); render();
+    renderPlaces(); renderProblems(); render();
   })();
 })();

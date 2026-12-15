@@ -61,9 +61,10 @@
   sc.onload = function(){
     var D = window.FINDER_DATA; if(!D) return;
     var probs = (q.get('p') || '').split(',').filter(function(x){ return /^\d+$/.test(x) && D.problems[+x]; }).map(function(x){ return D.problems[+x]; });
-    var county = q.get('pc') && D.counties[q.get('pc')] ? q.get('pc') : null;
+    var counties = [];
+    q.getAll('pc').forEach(function(name){ if(D.counties[name] && counties.indexOf(name) < 0) counties.push(name); });
     var labels = probs.map(function(p){ return p.label; });
-    title.appendChild(document.createTextNode(': ' + (county ? [county] : []).concat(labels).join(' · ')));
+    title.appendChild(document.createTextNode(': ' + counties.concat(labels).join(' · ')));
     var path = location.pathname, ul = el('ul'), search = location.search;
     function item(href, label){
       var li = el('li');
@@ -71,7 +72,7 @@
       else li.appendChild(el('a', {href:root + href + search}, label));
       ul.appendChild(li);
     }
-    if(county) item(D.counties[county].href, county);
+    counties.forEach(function(name){ item(D.counties[name].href, name); });
     item(D.statewide.href, 'Statewide');
     item(D.national.href, 'National Services');
     if(probs.some(function(p){ return p.sections.indexOf('RNN') >= 0; })){
