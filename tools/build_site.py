@@ -38,7 +38,7 @@ SITE_TEXT = {
                     "cities, towns and villages appear as letters are typed.",
     "finder_topics": "The topics are the volumes of Basic Legal Concepts. Each topic opens a short list of "
                      "problems from the directory's Sections by Problem table, and more than one problem can "
-                     "be checked.",
+                     "be checked. A star marks four topics so that they are quick to find in the list.",
     "finder_kinds": "The directory sorts its sections into four kinds of help. All four are included unless "
                     "a box is unchecked.",
     # Opening paragraphs written for the site (not in the Word files of build 1211c).
@@ -1134,6 +1134,8 @@ def parse_problems(ug_nodes, guide_paths) -> list:
     return out
 
 
+# Topics the finder marks with a star so they are quick to find in the list (Basic Legal Concepts volume names).
+STARRED_TOPICS = {"Criminal Cases", "Family Law", "Housing", "Money, Debt and Benefits"}
 HELP_KINDS = ["Courts and Court Help", "Free Lawyers and Legal Funds", "Legal Information",
               "Other Help, not legal help"]  # the Directory's four groups of sections, 1.x to 4.x
 
@@ -1173,7 +1175,11 @@ def finder_json(d, problems, section_labels, page_sections, volumes) -> dict:
     # Topics: the volumes of Basic Legal Concepts. A problem is under each volume that holds one of its guides;
     # a problem with no guide goes with the problem before it in the table.
     volume_of = {g["path"]: v["num"] for v in volumes for g in v["guides"]}
-    topics = [{"label": v["name"], "volume": v["num"], "problems": []} for v in volumes]
+    topics = [{"label": v["name"], "volume": v["num"], "problems": [], "star": v["name"] in STARRED_TOPICS}
+              for v in volumes]
+    absent = STARRED_TOPICS - {t["label"] for t in topics}
+    if absent:
+        print(f"starred topics not among the volumes: {sorted(absent)}", file=sys.stderr)
     by_num = {t["volume"]: t for t in topics}
     last = None
     for i, p in enumerate(probs):

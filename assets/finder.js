@@ -95,7 +95,9 @@
 
   /* ---- 2. problem ---- */
   D.topics.forEach(function(t, i){
-    var b = el('button', {type:'button', 'aria-pressed':'false', 'data-t':i}, t.label);
+    var b = el('button', {type:'button', 'aria-pressed':'false', 'data-t':i});
+    if(t.star){ b.className = 'star'; b.appendChild(el('span', {'aria-hidden':'true'}, '★ ')); }
+    b.appendChild(document.createTextNode(t.label));
     topicsEl.appendChild(b);
   });
   function wordHits(){

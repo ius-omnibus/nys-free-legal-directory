@@ -108,6 +108,7 @@ main a{overflow-wrap:anywhere}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem}
 .chips button{font-weight:600;padding:.35rem .7rem;border:2px solid var(--accent);background:var(--paper);color:var(--ink)}
 .chips button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.chips button.star{font-weight:800;border-width:4px;padding:.25rem .6rem}
 .finder fieldset{border:2px solid var(--rule);border-radius:4px;margin:1rem 0 0;padding:.5rem .9rem .75rem;background:var(--paper)}
 .finder legend{font-weight:700;padding:0 .3rem}
 .finder label.check{font-weight:400;display:block;margin:.35rem 0;padding-left:1.7rem;text-indent:-1.7rem}
