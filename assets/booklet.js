@@ -92,8 +92,11 @@
     if(probs.some(function(p){ return p.sections.indexOf('RNN') >= 0; })){
       var lr = el('li'); lr.appendChild(el('a', {href:root + 'native-nations/index.html'}, 'Resources for Native Nations')); ol.appendChild(lr);
     }
-    var seen = {}, guides = [];
-    probs.forEach(function(p){ p.guides.forEach(function(g){ if(!seen[g.href]){ seen[g.href] = 1; guides.push(g); } }); });
+    var seen = {}, guides = [], skip = (q.get('x') || '').split(',');
+    probs.forEach(function(p){ p.guides.forEach(function(g){
+      if(seen[g.href]) return; seen[g.href] = 1;
+      if(skip.indexOf(g.href.replace(/^.*\//, '').replace(/\.html$/, '')) < 0) guides.push(g);
+    }); });
     if(guides.length){
       var lg = el('li', {}, 'Basic Legal Concepts guides: ');
       guides.forEach(function(g, i){ if(i) lg.appendChild(document.createTextNode('; ')); lg.appendChild(el('a', {href:root + g.href}, g.title)); });
