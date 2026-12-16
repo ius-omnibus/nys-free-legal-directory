@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Find pages by place and problem · NYS Free Legal Help Directory</title>
+<meta name="description" content="Free legal help, court help and defense funds in New York State, county by county, with plain-language guides to the law.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<a class="quick-exit" id="quick-exit" href="https://www.weather.gov/" rel="noreferrer">Quick exit<span class="sr"> (leaves this site and opens a weather page)</span></a>
+<header class="site"><div class="inner">
+  <a class="brand" href="index.html">NYS Free Legal Help &amp; Defense Funds Directory</a>
+  <nav aria-label="Main">
+    <a href="finder.html" aria-current="page">Finder</a>
+    <a href="search.html">Search</a>
+    <a href="directory/index.html">Directory</a>
+    <a href="concepts/index.html">Basic Legal Concepts</a>
+    <a href="native-nations/index.html">Native Nations</a>
+    <a href="about.html">About</a>
+  </nav>
+</div></header>
+<div class="wrap">
+<main id="main">
+<h1>Find pages by place and problem</h1>
+<p class="checked">Text as of the edition of December 11, 2026.</p>
+
+<p>The finder points to the pages of this directory for a place in New York State and a kind of problem: the county page, the directory sections to look in, in the order the directory gives them, and the Basic Legal Concepts guides on that problem. It does not decide anything about a person&#x27;s situation.</p>
+<div class="finder" id="finder">
+<section class="step" aria-labelledby="step-place">
+  <h2 id="step-place">1. Where the case or problem is</h2>
+  <p>For help with a court case, the directory uses the page for the county where the court is, which may not be the county where the person lives. The list shows the 62 counties; cities, towns and villages appear as letters are typed. More than one place can be chosen, for a case or problem that reaches into several counties.</p>
+  <label for="place">County, city, town or village where the case or problem is</label>
+  <input id="place" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="place-list"
+         autocomplete="off" placeholder="For example: Cortland, or Brooklyn">
+  <div id="place-list" class="picklist" role="listbox" aria-label="Places"></div>
+  <ul id="place-chosen" class="chosen" aria-label="Places chosen"></ul>
+  <p id="place-status" class="sr" role="status"></p>
+</section>
+<section class="step" aria-labelledby="step-problem">
+  <h2 id="step-problem">2. What the problem is about</h2>
+  <p>The topics are the volumes of Basic Legal Concepts. Each topic opens a short list of problems from the directory&#x27;s Sections by Problem table, and more than one problem can be checked. More than one topic can be open at a time.</p>
+  <div id="topics" class="chips" role="group" aria-label="Topics"></div>
+  <label for="word">Or a word from the problem, such as rent or custody</label>
+  <input id="word" autocomplete="off">
+  <div id="problems"></div>
+</section>
+<section class="step" aria-labelledby="step-kinds">
+  <h2 id="step-kinds">3. Kinds of help</h2>
+  <p>The directory sorts its sections into four kinds of help. All four are included unless a box is unchecked.</p>
+  <div id="kinds" role="group" aria-labelledby="step-kinds"></div>
+</section>
+</div>
+<p id="finder-status" class="sr" role="status"></p>
+<div id="finder-results"></div>
+<noscript><p>The finder needs JavaScript. The <a href="directory/index.html">Directory contents</a> and the
+<a href="directory/users-guide.html#sections-by-problem">Sections by Problem</a> table lead to the same pages.</p></noscript>
+<script src="assets/finder-data.js"></script>
+<script src="assets/finder.js"></script>
+
+</main>
+</div>
+<footer class="site"><div class="inner">
+  <p>This directory gives general information about New York law and where to find free legal help. It is not legal advice, and reading it does not make anyone a client of a lawyer. Its author is not a lawyer and does not give advice about anyone’s own situation or prepare papers for anyone. Laws, programs and deadlines change, and the right step often turns on the details of a case. For advice about a particular situation, the free legal programs in this directory, or a private lawyer, can help.</p>
+  <p>Research tools that use artificial intelligence (AI) helped find and check the information in this directory and its guides. Each directory entry gives the date its details were last checked, and each guide names its sources in its notes.</p>
+  <p>Edition December 11, 2026. Text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT. <a href="about.html">About this site</a>.</p>
+</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

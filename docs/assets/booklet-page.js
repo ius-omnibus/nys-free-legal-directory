@@ -1,0 +1,116 @@
+/* The whole booklet on one page: the county, Statewide and National pages cut down to the sections
+   the finder chose, joined so that they print in one piece.
+   The choices ride after the # in the address, which is not sent to the server. */
+(function(){
+  var D = window.FINDER_DATA, top = document.getElementById('booklet-top'), body = document.getElementById('booklet-body');
+  var status = document.getElementById('booklet-status');
+  if(!D || !top || !body) return;
+  var root = document.documentElement.getAttribute('data-root') || '';
+  var q = new URLSearchParams(location.hash.length > 1 ? location.hash.slice(1) : location.search.slice(1));
+  var state = '#' + q.toString();
+  if(location.search) history.replaceState(null, '', location.pathname + state);
+  /* Other choices typed or pasted into the address make another booklet. */
+  window.addEventListener('hashchange', function(){ location.reload(); });
+  function el(tag, attrs, text){ var e = document.createElement(tag); for(var k in attrs) e.setAttribute(k, attrs[k]); if(text != null) e.textContent = text; return e; }
+  function say(text){ status.textContent = text; }
+  function listOf(a){ return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+
+  var want = (q.get('s') || '').split(',').filter(function(x){ return /^\d\.\d$/.test(x); });
+  var back = new URLSearchParams(q.toString()); back.delete('s');
+  var finderLink = root + 'finder.html' + (back.toString() ? '#' + back.toString() : '');
+  if(!want.length){
+    var none = el('p', {}, 'No sections are chosen yet. The booklet is made from the choices in the '); none.appendChild(el('a', {href:finderLink}, 'finder')); none.appendChild(document.createTextNode('.'));
+    top.appendChild(none); return;
+  }
+  var counties = [];
+  q.getAll('pc').forEach(function(name){ if(D.counties[name] && counties.indexOf(name) < 0) counties.push(name); });
+  var probs = (q.get('p') || '').split(',').filter(function(x){ return /^\d+$/.test(x) && D.problems[+x]; }).map(function(x){ return D.problems[+x]; });
+  var pages = counties.map(function(name){ return {name:name, page:D.counties[name]}; });
+  pages.push({name:'Statewide', page:D.statewide}); pages.push({name:'National Services Available in NYS', page:D.national});
+  var empty = [];
+  pages = pages.filter(function(p){
+    p.have = p.page.sections.filter(function(code){ return want.indexOf(code) >= 0; });
+    if(!p.have.length) empty.push(p.name);
+    return p.have.length > 0;
+  });
+  var seen = {}, guides = [];
+  probs.forEach(function(p){ p.guides.forEach(function(g){ if(!seen[g.href]){ seen[g.href] = 1; guides.push(g); } }); });
+  var rnn = probs.some(function(p){ return p.sections.indexOf('RNN') >= 0; });
+
+  /* Each directory page comes as a small script file, so the booklet also works from a folder. */
+  var got = {}, next = 0;
+  window.BOOKLET_PART = function(part){ got[part.href] = part; };
+  say('Loading the booklet…');
+  function load(){
+    if(next >= pages.length){ render(); return; }
+    var p = pages[next++], s = el('script', {src:root + 'assets/parts/' + p.page.href.replace(/^.*\//, '').replace(/\.html$/, '') + '.js'});
+    s.onload = load;
+    s.onerror = function(){ p.failed = true; load(); };
+    document.head.appendChild(s);
+  }
+  load();
+
+  function render(){
+    var local = {}, failed = [];
+    var summary = el('p', {'class':'booklet-summary'});
+    summary.appendChild(el('strong', {}, counties.concat(probs.map(function(p){ return p.label; })).join(' · ') || 'Booklet'));
+    top.appendChild(summary);
+    var acts = el('p', {'class':'booklet-actions'}), print = el('button', {type:'button'}, 'Print the whole booklet');
+    print.addEventListener('click', function(){ window.print(); });
+    acts.appendChild(print); acts.appendChild(el('a', {href:finderLink}, 'Change the choices in the finder'));
+    top.appendChild(acts);
+    var nav = el('nav', {'aria-label':'Parts of the booklet', 'class':'booklet-contents'}), ol = el('ol');
+    nav.appendChild(el('h2', {}, 'Parts of the booklet')); nav.appendChild(ol); top.appendChild(nav);
+
+    pages.forEach(function(p, i){
+      var part = got[p.page.href], id = 'part-' + (i + 1);
+      if(!part){ failed.push(p.name); return; }
+      var li = el('li'); li.appendChild(el('a', {href:'#' + id}, p.name));
+      li.appendChild(document.createTextNode(': ' + (p.have.length === 1 ? 'Section ' : 'Sections ') + listOf(p.have)));
+      ol.appendChild(li);
+      var sec = el('section', {'class':'booklet-part', 'aria-labelledby':id});
+      sec.appendChild(el('h2', {id:id, tabindex:'-1'}, part.title));
+      if(part.checked) sec.appendChild(el('p', {'class':'checked'}, part.checked));
+      var pre = el('div', {'class':'booklet-pre'}); pre.innerHTML = part.pre; sec.appendChild(pre);
+      part.sections.forEach(function(s){
+        if(want.indexOf(s[0]) < 0) return;
+        var sid = id + '-s-' + s[0].replace('.', '-');
+        local[p.page.href + '#s-' + s[0].replace('.', '-')] = sid;
+        sec.appendChild(el('h3', {id:sid, tabindex:'-1', 'class':'booklet-section'}, s[1]));
+        var box = el('div'); box.innerHTML = s[2]; sec.appendChild(box);
+      });
+      var whole = el('p', {'class':'booklet-whole'}); whole.appendChild(el('a', {href:root + p.page.href}, 'The whole ' + p.name + ' page')); sec.appendChild(whole);
+      body.appendChild(sec);
+    });
+    if(rnn){
+      var lr = el('li'); lr.appendChild(el('a', {href:root + 'native-nations/index.html'}, 'Resources for Native Nations')); ol.appendChild(lr);
+    }
+    if(guides.length){
+      var lg = el('li'); lg.appendChild(el('a', {href:'#part-guides'}, 'Basic Legal Concepts guides')); ol.appendChild(lg);
+      var gs = el('section', {'class':'booklet-part', 'aria-labelledby':'part-guides'});
+      gs.appendChild(el('h2', {id:'part-guides', tabindex:'-1'}, 'Basic Legal Concepts guides'));
+      var ug = el('ul');
+      guides.forEach(function(g){ var li = el('li'); li.appendChild(el('a', {href:root + g.href}, g.title)); ug.appendChild(li); });
+      gs.appendChild(ug); body.appendChild(gs);
+    }
+    if(empty.length) top.appendChild(el('p', {}, 'No entries in the sections chosen: ' + listOf(empty) + '.'));
+    if(failed.length) top.appendChild(el('p', {}, 'These pages could not be loaded: ' + listOf(failed) + '. Reloading the page may help.'));
+    /* A link to a section that is in the booklet stays in the booklet. */
+    Array.prototype.forEach.call(body.querySelectorAll('a[href]'), function(a){
+      var h = a.getAttribute('href');
+      if(local[h]) a.setAttribute('href', '#' + local[h]);
+      else if(!/^([a-z][a-z0-9+.-]*:|#)/i.test(h)) a.setAttribute('href', root + h);
+    });
+    var shown = pages.length - failed.length;
+    say('The booklet has ' + (shown === 1 ? '1 directory page' : shown + ' directory pages') + (guides.length ? ' and a list of ' + (guides.length === 1 ? '1 guide' : guides.length + ' guides') : '') + '.');
+  }
+
+  /* A link to a place on this page moves there without changing the address, so the choices stay in it. */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null; if(!a) return;
+    var target = document.getElementById(a.getAttribute('href').slice(1)); if(!target) return;
+    e.preventDefault();
+    if(!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.scrollIntoView(); target.focus({preventScroll:true});
+  });
+})();
