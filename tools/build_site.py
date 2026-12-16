@@ -1177,7 +1177,10 @@ def build(src: Path) -> None:
                   crumbs=[{"label": "Finder", "href": "finder.html"}]))
     site.add(Page(path="search.html", title="Search", part="search", body=search_page(), checked=edition_line))
     site.add(Page(path="index.html", title=SITE["title"], part="home",
-                  body=home_page(d, b) + keep_images(cover(d["front"]), "index.html"), checked=edition_line))
+                  body=home_page(d, b, {k: cover_src(keep_images(cover(front), "index.html")) for k, front in
+                                        (("directory", d["front"]), ("concepts", b["front"]),
+                                         ("native", rgroups[0][1]))}),
+                  checked=edition_line))
     site.add(Page(path="about.html", title="About this site", part="about",
                   body=about_page(), checked=edition_line))
 
@@ -1498,8 +1501,18 @@ lead to the same pages.</p></noscript>
 """
 
 
-def home_page(d, b) -> str:
-    intro = next((p for p in d["users_guide"] if isinstance(p, Tag) and p.name == "p"), None)
+def cover_src(cover_html: str) -> str:
+    """The address of a cover drawing, from the figure the site makes for it."""
+    m = re.search(r'<img[^>]*\bsrc="([^"]+)"', cover_html)
+    return m.group(1) if m else ""
+
+
+def home_page(d, b, covers: dict) -> str:
+    def card(href, art, title, words):
+        pic = f'<div class="art"><img src="{html.escape(art)}" alt=""></div>' if art else ""
+        return (f' <div class="card pic">{pic}<div class="words"><h2><a href="{href}">{html.escape(title)}</a></h2>\n'
+                f'  <p>{html.escape(words)}</p></div></div>\n')
+
     return f"""
 <p>Free legal help, court help and funds that pay for a lawyer, bail or other costs, for every county
 of New York State, with plain-language guides to the law. Edition {html.escape(SITE['edition'])}.</p>
@@ -1508,16 +1521,16 @@ of New York State, with plain-language guides to the law. Edition {html.escape(S
   <div class="row"><input id="hq" type="search" autocomplete="off"><button type="submit">Search</button></div>
 </form>
 <script src="assets/home-search.js"></script>
-<div class="cards">
- <div class="card"><h2><a href="finder.html">Find pages by place and problem</a></h2>
-  <p>A county, city, town or village, and a kind of problem, lead to the county page, the sections to look in and the guides on that problem.</p></div>
- <div class="card"><h2><a href="directory/index.html">Directory</a></h2>
-  <p>Statewide and national programs, then each area and each of the 62 counties, in fourteen sections from courts to crisis hotlines.</p></div>
- <div class="card"><h2><a href="concepts/index.html">Basic Legal Concepts</a></h2>
-  <p>Short explanations of common legal problems, in 19 volumes, with the source for each point, a Glossary and Common Forms.</p></div>
- <div class="card"><h2><a href="native-nations/index.html">Resources for Native Nations</a></h2>
-  <p>Legal help and government programs for all Native nations, and a section for each Nation in New York.</p></div>
-</div>
+<div class="cards home">
+{card("finder.html", "assets/finder-card.svg", "Find pages by place and problem",
+      "A county, city, town or village, and a kind of problem, lead to the county page, the sections to look in "
+      "and the guides on that problem.")}{card("directory/index.html", covers.get("directory", ""), "Directory",
+      "Statewide and national programs, then each area and each of the 62 counties, in fourteen sections from "
+      "courts to crisis hotlines.")}{card("concepts/index.html", covers.get("concepts", ""), "Basic Legal Concepts",
+      "Short explanations of common legal problems, in 19 volumes, with the source for each point, a Glossary "
+      "and Common Forms.")}{card("native-nations/index.html", covers.get("native", ""), "Resources for Native Nations",
+      "Legal help and government programs for all Native nations, and a section for each Nation in and around "
+      "New York.")}</div>
 """
 
 

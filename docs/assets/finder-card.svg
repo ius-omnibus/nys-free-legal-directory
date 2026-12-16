@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1250" width="1700" height="1250" role="img" aria-label="A magnifying glass over a map pin, in front of the pages of a booklet">
+  <rect width="1700" height="1250" fill="#fff"/>
+  <!-- the booklet's pages, in grey behind -->
+  <g fill="#fff" stroke="#8a8a8a" stroke-width="14" stroke-linejoin="round">
+    <rect x="330" y="150" width="700" height="900" rx="12"/>
+    <rect x="240" y="230" width="700" height="900" rx="12"/>
+  </g>
+  <g fill="none" stroke="#8a8a8a" stroke-width="10" stroke-linecap="round">
+    <rect x="310" y="310" width="90" height="90" rx="6"/>
+    <path d="M440 330H860M440 380H760"/>
+    <rect x="310" y="480" width="90" height="90" rx="6"/>
+    <path d="M440 500H860M440 550H700"/>
+    <rect x="310" y="650" width="90" height="90" rx="6"/>
+    <path d="M440 670H860M440 720H780"/>
+    <rect x="310" y="820" width="90" height="90" rx="6"/>
+    <path d="M440 840H860M440 890H720"/>
+    <path d="M310 1010H860"/>
+  </g>
+  <!-- the magnifying glass and the map pin, in black in front -->
+  <path d="M1262 842L1490 1070" fill="none" stroke="#000" stroke-width="70" stroke-linecap="round"/>
+  <circle cx="1050" cy="630" r="310" fill="#fff" stroke="#000" stroke-width="28"/>
+  <g fill="none" stroke="#000" stroke-width="22" stroke-linejoin="round">
+    <path d="M1050 820C940 690 900 610 900 540a150 150 0 1 1 300 0c0 70-40 150-150 280Z"/>
+    <circle cx="1050" cy="540" r="56"/>
+  </g>
+</svg>

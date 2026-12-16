@@ -6,6 +6,16 @@
 <meta name="referrer" content="no-referrer">
 <title>{{ page.title }} · {{ site.short }}</title>
 <meta name="description" content="{{ page.description or site.description }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description or site.description }}">
+<meta property="og:url" content="{{ site.url }}{{ '' if page.path == 'index.html' else page.path }}">
+<meta property="og:image" content="{{ site.url }}{{ site.card }}">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="{{ site.card_alt }}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{{ root }}assets/style.css">
 </head>
 <body>
