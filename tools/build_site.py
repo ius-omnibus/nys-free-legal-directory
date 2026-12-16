@@ -41,6 +41,10 @@ SITE_TEXT = {
     "finder_topics": "The topics are the volumes of Basic Legal Concepts. Each topic opens a short list of "
                      "problems from the directory's Sections by Problem table, and more than one problem can "
                      "be checked. More than one topic can be open at a time.",
+    # Credit line on the About page (wording approved December 16, 2026). The first sentence is set in bold.
+    "credit": ["Compiled by Ius Omnibus.",
+               "The compiler holds a bachelor’s degree in paralegal studies. The compiler is not a lawyer, "
+               "and this site is legal information, not legal advice."],
     # Privacy and safety note on the About page (wording approved December 15, 2026).
     "privacy": [
         "This site asks for no name and no account, sets no cookies and does not track readers. What a reader "
@@ -1523,6 +1527,7 @@ def about_page() -> str:
 Basic Legal Concepts and Resources for Native Nations, edition {html.escape(SITE['edition'])}.
 The pages are made directly from the text of that edition.</p>
 <h2>What this site is</h2>
+<p><strong>{html.escape(SITE_TEXT['credit'][0])}</strong> {html.escape(SITE_TEXT['credit'][1])}</p>
 <p>{html.escape(SITE['footer'][0])}</p>
 <p>{html.escape(SITE_TEXT['ai_note'])}</p>
 <h2 id="privacy">Privacy and safety</h2>
