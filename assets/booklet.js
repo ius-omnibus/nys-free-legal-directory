@@ -101,7 +101,11 @@
     }
     parts.appendChild(el('p', {'class':'booklet-head'}, 'Parts of the booklet:'));
     parts.appendChild(ol);
-    var one = el('p', {'class':'booklet-one'}); one.appendChild(el('a', {href:root + 'booklet.html' + state}, 'The whole booklet on one page, for printing'));
+    var one = el('ul', {'class':'booklet-one'}), plain = new URLSearchParams(q.toString()), withG = new URLSearchParams(q.toString());
+    plain.delete('g'); withG.set('g', '1');
+    function printable(u, label){ var li = el('li'); li.appendChild(el('a', {href:root + 'booklet.html#' + u.toString()}, label)); one.appendChild(li); }
+    if(guides.length) printable(withG, 'Full printable booklet (with guides)');
+    printable(plain, guides.length ? 'Full printable booklet (directory only)' : 'Full printable booklet');
     parts.appendChild(one);
   };
   document.head.appendChild(sc);

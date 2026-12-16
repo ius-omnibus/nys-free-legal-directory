@@ -1,17 +1,17 @@
 # NYS Free Legal Help & Defense Funds Directory: website
 
-This repository builds a website from the NYS Free Legal Help & Defense Funds Directory and its two companion resources, Basic Legal Concepts and Resources for Native Nations. The site is meant for GitHub Pages and is served from the `docs/` folder.
+This repository builds a website from the NYS Free Legal Help & Defense Funds Directory and its two companion resources, Basic Legal Concepts and Resources for Native Nations.
 
-The repository is private while the site is being built.
+The site is at <https://ius-omnibus.github.io/nys-free-legal-directory/>. GitHub Pages serves it from the `docs/` folder of the `main` branch.
 
 ## What the site has
 
 - **Directory:** the User's Guide, Statewide, National Services Available in NYS, every area page and all 62 county pages, and the Index of Places.
 - **Basic Legal Concepts:** the 19 volumes, one page per guide with its notes, plus Common Forms and the Glossary.
 - **Resources for Native Nations:** the introduction, For All Native Nations, and a page for each Nation. In the book, this resource ends with a copy of the volume "Native Nations and the Law". On the site, a contents page stands for that copy and links to the same guides in Basic Legal Concepts, Volume 17.
-- **Finder:** a reader picks one or more places where the case or problem is (the 62 counties are listed; cities, towns and villages appear as letters are typed), then one or more topics (the Basic Legal Concepts volumes) and one or more problems from the Sections by Problem table, and may uncheck any of the directory's four kinds of help. The finder then offers a booklet: each county page, Statewide and National Services cut down to the sections for those problems, and the guides. It points to pages only.
+- **Finder:** a reader picks one or more places where the case or problem is (the 62 counties are listed; cities, towns and villages appear as letters are typed), then one or more topics (the Basic Legal Concepts volumes) and one or more problems from the Sections by Problem table, and may uncheck any of the directory's four kinds of help. The finder then offers a booklet: each county page, Statewide and National Services cut down to the sections for those problems, and the guides. The booklet's two printable versions come first in the results, and the order of sections that the book's Sections by Problem table gives for each problem is in a box that opens. The finder points to pages only.
 
-- **Booklet on one page:** `booklet.html` joins the booklet's county, Statewide and National pages, cut down to the chosen sections, so that the whole booklet prints at once. It reads each page from a small file in `assets/parts/`, written by the build.
+- **Booklet on one page:** `booklet.html` joins the booklet's county, Statewide and National pages, cut down to the chosen sections, so that the whole booklet prints at once. It has two versions: with the guides in full after the directory pages (`g=1` in the address), and with the guides as a list of links (directory only). It reads each directory page from a small file in `assets/parts/` and each guide from one in `assets/parts/guides/`, all written by the build.
 
 - **Home page and link preview:** the home page's four cards carry the three cover drawings and a drawing for the finder (`assets/finder-card.svg`). `assets/social-card.png` is the picture a shared link shows; its full address comes from `SITE["url"]` in `tools/sitekit.py`, which has to match where the site is published.
 
@@ -24,6 +24,7 @@ Each page shows when its information was last checked: directory pages give the 
 ## Privacy and reading aids
 
 - What a reader types or chooses in the finder, the booklet and the search stays in the browser. It is kept after the `#` in the address, which a browser does not send to the server, and the pages ask browsers not to pass the address on to other sites (`referrer` set to `no-referrer`). The site sets no cookies and loads nothing from other sites.
+- Every page carries a Content-Security-Policy tag (in `templates/page.html`) that lets the browser load scripts, styles and pictures from this site only. The pages have no inline scripts and no `style` attributes, and anything added later has to keep to that or the browser will block it.
 - Each entry's name is a heading, one level under its section. An entry marked with a triangle in the book is one level lower than the entry or courthouse line it belongs to.
 - Phone numbers are `tel:` links. A printed page uses light colours and shows the address of each outside link.
 - The finder, the booklet and the search report their results to screen readers in a status line.

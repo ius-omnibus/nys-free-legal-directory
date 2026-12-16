@@ -170,6 +170,16 @@ ul.tree>li li{font-weight:400}
 .quick-exit:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 footer.site .inner{padding-bottom:4.5rem}
 .booklet-one{font-weight:700}
+ul.booklet-one{list-style:none;padding:0;margin:.6rem 0}
+ul.booklet-one li{margin:.3rem 0}
+.booklet-head{margin:.9rem 0 .2rem}
+/* The order of sections for each problem: a box that opens, so the finder's results stay short. */
+.order-box{border:2px solid var(--rule);border-radius:8px;background:var(--band);padding:.2rem 1rem;margin:1.25rem 0}
+.order-box summary{font-weight:700;cursor:pointer;padding:.45rem 0}
+.order-box summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.order-box h4{margin:.9rem 0 .2rem}
+.order-box[open]{padding-bottom:.6rem}
+.booklet-guide .notes{font-size:.92rem}
 .booklet-contents h2{font-size:1.2rem;margin-top:1.25rem}
 .booklet-part>h2{font-size:1.6rem;border-top:4px solid var(--accent);margin-top:3rem}
 .booklet-part h2:focus,.booklet-part h3:focus{outline:none}
