@@ -186,6 +186,7 @@
     return q;
   }
   function link(href, label){ return el('a', {href:root + href}, label); }
+  var orderOpen = false;
   function render(){
     out.innerHTML = '';
     var counties = [];
@@ -225,6 +226,7 @@
     }
     out.appendChild(el('h3', {}, 'Booklet'));
     out.appendChild(el('p', {}, probs.map(function(p){ return p.label; }).join(' · ')));
+    var printable = el('ul', {'class':'booklet-one'}); out.appendChild(printable);
     var ol = el('ol', {'class':'booklet-parts'});
     if(union.length){
       counties.forEach(function(name){ ol.appendChild(part(D.counties[name], name)); });
@@ -237,12 +239,16 @@
       guides.forEach(function(g){ var li = el('li'); li.appendChild(link(g.href, g.title)); ug.appendChild(li); });
       lg.appendChild(ug); ol.appendChild(lg);
     }
+    out.appendChild(el('p', {'class':'booklet-head'}, 'Parts of the booklet, one at a time:'));
     out.appendChild(ol);
     if(pages){
       var u1 = new URLSearchParams(qs); u1.set('s', union.join(','));
-      var one = el('p', {'class':'booklet-one'}); one.appendChild(link('booklet.html#' + u1.toString(), 'The whole booklet on one page, for printing'));
-      out.appendChild(one);
-    }
+      var u2 = new URLSearchParams(u1.toString()); u2.set('g', '1');
+      var l1 = el('li'), l2 = el('li');
+      if(guides.length){ l1.appendChild(link('booklet.html#' + u2.toString(), 'Full printable booklet (with guides)')); printable.appendChild(l1); }
+      l2.appendChild(link('booklet.html#' + u1.toString(), guides.length ? 'Full printable booklet (directory only)' : 'Full printable booklet'));
+      printable.appendChild(l2);
+    } else out.removeChild(printable);
     say(resultStatus, 'Results updated: ' + count(pages, 'booklet page', 'booklet pages') + ' and ' + count(guides.length, 'guide.', 'guides.'), 900);
     if(!place) out.appendChild(el('p', {}, 'With a place chosen as well, the booklet starts with that county’s page.'));
     if(!union.length && !rnn) out.appendChild(el('p', {}, 'No section is left with these kinds of help unchecked.'));
@@ -260,16 +266,24 @@
       return li;
     }
     function ordered(codes){ var o = el('ol'); kept(codes).forEach(function(code){ var li = sectionItem(code); if(li) o.appendChild(li); }); return o; }
+    /* The order the book gives for each problem sits in a box that opens, so the results stay short. */
+    var box = el('details', {'class':'order-box'}), any = false;
+    if(orderOpen) box.setAttribute('open', '');
+    box.appendChild(el('summary', {}, 'A possible approach: sections to try, in order'));
+    box.appendChild(el('p', {}, 'The directory’s Sections by Problem table lists, for each problem, the sections to try, in order. These are the same pages as in the booklet above.'));
     probs.forEach(function(p){
       if(!kept(p.sections.concat.apply(p.sections, p.alt)).length) return;
-      out.appendChild(el('h3', {}, 'Sections in the directory’s order for: ' + p.label));
-      if(kept(p.sections).length) out.appendChild(ordered(p.sections));
+      any = true;
+      box.appendChild(el('h4', {}, p.label));
+      if(kept(p.sections).length) box.appendChild(ordered(p.sections));
       p.alt.forEach(function(row){
         if(!kept(row).length) return;
-        out.appendChild(el('p', {}, 'Another way in, also in order:'));
-        out.appendChild(ordered(row));
+        box.appendChild(el('p', {}, 'Another way in, also in order:'));
+        box.appendChild(ordered(row));
       });
     });
+    box.addEventListener('toggle', function(){ orderOpen = box.open; });
+    if(any) out.appendChild(box);
     counties.forEach(function(name){ var pw = el('p'); pw.appendChild(link(D.counties[name].href, 'The whole ' + name + ' page')); out.appendChild(pw); });
   }
 

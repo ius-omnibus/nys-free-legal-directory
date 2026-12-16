@@ -1,5 +1,6 @@
 /* The whole booklet on one page: the county, Statewide and National pages cut down to the sections
-   the finder chose, joined so that they print in one piece.
+   the finder chose, joined so that they print in one piece. With g=1 in the address the guides are
+   printed in full after them; without it they are a list of links.
    The choices ride after the # in the address, which is not sent to the server. */
 (function(){
   var D = window.FINDER_DATA, top = document.getElementById('booklet-top'), body = document.getElementById('booklet-body');
@@ -36,28 +37,34 @@
   var seen = {}, guides = [];
   probs.forEach(function(p){ p.guides.forEach(function(g){ if(!seen[g.href]){ seen[g.href] = 1; guides.push(g); } }); });
   var rnn = probs.some(function(p){ return p.sections.indexOf('RNN') >= 0; });
+  var full = q.get('g') === '1' && guides.length > 0;
+  function version(on){ var v = new URLSearchParams(q.toString()); if(on) v.set('g', '1'); else v.delete('g'); return root + 'booklet.html#' + v.toString(); }
 
-  /* Each directory page comes as a small script file, so the booklet also works from a folder. */
+  /* Each directory page, and each guide, comes as a small script file, so the booklet also works from a folder. */
   var got = {}, next = 0;
+  function stem(href){ return href.replace(/^.*\//, '').replace(/\.html$/, ''); }
+  var files = pages.map(function(p){ return 'assets/parts/' + stem(p.page.href) + '.js'; });
+  if(full) guides.forEach(function(g){ files.push('assets/parts/guides/' + stem(g.href) + '.js'); });
   window.BOOKLET_PART = function(part){ got[part.href] = part; };
   say('Loading the booklet…');
   function load(){
-    if(next >= pages.length){ render(); return; }
-    var p = pages[next++], s = el('script', {src:root + 'assets/parts/' + p.page.href.replace(/^.*\//, '').replace(/\.html$/, '') + '.js'});
-    s.onload = load;
-    s.onerror = function(){ p.failed = true; load(); };
+    if(next >= files.length){ render(); return; }
+    var s = el('script', {src:root + files[next++]});
+    s.onload = load; s.onerror = load;
     document.head.appendChild(s);
   }
   load();
 
   function render(){
-    var local = {}, failed = [];
+    var local = {}, failed = [], inFull = 0;
     var summary = el('p', {'class':'booklet-summary'});
     summary.appendChild(el('strong', {}, counties.concat(probs.map(function(p){ return p.label; })).join(' · ') || 'Booklet'));
     top.appendChild(summary);
     var acts = el('p', {'class':'booklet-actions'}), print = el('button', {type:'button'}, 'Print the whole booklet');
     print.addEventListener('click', function(){ window.print(); });
-    acts.appendChild(print); acts.appendChild(el('a', {href:finderLink}, 'Change the choices in the finder'));
+    acts.appendChild(print);
+    if(guides.length) acts.appendChild(el('a', {href:version(!full)}, full ? 'The booklet without the guides (directory only)' : 'The booklet with the guides in full'));
+    acts.appendChild(el('a', {href:finderLink}, 'Change the choices in the finder'));
     top.appendChild(acts);
     var nav = el('nav', {'aria-label':'Parts of the booklet', 'class':'booklet-contents'}), ol = el('ol');
     nav.appendChild(el('h2', {}, 'Parts of the booklet')); nav.appendChild(ol); top.appendChild(nav);
@@ -90,19 +97,42 @@
       var gs = el('section', {'class':'booklet-part', 'aria-labelledby':'part-guides'});
       gs.appendChild(el('h2', {id:'part-guides', tabindex:'-1'}, 'Basic Legal Concepts guides'));
       var ug = el('ul');
-      guides.forEach(function(g){ var li = el('li'); li.appendChild(el('a', {href:root + g.href}, g.title)); ug.appendChild(li); });
-      gs.appendChild(ug); body.appendChild(gs);
+      if(full){
+        guides.forEach(function(g, i){
+          var part = got[g.href], gid = 'guide-' + (i + 1);
+          if(!part){ failed.push(g.title); return; }
+          local[g.href] = gid; inFull++;
+          var li = el('li'); li.appendChild(el('a', {href:'#' + gid}, part.title)); ug.appendChild(li);
+          var art = el('article', {'class':'booklet-guide', 'aria-labelledby':gid});
+          art.appendChild(el('h3', {id:gid, tabindex:'-1', 'class':'booklet-section'}, part.title));
+          if(part.checked) art.appendChild(el('p', {'class':'checked'}, part.checked));
+          var box = el('div'); box.innerHTML = part.html; art.appendChild(box);
+          var own = el('p', {'class':'booklet-whole'}); own.appendChild(el('a', {href:root + g.href}, 'This guide on its own page')); art.appendChild(own);
+          gs.appendChild(art);
+        });
+        lg.appendChild(ug);
+      } else {
+        guides.forEach(function(g){ var li = el('li'); li.appendChild(el('a', {href:root + g.href}, g.title)); ug.appendChild(li); });
+        gs.appendChild(el('p', {}, 'This version lists the guides by title.'));
+        gs.appendChild(ug);
+        var more = el('p', {'class':'booklet-one'}); more.appendChild(el('a', {href:version(true)}, 'The booklet with the guides in full')); gs.appendChild(more);
+      }
+      body.appendChild(gs);
     }
     if(empty.length) top.appendChild(el('p', {}, 'No entries in the sections chosen: ' + listOf(empty) + '.'));
-    if(failed.length) top.appendChild(el('p', {}, 'These pages could not be loaded: ' + listOf(failed) + '. Reloading the page may help.'));
+    if(failed.length) top.appendChild(el('p', {}, 'These parts could not be loaded: ' + listOf(failed) + '. Reloading the page may help.'));
     /* A link to a section that is in the booklet stays in the booklet. */
     Array.prototype.forEach.call(body.querySelectorAll('a[href]'), function(a){
       var h = a.getAttribute('href');
+      if(/^([a-z][a-z0-9+.-]*:|#)/i.test(h)) return;
+      var cut = h.indexOf('#'), page = cut < 0 ? h : h.slice(0, cut), frag = cut < 0 ? '' : h.slice(cut + 1);
       if(local[h]) a.setAttribute('href', '#' + local[h]);
-      else if(!/^([a-z][a-z0-9+.-]*:|#)/i.test(h)) a.setAttribute('href', root + h);
+      else if(frag && local[page] && /^guide-/.test(local[page]) && document.getElementById(frag)) a.setAttribute('href', '#' + frag);
+      else a.setAttribute('href', root + h);
     });
-    var shown = pages.length - failed.length;
-    say('The booklet has ' + (shown === 1 ? '1 directory page' : shown + ' directory pages') + (guides.length ? ' and a list of ' + (guides.length === 1 ? '1 guide' : guides.length + ' guides') : '') + '.');
+    var shown = pages.filter(function(p){ return got[p.page.href]; }).length;
+    function n(k, one, many){ return k === 1 ? '1 ' + one : k + ' ' + many; }
+    say('The booklet has ' + n(shown, 'directory page', 'directory pages') + (full ? ' and ' + n(inFull, 'guide', 'guides') + ' in full' : guides.length ? ' and a list of ' + n(guides.length, 'guide', 'guides') : '') + '.');
   }
 
   /* A link to a place on this page moves there without changing the address, so the choices stay in it. */

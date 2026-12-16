@@ -56,8 +56,8 @@ SITE_TEXT = {
         "page leaves this site at once and opens a weather page. It does not remove the pages from that list. "
         "A private or incognito window keeps no list once it is closed.",
     ],
-    "booklet_intro": "This page joins the booklet’s directory pages into one, cut down to the sections chosen "
-                     "in the finder, so that the whole booklet prints at once.",
+    "booklet_intro": "This page joins the booklet into one, so that it prints at once: the directory pages, cut "
+                     "down to the sections chosen in the finder, and, where chosen, the guides in full.",
     "finder_kinds": "The directory sorts its sections into four kinds of help. All four are included unless "
                     "a box is unchecked.",
     # Opening paragraphs written for the site (not in the Word files of build 1211c).
@@ -1208,6 +1208,20 @@ def build(src: Path) -> None:
         (parts_dir / (Path(path).stem + ".js")).write_text(
             "window.BOOKLET_PART && window.BOOKLET_PART(" + _json.dumps(part, ensure_ascii=False, separators=(",", ":")) + ");\n",
             encoding="utf-8")
+    # The guides the finder can name, in full, for the booklet that prints with its guides.
+    guide_paths_used = sorted({g["href"] for p in finder_data["problems"] for g in p["guides"]})
+    note_ids: dict[str, int] = {}
+    for path in guide_paths_used:
+        for i in set(re.findall(r'\bid="([nr]-\d+)"', site.pages[path].body)):
+            note_ids[i] = note_ids.get(i, 0) + 1
+    unique_notes = all(v == 1 for v in note_ids.values())
+    (parts_dir / "guides").mkdir(parents=True, exist_ok=True)
+    for path in guide_paths_used:
+        part = booklet_guide(site.pages[path], set(site.pages), part_problems, unique_notes)
+        (parts_dir / "guides" / (Path(path).stem + ".js")).write_text(
+            "window.BOOKLET_PART && window.BOOKLET_PART(" + _json.dumps(part, ensure_ascii=False, separators=(",", ":")) + ");\n",
+            encoding="utf-8")
+    print(f"booklet: {len(guide_paths_used)} guides in full; note ids {'kept' if unique_notes else 'dropped (some repeat)'}")
     print(f"booklet: {len(booklet_pages)} parts" + (f"; {len(part_problems)} links did not resolve: {part_problems[:10]}" if part_problems else ""))
     img_dir.mkdir(parents=True, exist_ok=True)
     for srcp, name in images.items():
@@ -1222,12 +1236,41 @@ def build(src: Path) -> None:
 
 # --------------------------------------------------------------------------- booklet
 
-def booklet_part(page, known: set, problems: list) -> dict:
-    """One directory page as data for the one-page booklet: its opening lines and each numbered section.
+def booklet_fragment(nodes, page, known: set, problems: list, shift: int = 1, keep_id=None) -> str:
+    """Page content made ready for the one-page booklet, which sits at the top of the site and joins pages.
 
-    The booklet page sits at the top of the site and joins several pages, so ids are dropped (they would
-    repeat), headings go one level down, and links are rewritten to work from the top of the site.
+    Ids are dropped unless `keep_id` says an id cannot repeat, headings go `shift` levels down, and links
+    are rewritten to work from the top of the site.
     """
+    box = BeautifulSoup("".join(str(n) for n in nodes), "html.parser")
+    for t in box.find_all(True):
+        if t.name == "span" and t.get("id") and not t.contents and not (keep_id and keep_id(t["id"])):
+            t.decompose()
+            continue
+        if t.get("id") and not (keep_id and keep_id(t["id"])):
+            del t["id"]
+        if re.fullmatch(r"h[2-6]", t.name):
+            t.name = f"h{min(int(t.name[1]) + shift, 6)}"
+        for attr in ("href", "src"):
+            v = t.get(attr)
+            if not v or re.match(r"[a-z][a-z0-9+.-]*:", v):
+                continue
+            if v.startswith("#"):
+                if keep_id and keep_id(v[1:]):
+                    continue
+                v = page.path + v
+            elif v.startswith("../"):
+                v = v[3:]
+            else:
+                problems.append(f"{page.path}: {v}")
+            if attr == "href" and v.split("#")[0] not in known:
+                problems.append(f"{page.path}: {v}")
+            t[attr] = v
+    return str(box).strip()
+
+
+def booklet_part(page, known: set, problems: list) -> dict:
+    """One directory page as data for the one-page booklet: its opening lines and each numbered section."""
     soup = BeautifulSoup(page.body, "html.parser")
     pre, sections, cur = [], [], None
     for n in list(soup.contents):
@@ -1244,34 +1287,21 @@ def booklet_part(page, known: set, problems: list) -> dict:
             if cur is None and n.name == "p" and n.get_text().lstrip().startswith("On this page:"):
                 continue
         (pre if cur is None else cur[2]).append(n)
+    return {"href": page.path, "title": page.title, "checked": page.checked,
+            "pre": booklet_fragment(pre, page, known, problems),
+            "sections": [[code, label, booklet_fragment(nodes, page, known, problems)] for code, label, nodes in sections]}
 
-    def fragment(nodes) -> str:
-        box = BeautifulSoup("".join(str(n) for n in nodes), "html.parser")
-        for t in box.find_all(True):
-            if t.name == "span" and t.get("id") and not t.contents:
-                t.decompose()
-                continue
-            if t.get("id"):
-                del t["id"]
-            if re.fullmatch(r"h[2-5]", t.name):
-                t.name = f"h{int(t.name[1]) + 1}"
-            for attr in ("href", "src"):
-                v = t.get(attr)
-                if not v or re.match(r"[a-z][a-z0-9+.-]*:", v):
-                    continue
-                if v.startswith("#"):
-                    v = page.path + v
-                elif v.startswith("../"):
-                    v = v[3:]
-                else:
-                    problems.append(f"{page.path}: {v}")
-                if attr == "href" and v.split("#")[0] not in known:
-                    problems.append(f"{page.path}: {v}")
-                t[attr] = v
-        return str(box).strip()
 
-    return {"href": page.path, "title": page.title, "checked": page.checked, "pre": fragment(pre),
-            "sections": [[code, label, fragment(nodes)] for code, label, nodes in sections]}
+NOTE_ID = re.compile(r"[nr]-\d+")
+
+
+def booklet_guide(page, known: set, problems: list, unique_notes: bool) -> dict:
+    """One guide in full as data for the one-page booklet. Its title becomes a third-level heading there,
+    so its own headings go two levels down. Note numbers keep their ids when no two guides share one."""
+    soup = BeautifulSoup(page.body, "html.parser")
+    keep = (lambda i: bool(NOTE_ID.fullmatch(i))) if unique_notes else None
+    return {"href": page.path, "title": page.title, "checked": page.checked,
+            "html": booklet_fragment(list(soup.contents), page, known, problems, shift=2, keep_id=keep)}
 
 
 def booklet_page() -> str:
