@@ -13,6 +13,8 @@ The repository is private while the site is being built.
 
 - **Booklet on one page:** `booklet.html` joins the booklet's county, Statewide and National pages, cut down to the chosen sections, so that the whole booklet prints at once. It reads each page from a small file in `assets/parts/`, written by the build.
 
+- **Home page and link preview:** the home page's four cards carry the three cover drawings and a drawing for the finder (`assets/finder-card.svg`). `assets/social-card.png` is the picture a shared link shows; its full address comes from `SITE["url"]` in `tools/sitekit.py`, which has to match where the site is published.
+
 - **Search:** looks through the directory entries, the guides, the Glossary and Common Forms. It stands in for the book's Word Index, whose page numbers do not apply on the web. A place name also shows its county page.
 
 A county page follows its county file: the county's own programs and the regional ones that serve it are written out, and Statewide and National Services are linked ("See also three courts under Statewide"). The book's page references ("p. 22") are links.

@@ -59,6 +59,22 @@ footer.site p{margin:.4rem 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:1rem 0}
 .card{border:2px solid var(--rule);border-radius:8px;padding:1rem}
 .card h2{border:0;margin:0 0 .4rem;padding:0;font-size:1.2rem}
+/* Home page: the four cards sit in one row on a wide screen, two by two on a middle one, then one by one. */
+main:has(>.cards.home){max-width:none}
+main:has(>.cards.home)>p,main:has(>.cards.home)>form{max-width:var(--max)}
+.cards.home{grid-template-columns:1fr}
+@media (min-width:34rem){.cards.home{grid-template-columns:1fr 1fr}}
+@media (min-width:62rem){.cards.home{grid-template-columns:repeat(4,1fr)}}
+/* Home page: each card is one large link, with its cover drawing above its name. */
+.card.pic{position:relative;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.card.pic .art{background:#fff;border-bottom:2px solid var(--rule);aspect-ratio:4/3;padding:.6rem;min-height:0;overflow:hidden}
+.card.pic .art img{width:100%;height:100%;object-fit:contain;display:block}
+.card.pic .words{padding:.8rem 1rem 1rem}
+.card.pic p{margin:0}
+.card.pic h2 a::after{content:"";position:absolute;inset:0}
+.card.pic:hover{border-color:var(--accent)}
+.card.pic h2 a:focus-visible{outline:none}
+.card.pic:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 .grid-list{columns:14rem;column-gap:2rem;padding-left:1.2rem}
 button{font:inherit;font-weight:700;padding:.5rem 1.1rem;border:0;border-radius:4px;background:var(--accent);color:var(--accent-ink);cursor:pointer;justify-self:start}
 #finder-results h2{font-size:1.2rem}

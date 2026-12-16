@@ -17,6 +17,11 @@ SITE = {
     "short": "NYS Free Legal Help Directory",
     "description": "Free legal help, court help and defense funds in New York State, county by county, with plain-language guides to the law.",
     "edition": "",  # filled from the source
+    # The site's public address, used only for the picture a shared link shows (it must be a full address).
+    # Change this line if the site moves to another address.
+    "url": "https://ius-omnibus.github.io/nys-free-legal-directory/",
+    "card": "assets/social-card.png",
+    "card_alt": "The covers of the Directory, Basic Legal Concepts and Resources for Native Nations",
     # Where the Quick exit button goes: a plain page with no tie to legal help.
     "exit": "https://www.weather.gov/",
     "nav": [
