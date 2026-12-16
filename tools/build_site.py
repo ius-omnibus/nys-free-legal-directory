@@ -1512,7 +1512,9 @@ def cover(front_nodes) -> str:
 def search_page() -> str:
     return """
 <p>The search looks through the directory entries, the guides, the Glossary and Common Forms for the words typed.
-Words inside quotation marks are matched as a phrase. A county, city, town or village name also shows its county page.</p>
+Words inside quotation marks are matched as a phrase. A county, city, town or village name also shows its county page.
+The Advanced search boxes build a search line with OR and NOT, and can keep a search to names, to text, or to
+one page or section.</p>
 <form class="finder step" id="search" role="search">
   <div><label for="q">Words to search for</label>
   <input id="q" type="search" autocomplete="off"></div>
@@ -1521,6 +1523,46 @@ Words inside quotation marks are matched as a phrase. A county, city, town or vi
   <option>Basic Legal Concepts</option><option>Glossary</option><option>Common Forms</option>
   <option>Resources for Native Nations</option></select></div>
   <button type="submit">Search</button>
+  <details id="adv" class="adv">
+  <summary>Advanced search</summary>
+  <p>Each box filled in adds to the search line above. The line can also be typed directly.</p>
+  <div><label for="a-all">All of these words</label>
+  <input id="a-all" autocomplete="off"></div>
+  <div><label for="a-phrase">This exact phrase</label>
+  <input id="a-phrase" autocomplete="off"></div>
+  <div><label for="a-any">Any of these words</label>
+  <input id="a-any" autocomplete="off"></div>
+  <div><label for="a-none">None of these words</label>
+  <input id="a-none" autocomplete="off"></div>
+  <div><label for="a-page">Only on a page or in a section with this in its name (such as Housing, or Student Loans)</label>
+  <input id="a-page" autocomplete="off"></div>
+  <div><label for="field">Look for the words in</label>
+  <select id="field"><option value="">Anywhere: names, page and section names, text</option>
+  <option value="name">Names only</option><option value="text">Text only</option></select></div>
+  <label class="check"><input type="checkbox" id="whole"> Whole words only (without this, rent also finds parent and apartment)</label>
+  <p class="adv-actions"><button type="button" id="a-go">Search with these boxes</button>
+  <button type="button" id="a-clear" class="plain">Clear the boxes</button></p>
+  <details class="adv-how">
+  <summary>How a search line is read</summary>
+  <ul>
+  <li>Words with nothing between them must all be found: <code>eviction notice</code>. AND between them means the same.</li>
+  <li>OR between two words finds either one: <code>tenant OR renter</code>.</li>
+  <li>NOT, or a hyphen straight before a word, leaves out anything with that word: <code>custody NOT divorce</code>, <code>custody -divorce</code>.</li>
+  <li>Quotation marks keep words together as a phrase: <code>"order of protection"</code>.</li>
+  <li>Parentheses group words: <code>(eviction OR lockout) "legal aid"</code>.</li>
+  <li>OR, NOT and AND count only in capital letters. In small letters they are ordinary words.</li>
+  <li>With whole words only checked, a star lets a word go on: <code>evict*</code> finds evict, evicted and eviction.</li>
+  <li>The name of a result is the name of an entry, the heading of a part of a guide, a Glossary word or the name of
+  a form. Its page line, shown under the name, gives the page and the section it is in.</li>
+  <li><code>name:</code> straight before a word or phrase looks only in names, and <code>text:</code> only in the
+  text under a name: <code>name:"legal aid"</code>, <code>text:interpreter</code>.</li>
+  <li><code>page:</code> straight before a word or phrase keeps to the pages and sections with it in their name:
+  <code>page:"student loans" default</code>, <code>page:"government offices" aging</code>. An entry written out on
+  several county pages is listed once in the search, so a county's own page shows more than <code>page:</code> with
+  the county's name finds.</li>
+  </ul>
+  </details>
+  </details>
 </form>
 <p id="search-status" role="status"></p>
 <div id="search-results"></div>

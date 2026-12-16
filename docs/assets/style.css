@@ -159,6 +159,16 @@ ul.tree ul{padding-left:1.5rem}
 ul.tree li{margin:.3rem 0}
 ul.tree>li{margin-top:.6rem;font-weight:700}
 ul.tree>li li{font-weight:400}
+/* Advanced search: a box that opens under the search line. */
+.adv{border:2px solid var(--rule);border-radius:8px;background:var(--paper);padding:.2rem 1rem;margin-top:1rem}
+.adv summary{font-weight:700;cursor:pointer;padding:.45rem 0}
+.adv summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.adv[open]{padding-bottom:.6rem}
+.adv>div{margin:.5rem 0}
+.adv-how{margin-top:.6rem;border-top:1px solid var(--rule)}
+.adv code{background:var(--band);padding:.05rem .3rem;border-radius:3px}
+.adv-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0 .2rem}
+.adv button.plain{font-weight:600;border:2px solid var(--accent);background:var(--paper);color:var(--ink);padding:.4rem 1rem}
 #search-status{font-weight:700;margin:1rem 0 0}
 #search-status:empty{display:none}
 /* Where the system's own colours replace the site's, the chosen item is marked by an outline as well. */
