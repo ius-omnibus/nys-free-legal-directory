@@ -5,7 +5,7 @@
   if(!D || !box) return;
   var $ = function(id){ return document.getElementById(id); };
   var placeIn = $('place'), list = $('place-list'), chosen = $('place-chosen');
-  var topicsEl = $('topics'), wordIn = $('word'), probsEl = $('problems'), kindsEl = $('kinds'), out = $('finder-results');
+  var topicsEl = $('topics'), wordIn = $('word'), probsEl = $('problems'), guidesEl = $('guide-picks'), kindsEl = $('kinds'), out = $('finder-results');
   var placeStatus = $('place-status'), resultStatus = $('finder-status'), timers = {};
   /* One short line for a screen reader, once the typing or ticking pauses. */
   function say(node, text, wait){ clearTimeout(timers[node.id]); timers[node.id] = setTimeout(function(){ node.textContent = text; }, wait || 0); }
@@ -13,7 +13,8 @@
   var KIND_HEAD = {county:'Counties', city:'Cities', town:'Towns', village:'Villages', place:'Other places'};
   var KIND_WORD = {city:'city', town:'town', village:'village', place:'place'};
   var ORDER = ['county','city','town','village','place'], MAX = 40;
-  var state = {places:[], topics:[], word:'', probs:[], kinds:{}};
+  /* noGuides: the guides left out of the booklet, by address. A guide is in unless its box is unchecked. */
+  var state = {places:[], topics:[], word:'', probs:[], kinds:{}, noGuides:{}};
   D.kinds.forEach(function(k){ state.kinds[k.digit] = true; });
 
   function el(tag, attrs, text){ var e = document.createElement(tag); for(var k in attrs) e.setAttribute(k, attrs[k]); if(text != null) e.textContent = text; return e; }
@@ -137,6 +138,7 @@
         listed[i] = 1;
         var lab = el('label', {'class':'check'}), cb = el('input', {type:'checkbox', value:String(i)});
         cb.checked = state.probs.indexOf(i) >= 0;
+        cb.indeterminate = cb.checked && partly(i);
         lab.appendChild(cb); lab.appendChild(document.createTextNode(' ' + D.problems[i].label));
         fs.appendChild(lab);
       });
@@ -147,9 +149,49 @@
     var extra = state.probs.filter(function(i){ return !listed[i]; });
     if(extra.length) group('Also chosen', extra);
   }
+  /* A problem whose guides are not all in the booklet shows a dash in its box, not a check. */
+  function partly(i){ return D.problems[i].guides.some(function(g){ return state.noGuides[g.href]; }); }
   function syncBoxes(){
-    Array.prototype.forEach.call(probsEl.querySelectorAll('input'), function(cb){ cb.checked = state.probs.indexOf(+cb.value) >= 0; });
+    Array.prototype.forEach.call(probsEl.querySelectorAll('input'), function(cb){
+      cb.checked = state.probs.indexOf(+cb.value) >= 0;
+      cb.indeterminate = cb.checked && partly(+cb.value);
+    });
   }
+  function stem(href){ return href.replace(/^.*\//, '').replace(/\.html$/, ''); }
+  /* A guide left out is remembered only while a checked problem still lists it. */
+  function prune(){
+    var live = {};
+    state.probs.forEach(function(i){ D.problems[i].guides.forEach(function(g){ live[g.href] = 1; }); });
+    Object.keys(state.noGuides).forEach(function(h){ if(!live[h]) delete state.noGuides[h]; });
+  }
+  /* The guides behind the problems checked, each with a box, so that a reader can leave some out. */
+  function renderGuides(){
+    guidesEl.innerHTML = '';
+    var with_ = state.probs.filter(function(i){ return D.problems[i].guides.length; });
+    if(!with_.length) return;
+    var fs = el('fieldset'); fs.appendChild(el('legend', {}, 'Guides for the problems checked'));
+    fs.appendChild(el('p', {}, 'Each guide listed here goes into the booklet. Unchecking a guide leaves it out.'));
+    with_.forEach(function(i, k){
+      var p = D.problems[i], gid = 'guide-group-' + k;
+      fs.appendChild(el('p', {'class':'also', id:gid}, p.label));
+      var grp = el('div', {role:'group', 'aria-labelledby':gid});
+      p.guides.forEach(function(g){
+        var lab = el('label', {'class':'check'}), cb = el('input', {type:'checkbox', value:g.href});
+        cb.checked = !state.noGuides[g.href];
+        lab.appendChild(cb); lab.appendChild(document.createTextNode(' ' + g.title));
+        grp.appendChild(lab);
+      });
+      fs.appendChild(grp);
+    });
+    guidesEl.appendChild(fs);
+  }
+  guidesEl.addEventListener('change', function(e){
+    var h = e.target.value;
+    if(e.target.checked) delete state.noGuides[h]; else state.noGuides[h] = true;
+    /* A guide listed under two problems has two boxes; they move together. */
+    Array.prototype.forEach.call(guidesEl.querySelectorAll('input'), function(cb){ if(cb.value === h) cb.checked = e.target.checked; });
+    syncBoxes(); render();
+  });
   topicsEl.addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('button') : null; if(!b) return;
     var ti = +b.getAttribute('data-t'), at = state.topics.indexOf(ti);
@@ -159,9 +201,14 @@
   wordIn.addEventListener('input', function(){ state.word = wordIn.value; renderProblems(); render(); });
   probsEl.addEventListener('change', function(e){
     var i = +e.target.value, at = state.probs.indexOf(i);
-    if(e.target.checked && at < 0) state.probs.push(i);
-    if(!e.target.checked && at >= 0) state.probs.splice(at, 1);
-    syncBoxes(); render();
+    if(at >= 0 && partly(i)){
+      /* A box with a dash: the first press puts all of the problem's guides back in. */
+      D.problems[i].guides.forEach(function(g){ delete state.noGuides[g.href]; });
+    } else {
+      if(e.target.checked && at < 0) state.probs.push(i);
+      if(!e.target.checked && at >= 0) state.probs.splice(at, 1);
+    }
+    prune(); syncBoxes(); renderGuides(); render();
   });
 
   /* ---- 3. kinds of help ---- */
@@ -181,6 +228,8 @@
     state.places.forEach(function(p){ q.append('place', p.name); q.append('pk', p.kind); q.append('pc', p.county); });
     if(state.probs.length) q.set('p', state.probs.join(','));
     if(state.topics.length) q.set('t', state.topics.join(','));
+    var left = Object.keys(state.noGuides).map(stem);
+    if(left.length) q.set('x', left.join(','));
     var off = D.kinds.filter(function(k){ return !state.kinds[k.digit]; });
     if(off.length) q.set('k', D.kinds.filter(function(k){ return state.kinds[k.digit]; }).map(function(k){ return k.digit; }).join(''));
     return q;
@@ -206,12 +255,12 @@
       say(resultStatus, 'Results updated: ' + count(counties.length, 'county page.', 'county pages.'), 900);
       return;
     }
-    var union = [], rnn = false, guides = [], seenG = {};
+    var union = [], rnn = false, guides = [], seenG = {}, leftOut = 0;
     probs.forEach(function(p){
       kept(p.sections.concat.apply(p.sections, p.alt)).forEach(function(code){
         if(code === 'RNN') rnn = true; else if(union.indexOf(code) < 0) union.push(code);
       });
-      p.guides.forEach(function(g){ if(!seenG[g.href]){ seenG[g.href] = 1; guides.push(g); } });
+      p.guides.forEach(function(g){ if(!seenG[g.href]){ seenG[g.href] = 1; if(state.noGuides[g.href]) leftOut++; else guides.push(g); } });
     });
     var pages = 0;
     function part(page, name, note){
@@ -239,6 +288,7 @@
       guides.forEach(function(g){ var li = el('li'); li.appendChild(link(g.href, g.title)); ug.appendChild(li); });
       lg.appendChild(ug); ol.appendChild(lg);
     }
+    if(leftOut) ol.appendChild(el('li', {}, count(leftOut, 'guide is', 'guides are') + ' left out by the choices in step 2.'));
     out.appendChild(el('p', {'class':'booklet-head'}, 'Parts of the booklet, one at a time:'));
     out.appendChild(ol);
     if(pages){
@@ -302,10 +352,13 @@
     (q.get('t') || '').split(',').forEach(function(x){
       if(/^\d+$/.test(x) && D.topics[+x] && state.topics.indexOf(+x) < 0) state.topics.push(+x);
     });
+    var byStem = {};
+    state.probs.forEach(function(i){ D.problems[i].guides.forEach(function(g){ byStem[stem(g.href)] = g.href; }); });
+    (q.get('x') || '').split(',').forEach(function(x){ if(byStem[x]) state.noGuides[byStem[x]] = true; });
     if(q.get('k') !== null) D.kinds.forEach(function(k){
       state.kinds[k.digit] = q.get('k').indexOf(k.digit) >= 0;
       kindsEl.querySelector('input[value="' + k.digit + '"]').checked = state.kinds[k.digit];
     });
-    renderPlaces(); renderProblems(); render();
+    renderPlaces(); renderProblems(); renderGuides(); render();
   })();
 })();

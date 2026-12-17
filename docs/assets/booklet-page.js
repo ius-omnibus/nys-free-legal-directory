@@ -34,8 +34,12 @@
     if(!p.have.length) empty.push(p.name);
     return p.have.length > 0;
   });
-  var seen = {}, guides = [];
-  probs.forEach(function(p){ p.guides.forEach(function(g){ if(!seen[g.href]){ seen[g.href] = 1; guides.push(g); } }); });
+  /* x names the guides the reader left out in the finder. */
+  var seen = {}, guides = [], skip = (q.get('x') || '').split(',');
+  probs.forEach(function(p){ p.guides.forEach(function(g){
+    if(seen[g.href]) return; seen[g.href] = 1;
+    if(skip.indexOf(g.href.replace(/^.*\//, '').replace(/\.html$/, '')) < 0) guides.push(g);
+  }); });
   var rnn = probs.some(function(p){ return p.sections.indexOf('RNN') >= 0; });
   var full = q.get('g') === '1' && guides.length > 0;
   function version(on){ var v = new URLSearchParams(q.toString()); if(on) v.set('g', '1'); else v.delete('g'); return root + 'booklet.html#' + v.toString(); }

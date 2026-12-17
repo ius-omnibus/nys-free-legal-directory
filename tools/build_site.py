@@ -1482,6 +1482,7 @@ def finder_page() -> str:
   <label for="word">Or a word from the problem, such as rent or custody</label>
   <input id="word" autocomplete="off">
   <div id="problems"></div>
+  <div id="guide-picks"></div>
 </section>
 <section class="step" aria-labelledby="step-kinds">
   <h2 id="step-kinds">3. Kinds of help</h2>
