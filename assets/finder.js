@@ -4,7 +4,7 @@
   var D = window.FINDER_DATA, box = document.getElementById('finder');
   if(!D || !box) return;
   var $ = function(id){ return document.getElementById(id); };
-  var placeIn = $('place'), list = $('place-list'), chosen = $('place-chosen');
+  var placeIn = $('place'), list = $('place-list'), chosen = $('place-chosen'), nationsEl = $('nations'), nationBox = $('nation-box');
   var topicsEl = $('topics'), wordIn = $('word'), probsEl = $('problems'), guidesEl = $('guide-picks'), kindsEl = $('kinds'), out = $('finder-results');
   var placeStatus = $('place-status'), resultStatus = $('finder-status'), timers = {};
   /* One short line for a screen reader, once the typing or ticking pauses. */
@@ -15,7 +15,9 @@
   var ORDER = ['county','city','town','village','place'], MAX = 40;
   /* noGuides: the guides left out of the booklet, by address. A guide is in unless its box is unchecked. */
   /* guides: whether the Basic Legal Concepts guides are among the kinds of help wanted. */
-  var state = {places:[], topics:[], word:'', probs:[], kinds:{}, guides:true, noGuides:{}};
+  /* nations: the Nations chosen, by their place in the list from Resources for Native Nations. */
+  var NATIONS = (nationsEl && D.nations && D.allNations) ? D.nations : [];
+  var state = {places:[], nations:[], topics:[], word:'', probs:[], kinds:{}, guides:true, noGuides:{}};
   D.kinds.forEach(function(k){ state.kinds[k.digit] = true; });
 
   function el(tag, attrs, text){ var e = document.createElement(tag); for(var k in attrs) e.setAttribute(k, attrs[k]); if(text != null) e.textContent = text; return e; }
@@ -110,6 +112,21 @@
   list.addEventListener('click', function(e){
     var o = e.target.closest ? e.target.closest('[role=option]') : null;
     if(o) choosePlace(D.places[+o.getAttribute('data-i')]);
+  });
+
+  /* ---- 1, also: a Nation, whose page in Resources for Native Nations joins the results ---- */
+  NATIONS.forEach(function(n, i){
+    var lab = el('label', {'class':'check'}), cb = el('input', {type:'checkbox', value:String(i)});
+    lab.appendChild(cb); lab.appendChild(document.createTextNode(' ' + n.name));
+    nationsEl.appendChild(lab);
+  });
+  if(nationsEl) nationsEl.addEventListener('change', function(e){
+    var i = +e.target.value, at = state.nations.indexOf(i);
+    if(e.target.checked && at < 0) state.nations.push(i);
+    if(!e.target.checked && at >= 0) state.nations.splice(at, 1);
+    state.nations.sort(function(a, b){ return a - b; });
+    render();
+    say(placeStatus, (e.target.checked ? 'Added ' : 'Removed ') + NATIONS[i].name + '. ' + count(state.nations.length, 'Nation chosen.', 'Nations chosen.'));
   });
 
   /* ---- 3. problem ---- */
@@ -247,6 +264,7 @@
     var off = D.kinds.filter(function(k){ return !state.kinds[k.digit]; });
     if(off.length) q.set('k', D.kinds.filter(function(k){ return state.kinds[k.digit]; }).map(function(k){ return k.digit; }).join(''));
     if(!state.guides) q.set('ng', '1');
+    if(state.nations.length) q.set('n', state.nations.map(function(i){ return stem(NATIONS[i].href); }).join(','));
     return q;
   }
   function link(href, label){ return el('a', {href:root + href}, label); }
@@ -259,9 +277,11 @@
     var probs = state.probs.map(function(i){ return D.problems[i]; });
     var q = query(), qs = q.toString();
     history.replaceState(null, '', location.pathname + (qs ? '#' + qs : ''));
-    if(!place && !probs.length){ out.appendChild(el('p', {}, 'No place or problem is chosen yet.')); say(resultStatus, '', 0); return; }
+    var nats = state.nations.map(function(i){ return NATIONS[i]; }), nation = nats.length > 0;
+    if(!place && !nation && !probs.length){ out.appendChild(el('p', {}, 'No place or problem is chosen yet.')); say(resultStatus, '', 0); return; }
     out.appendChild(el('h2', {}, 'Pages for these choices'));
     if(place) out.appendChild(el('p', {}, state.places.map(placeLine).join(' ')));
+    if(nation) out.appendChild(el('p', {}, 'From Resources for Native Nations: ' + listOf(nats.map(function(n){ return n.name; })) + '.'));
     var union = [], rnn = false, guides = [], seenG = {}, leftOut = 0, anyGuide = false;
     probs.forEach(function(p){
       kept(p.sections.concat.apply(p.sections, p.alt)).forEach(function(code){
@@ -274,7 +294,7 @@
       });
     });
     /* A place with no problem: every section of the kinds of help checked in step 2. */
-    if(!probs.length) union = kept(Object.keys(D.sections).sort());
+    if(!probs.length && place) union = kept(Object.keys(D.sections).sort());
     var pages = 0;
     function part(page, name, note){
       var have = union.filter(function(code){ return page.sections.indexOf(code) >= 0; });
@@ -290,12 +310,14 @@
     if(probs.length) out.appendChild(el('p', {}, probs.map(function(p){ return p.label; }).join(' · ')));
     var printable = el('ul', {'class':'booklet-one'}); out.appendChild(printable);
     var ol = el('ol', {'class':'booklet-parts'});
+    /* A Nation's page and For All Native Nations come first, each whole. */
+    if(nation) nats.concat([D.allNations]).forEach(function(n){ var ln = el('li'); ln.appendChild(link(n.href, n.name)); ol.appendChild(ln); pages++; });
     if(union.length){
       counties.forEach(function(name){ ol.appendChild(part(D.counties[name], name)); });
       ol.appendChild(part(D.statewide, 'Statewide'));
       ol.appendChild(part(D.national, 'National Services'));
     }
-    if(rnn){ var lr = el('li'); lr.appendChild(link('native-nations/index.html', 'Resources for Native Nations')); ol.appendChild(lr); }
+    if(rnn && !nation){ var lr = el('li'); lr.appendChild(link('native-nations/index.html', 'Resources for Native Nations')); ol.appendChild(lr); }
     if(guides.length){
       var lg = el('li', {}, 'Basic Legal Concepts guides:'), ug = el('ul');
       guides.forEach(function(g){ var li = el('li'); li.appendChild(link(g.href, g.title)); ug.appendChild(li); });
@@ -306,16 +328,16 @@
     out.appendChild(el('p', {'class':'booklet-head'}, 'Parts of the booklet, one at a time:'));
     out.appendChild(ol);
     if(pages || guides.length){
-      var u1 = new URLSearchParams(qs); if(pages) u1.set('s', union.join(','));
+      var u1 = new URLSearchParams(qs); if(union.length) u1.set('s', union.join(','));
       var u2 = new URLSearchParams(u1.toString()); u2.set('g', '1');
       var l1 = el('li'), l2 = el('li');
       if(guides.length){ l1.appendChild(link('booklet.html#' + u2.toString(), pages ? 'Full printable booklet (with guides)' : 'Full printable booklet (guides only)')); printable.appendChild(l1); }
-      if(pages){ l2.appendChild(link('booklet.html#' + u1.toString(), guides.length ? 'Full printable booklet (directory only)' : 'Full printable booklet')); printable.appendChild(l2); }
+      if(pages){ l2.appendChild(link('booklet.html#' + u1.toString(), !guides.length ? 'Full printable booklet' : nation ? 'Full printable booklet (without guides)' : 'Full printable booklet (directory only)')); printable.appendChild(l2); }
     } else out.removeChild(printable);
     say(resultStatus, 'Results updated: ' + count(pages, 'booklet page', 'booklet pages') + ' and ' + count(guides.length, 'guide.', 'guides.'), 900);
-    if(!place) out.appendChild(el('p', {}, 'With a place chosen as well, the booklet starts with that county’s page.'));
-    if(!probs.length) out.appendChild(el('p', {}, 'With a problem chosen as well, the booklet is cut down to the sections for that problem and lists its guides.'));
-    if(!union.length && !rnn) out.appendChild(el('p', {}, 'No section is left with these kinds of help unchecked.'));
+    if(!place) out.appendChild(el('p', {}, nation ? 'With a county chosen as well, that county’s page joins the booklet.' : 'With a place chosen as well, the booklet starts with that county’s page.'));
+    if(!probs.length) out.appendChild(el('p', {}, place ? 'With a problem chosen as well, the booklet is cut down to the sections for that problem and lists its guides.' : 'With a problem chosen as well, the booklet adds the Statewide and National sections for that problem and lists its guides.'));
+    if(!union.length && !rnn && (place || probs.length)) out.appendChild(el('p', {}, 'No section is left with these kinds of help unchecked.'));
 
     function sectionItem(code){
       if(code === 'RNN'){ var r = el('li'); r.appendChild(link('native-nations/index.html', 'Resources for Native Nations')); return r; }
@@ -369,6 +391,12 @@
     var byStem = {};
     state.probs.forEach(function(i){ D.problems[i].guides.forEach(function(g){ byStem[stem(g.href)] = g.href; }); });
     (q.get('x') || '').split(',').forEach(function(x){ if(byStem[x]) state.noGuides[byStem[x]] = true; });
+    (q.get('n') || '').split(',').forEach(function(x){
+      NATIONS.forEach(function(n, i){ if(stem(n.href) === x && state.nations.indexOf(i) < 0) state.nations.push(i); });
+    });
+    state.nations.sort(function(a, b){ return a - b; });
+    state.nations.forEach(function(i){ nationsEl.querySelector('input[value="' + i + '"]').checked = true; });
+    if(state.nations.length && nationBox) nationBox.open = true;
     if(q.get('ng') === '1'){ state.guides = false; kindsEl.querySelector('input[value="g"]').checked = false; }
     if(q.get('k') !== null) D.kinds.forEach(function(k){
       state.kinds[k.digit] = q.get('k').indexOf(k.digit) >= 0;

@@ -1,5 +1,5 @@
-/* The whole booklet on one page: the county, Statewide and National pages cut down to the sections
-   the finder chose, joined so that they print in one piece. With g=1 in the address the guides are
+/* The whole booklet on one page: any Nation pages chosen, whole, then the county, Statewide and National
+   pages cut down to the sections the finder chose, joined so that they print in one piece. With g=1 in the address the guides are
    printed in full after them; without it they are a list of links.
    The choices ride after the # in the address, which is not sent to the server. */
 (function(){
@@ -28,11 +28,14 @@
     if(seen[g.href]) return; seen[g.href] = 1;
     if(skip.indexOf(g.href.replace(/^.*\//, '').replace(/\.html$/, '')) < 0) guides.push(g);
   }); });
-  if(!want.length && !guides.length){
+  /* n names the Nations chosen, by the file names of their pages; For All Native Nations goes with them. */
+  var wantN = (q.get('n') || '').split(','), nats = (D.allNations ? D.nations || [] : []).filter(function(n){ return wantN.indexOf(n.href.replace(/^.*\//, '').replace(/\.html$/, '')) >= 0; });
+  var wholes = nats.length ? nats.concat([D.allNations]) : [];
+  if(!want.length && !guides.length && !wholes.length){
     var none = el('p', {}, 'No sections are chosen yet. The booklet is made from the choices in the '); none.appendChild(el('a', {href:finderLink}, 'finder')); none.appendChild(document.createTextNode('.'));
     top.appendChild(none); return;
   }
-  /* With no section chosen the booklet is the guides alone. */
+  /* With no section chosen the booklet is the Nation pages, the guides, or both. */
   var pages = [], empty = [];
   if(want.length){
     pages = counties.map(function(name){ return {name:name, page:D.counties[name]}; });
@@ -50,7 +53,7 @@
   /* Each directory page, and each guide, comes as a small script file, so the booklet also works from a folder. */
   var got = {}, next = 0;
   function stem(href){ return href.replace(/^.*\//, '').replace(/\.html$/, ''); }
-  var files = pages.map(function(p){ return 'assets/parts/' + stem(p.page.href) + '.js'; });
+  var files = wholes.map(function(n){ return 'assets/parts/nations/' + stem(n.href) + '.js'; }).concat(pages.map(function(p){ return 'assets/parts/' + stem(p.page.href) + '.js'; }));
   if(full) guides.forEach(function(g){ files.push('assets/parts/guides/' + stem(g.href) + '.js'); });
   window.BOOKLET_PART = function(part){ got[part.href] = part; };
   say('Loading the booklet…');
@@ -63,19 +66,31 @@
   load();
 
   function render(){
-    var local = {}, failed = [], inFull = 0;
+    var local = {}, failed = [], inFull = 0, wholeIn = 0;
     var summary = el('p', {'class':'booklet-summary'});
-    summary.appendChild(el('strong', {}, counties.concat(probs.map(function(p){ return p.label; })).join(' · ') || 'Booklet'));
+    summary.appendChild(el('strong', {}, nats.map(function(n){ return n.name; }).concat(counties, probs.map(function(p){ return p.label; })).join(' · ') || 'Booklet'));
     top.appendChild(summary);
     var acts = el('p', {'class':'booklet-actions'}), print = el('button', {type:'button'}, 'Print the whole booklet');
     print.addEventListener('click', function(){ window.print(); });
     acts.appendChild(print);
-    if(guides.length && (pages.length || !full)) acts.appendChild(el('a', {href:version(!full)}, full ? 'The booklet without the guides (directory only)' : 'The booklet with the guides in full'));
+    if(guides.length && (pages.length || wholes.length || !full)) acts.appendChild(el('a', {href:version(!full)}, !full ? 'The booklet with the guides in full' : wholes.length ? 'The booklet without the guides' : 'The booklet without the guides (directory only)'));
     acts.appendChild(el('a', {href:finderLink}, 'Change the choices in the finder'));
     top.appendChild(acts);
     var nav = el('nav', {'aria-label':'Parts of the booklet', 'class':'booklet-contents'}), ol = el('ol');
     nav.appendChild(el('h2', {}, 'Parts of the booklet')); nav.appendChild(ol); top.appendChild(nav);
 
+    wholes.forEach(function(w, i){
+      var part = got[w.href], id = 'nation-' + (i + 1);
+      if(!part){ failed.push(w.name); return; }
+      local[w.href] = id; wholeIn++;
+      var li = el('li'); li.appendChild(el('a', {href:'#' + id}, w.name)); ol.appendChild(li);
+      var sec = el('section', {'class':'booklet-part', 'aria-labelledby':id});
+      sec.appendChild(el('h2', {id:id, tabindex:'-1'}, part.title));
+      if(part.checked) sec.appendChild(el('p', {'class':'checked'}, part.checked));
+      var box = el('div'); box.innerHTML = part.html; sec.appendChild(box);
+      var own = el('p', {'class':'booklet-whole'}); own.appendChild(el('a', {href:root + w.href}, 'The ' + w.name + ' page in Resources for Native Nations')); sec.appendChild(own);
+      body.appendChild(sec);
+    });
     pages.forEach(function(p, i){
       var part = got[p.page.href], id = 'part-' + (i + 1);
       if(!part){ failed.push(p.name); return; }
@@ -96,7 +111,7 @@
       var whole = el('p', {'class':'booklet-whole'}); whole.appendChild(el('a', {href:root + p.page.href}, 'The whole ' + p.name + ' page')); sec.appendChild(whole);
       body.appendChild(sec);
     });
-    if(rnn){
+    if(rnn && !wholes.length){
       var lr = el('li'); lr.appendChild(el('a', {href:root + 'native-nations/index.html'}, 'Resources for Native Nations')); ol.appendChild(lr);
     }
     if(guides.length){
@@ -140,9 +155,10 @@
     var shown = pages.filter(function(p){ return got[p.page.href]; }).length;
     function n(k, one, many){ return k === 1 ? '1 ' + one : k + ' ' + many; }
     var has = [];
+    if(wholeIn) has.push(n(wholeIn, 'page', 'pages') + ' from Resources for Native Nations');
     if(shown) has.push(n(shown, 'directory page', 'directory pages'));
     if(full) has.push(n(inFull, 'guide', 'guides') + ' in full'); else if(guides.length) has.push('a list of ' + n(guides.length, 'guide', 'guides'));
-    say('The booklet has ' + (has.join(' and ') || 'no pages') + '.');
+    say('The booklet has ' + (listOf(has) || 'no pages') + '.');
   }
 
   /* A link to a place on this page moves there without changing the address, so the choices stay in it. */

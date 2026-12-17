@@ -33,8 +33,9 @@ SITE_TEXT = {
     "finder_intro": "The finder points to the pages of this directory for a place in New York State "
                     "and a kind of problem: the county page, the directory sections to look in, in "
                     "the order the directory gives them, and the Basic Legal Concepts guides on that "
-                    "problem. A place alone, or a problem alone, is enough for a result. It does not decide "
-                    "anything about a person's situation.",
+                    "problem. A place alone, or a problem alone, is enough for a result, and step 1 can add a "
+                    "Nation's page from Resources for Native Nations. It does not decide anything about a "
+                    "person's situation.",
     "finder_place": "For help with a court case, the directory uses the page for the county where the court "
                     "is, which may not be the county where the person lives. The list shows the 62 counties; "
                     "cities, towns and villages appear as letters are typed. More than one place can be "
@@ -59,6 +60,10 @@ SITE_TEXT = {
     ],
     "booklet_intro": "This page joins the booklet into one, so that it prints at once: the directory pages, cut "
                      "down to the sections the choices in the finder call for, and, where chosen, the guides in full.",
+    "finder_nations": "Resources for Native Nations has a page for each of these Nations, and one page, For All "
+                      "Native Nations, with help and programs available to all Native nations and Native people. "
+                      "Each Nation checked adds its own page and For All Native Nations to the results and the "
+                      "booklet, ahead of the other pages. A Nation can be checked with a county or without one.",
     "finder_kinds": "The directory sorts its sections into four kinds of help, and Basic Legal Concepts holds "
                     "the guides. All five are included unless a box is unchecked.",
     # Opening paragraphs written for the site (not in the Word files of build 1211c).
@@ -1172,6 +1177,12 @@ def build(src: Path) -> None:
 
     # ---- Finder, home, about
     finder_data = finder_json(d, problems, section_labels, page_sections, b["volumes"])
+    # The Nation pages of Resources for Native Nations, in the book's order, for the finder's Nation choice.
+    for_all = f"{RNN}/for-all-native-nations.html"
+    if for_all in site.pages:
+        finder_data["nations"] = [{"name": t, "href": path} for t, path, _ in nn_pages
+                                  if t != "Introduction" and path != for_all]
+        finder_data["allNations"] = {"name": site.pages[for_all].title, "href": for_all}
     site.add(Page(path="finder.html", title="Find pages by place and problem", part="finder",
                   body=finder_page(), checked=edition_line))
     site.add(Page(path="booklet.html", title="Booklet", part="finder", body=booklet_page(), checked=edition_line,
@@ -1209,6 +1220,16 @@ def build(src: Path) -> None:
         (parts_dir / (Path(path).stem + ".js")).write_text(
             "window.BOOKLET_PART && window.BOOKLET_PART(" + _json.dumps(part, ensure_ascii=False, separators=(",", ":")) + ");\n",
             encoding="utf-8")
+    # The Nation pages, each whole: they have no numbered sections to cut down to.
+    nation_pages = [n["href"] for n in finder_data.get("nations", [])]
+    if nation_pages:
+        nation_pages.append(finder_data["allNations"]["href"])
+        (parts_dir / "nations").mkdir(parents=True, exist_ok=True)
+    for path in nation_pages:
+        part = booklet_whole(site.pages[path], set(site.pages), part_problems)
+        (parts_dir / "nations" / (Path(path).stem + ".js")).write_text(
+            "window.BOOKLET_PART && window.BOOKLET_PART(" + _json.dumps(part, ensure_ascii=False, separators=(",", ":")) + ");\n",
+            encoding="utf-8")
     # The guides the finder can name, in full, for the booklet that prints with its guides.
     guide_paths_used = sorted({g["href"] for p in finder_data["problems"] for g in p["guides"]})
     note_ids: dict[str, int] = {}
@@ -1223,6 +1244,7 @@ def build(src: Path) -> None:
             "window.BOOKLET_PART && window.BOOKLET_PART(" + _json.dumps(part, ensure_ascii=False, separators=(",", ":")) + ");\n",
             encoding="utf-8")
     print(f"booklet: {len(guide_paths_used)} guides in full; note ids {'kept' if unique_notes else 'dropped (some repeat)'}")
+    print(f"booklet: {len(nation_pages)} pages from Resources for Native Nations")
     print(f"booklet: {len(booklet_pages)} parts" + (f"; {len(part_problems)} links did not resolve: {part_problems[:10]}" if part_problems else ""))
     img_dir.mkdir(parents=True, exist_ok=True)
     for srcp, name in images.items():
@@ -1291,6 +1313,13 @@ def booklet_part(page, known: set, problems: list) -> dict:
     return {"href": page.path, "title": page.title, "checked": page.checked,
             "pre": booklet_fragment(pre, page, known, problems),
             "sections": [[code, label, booklet_fragment(nodes, page, known, problems)] for code, label, nodes in sections]}
+
+
+def booklet_whole(page, known: set, problems: list) -> dict:
+    """One page whole as data for the one-page booklet, where its title becomes a second-level heading."""
+    soup = BeautifulSoup(page.body, "html.parser")
+    return {"href": page.path, "title": page.title, "checked": page.checked,
+            "html": booklet_fragment(list(soup.contents), page, known, problems)}
 
 
 NOTE_ID = re.compile(r"[nr]-\d+")
@@ -1475,6 +1504,11 @@ def finder_page() -> str:
   <div id="place-list" class="picklist" role="listbox" aria-label="Places"></div>
   <ul id="place-chosen" class="chosen" aria-label="Places chosen"></ul>
   <p id="place-status" class="sr" role="status"></p>
+  <details id="nation-box" class="adv">
+  <summary>Native Nations: add a Nation’s page</summary>
+  <p>{html.escape(SITE_TEXT['finder_nations'])}</p>
+  <div id="nations" role="group" aria-label="Nations"></div>
+  </details>
 </section>
 <section class="step" aria-labelledby="step-kinds">
   <h2 id="step-kinds">2. Kinds of help</h2>
