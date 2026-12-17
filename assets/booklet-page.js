@@ -28,9 +28,10 @@
     if(seen[g.href]) return; seen[g.href] = 1;
     if(skip.indexOf(g.href.replace(/^.*\//, '').replace(/\.html$/, '')) < 0) guides.push(g);
   }); });
-  /* n names the Nations chosen, by the file names of their pages; For All Native Nations goes with them. */
+  /* n names the Nations chosen, by the file names of their pages; For All Native Nations goes with them,
+     and its own file name there adds it by itself. */
   var wantN = (q.get('n') || '').split(','), nats = (D.allNations ? D.nations || [] : []).filter(function(n){ return wantN.indexOf(n.href.replace(/^.*\//, '').replace(/\.html$/, '')) >= 0; });
-  var wholes = nats.length ? nats.concat([D.allNations]) : [];
+  var wholes = (nats.length || (D.allNations && wantN.indexOf(D.allNations.href.replace(/^.*\//, '').replace(/\.html$/, '')) >= 0)) ? nats.concat([D.allNations]) : [];
   if(!want.length && !guides.length && !wholes.length){
     var none = el('p', {}, 'No sections are chosen yet. The booklet is made from the choices in the '); none.appendChild(el('a', {href:finderLink}, 'finder')); none.appendChild(document.createTextNode('.'));
     top.appendChild(none); return;
@@ -68,7 +69,7 @@
   function render(){
     var local = {}, failed = [], inFull = 0, wholeIn = 0;
     var summary = el('p', {'class':'booklet-summary'});
-    summary.appendChild(el('strong', {}, nats.map(function(n){ return n.name; }).concat(counties, probs.map(function(p){ return p.label; })).join(' · ') || 'Booklet'));
+    summary.appendChild(el('strong', {}, (nats.length ? nats : wholes).map(function(n){ return n.name; }).concat(counties, probs.map(function(p){ return p.label; })).join(' · ') || 'Booklet'));
     top.appendChild(summary);
     var acts = el('p', {'class':'booklet-actions'}), print = el('button', {type:'button'}, 'Print the whole booklet');
     print.addEventListener('click', function(){ window.print(); });

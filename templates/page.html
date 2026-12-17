@@ -48,6 +48,17 @@
 <p class="checked">{{ page.checked }}</p>
 {%- endif %}
 {{ page.body }}
+{%- if page.downloads %}
+<section class="downloads" aria-labelledby="downloads-heading">
+<h2 id="downloads-heading">{{ page.downloads.heading }}</h2>
+<ul>
+  {%- for f in page.downloads.files %}
+  <li><a href="{{ root }}{{ f.href }}">{{ f.label }}<span class="sr"> file of {{ page.downloads.name }}</span></a> <span class="size">({{ f.size }})</span></li>
+  {%- endfor %}
+</ul>
+<p>These files hold the edition of {{ site.edition }}. <a href="{{ root }}downloads.html">All the files, and what is in them</a>.</p>
+</section>
+{%- endif %}
 </main>
 {%- if page.side %}
 <aside class="side" id="side" aria-label="{{ page.side.label }}">
@@ -65,7 +76,7 @@
   {%- for line in site.footer %}
   <p>{{ line }}</p>
   {%- endfor %}
-  <p>Edition {{ site.edition }}. Text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT. <a href="{{ root }}about.html">About this site</a>.</p>
+  <p>Edition {{ site.edition }}. Text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT. <a href="{{ root }}about.html">About this site</a>. <a href="{{ root }}downloads.html">Files to download</a>.</p>
 </div></footer>
 <script src="{{ root }}assets/site.js"></script>
 {%- if page.part == 'directory' %}

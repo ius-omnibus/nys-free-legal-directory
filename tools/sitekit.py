@@ -53,6 +53,8 @@ class Page:
     side: dict | None = None
     checked: str = ""
     description: str = ""
+    # The edition's files for this page, shown at its end: {"name", "heading", "files": [{"href", "label", "size"}]}.
+    downloads: dict | None = None
 
 
 class Site:

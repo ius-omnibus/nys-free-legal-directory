@@ -23,6 +23,7 @@ from convert import (autolink, checked_dates, docx_to_soup, fmt_date, html_of,  
                      split_by, top_nodes)
 from search_index import records as search_records  # noqa: E402
 from sitekit import OUT, REPO, SITE, Page, Site, slugify  # noqa: E402
+from downloads import Downloads, table as files_table  # noqa: E402
 
 SITE_TEXT = {
     # The short form is in every page's footer; the full note is on the About page.
@@ -40,8 +41,8 @@ SITE_TEXT = {
     "finder_intro": "The finder points to the pages of this directory for a place in New York State "
                     "and a kind of problem: the county page, the directory sections to look in, in "
                     "the order the directory gives them, and the Basic Legal Concepts guides on that "
-                    "problem. A place alone, or a problem alone, is enough for a result, and step 1 can add a "
-                    "Nation's page from Resources for Native Nations. It does not decide anything about a "
+                    "problem. A place alone, or a problem alone, is enough for a result, and step 1 can add "
+                    "pages from Resources for Native Nations. It does not decide anything about a "
                     "person's situation.",
     "finder_place": "For help with a court case, the directory uses the page for the county where the court "
                     "is, which may not be the county where the person lives. The list shows the 62 counties; "
@@ -67,10 +68,28 @@ SITE_TEXT = {
     ],
     "booklet_intro": "This page joins the booklet into one, so that it prints at once: the directory pages, cut "
                      "down to the sections the choices in the finder call for, and, where chosen, the guides in full.",
-    "finder_nations": "Resources for Native Nations has a page for each of these Nations, and one page, For All "
-                      "Native Nations, with help and programs available to all Native nations and Native people. "
-                      "Each Nation checked adds its own page and For All Native Nations to the results and the "
-                      "booklet, ahead of the other pages. A Nation can be checked with a county or without one.",
+    "finder_nations": "Resources for Native Nations has one page, For All Native Nations, with help and programs "
+                      "available to all Native nations and Native people, and a page for each of the Nations "
+                      "listed under it. For All Native Nations can be checked by itself. Each Nation checked adds "
+                      "its own page and For All Native Nations to the results and the booklet, ahead of the other "
+                      "pages. Any of these boxes can be checked with a county or without one.",
+    # The files of the edition (wording written for the site, December 17, 2026).
+    "downloads_home": "The Directory, Basic Legal Concepts and Resources for Native Nations, and each county file "
+                      "and volume, can be downloaded as PDF, Word and OpenDocument files.",
+    "downloads_intro": "Every part of the edition of {edition} is here as a file, in three formats: PDF, Word (.docx) "
+                       "and OpenDocument (.odt), which LibreOffice and other free programs open. Each county page, "
+                       "Statewide, National Services, the User’s Guide, each volume of Basic Legal Concepts and the "
+                       "contents page of each resource also ends with its own files.",
+    "downloads_odt": "The PDF and Word files are the edition’s own. The OpenDocument files were made from the Word "
+                     "files and have the same text. A page break can fall in a different place in them, and the page "
+                     "numbers they refer to follow the page breaks.",
+    "downloads_site_text": "The files hold the edition as it was built. A few paragraphs on this site were written "
+                           "for the site and are not in the files: the note about artificial intelligence (AI) at "
+                           "the foot of each page, which applies to the files as well, the opening paragraph of "
+                           "Resources for Native Nations and of “Native Nations’ Sovereignty in U.S. Law”, and "
+                           "the About page.",
+    "downloads_counties": "A county file holds every program for that county written out, as its page on this site "
+                          "does. In the whole Directory, a program that serves several counties appears once, under its area.",
     "finder_kinds": "The directory sorts its sections into four kinds of help, and Basic Legal Concepts holds "
                     "the guides. All five are included unless a box is unchecked.",
     # Opening paragraphs written for the site (not in the Word files of build 1211c).
@@ -440,7 +459,7 @@ def county_files(folder: Path, tmp: Path) -> dict:
                 m = re.match(r"^(Cities|Towns|Villages): (.*?)\.?$", re.sub(r"\s+", " ", n.get_text(" ")).strip())
                 if m:
                     places += [(x.strip(), PLACE_KINDS[m.group(1)]) for x in m.group(2).split(", ") if x.strip()]
-        out[nodes[at].get_text(" ").strip()] = {"soup": soup, "body": nodes[at + 1:], "places": places}
+        out[nodes[at].get_text(" ").strip()] = {"soup": soup, "body": nodes[at + 1:], "places": places, "stem": f.stem}
     return out
 
 
@@ -834,6 +853,9 @@ def link_note_refs(h: str, nums: set) -> str:
 def build(src: Path) -> None:
     site = Site()
     tmp = Path(tempfile.mkdtemp())
+    dl = Downloads(src)
+    # The edition's files, for the Downloads page: (name, files) for each part.
+    dl_dir, dl_counties, dl_blc = [], [], []
     missing: list = []
 
     d_book, d = directory_book(src / "1 Directory" / "Directory.docx", tmp / "dmedia")
@@ -997,9 +1019,18 @@ def build(src: Path) -> None:
         h = link_quoted_titles(h, pg["path"], guide_paths)
         h = link_guide_mentions(h, pg["path"], guide_paths)
         h = keep_images(h, pg["path"])
+        files = []
+        if cf:
+            files = dl.files("1 Directory/Counties", cf["stem"], "directory/counties")
+            dl_counties.append((pg["title"], files))
+        elif pg["path"] in (f"{DIR}/statewide.html", f"{DIR}/national.html"):
+            stem = "Statewide" if pg["path"].endswith("statewide.html") else "National Services"
+            files = dl.files("1 Directory", stem, "directory")
+            dl_dir.append((pg["title"], files))
         site.add(Page(path=pg["path"], title=pg["title"], body=h, part="directory",
                       crumbs=dir_crumbs(pg["path"]), side=dir_side,
-                      checked=checked_line(body) or edition_line))
+                      checked=checked_line(body) or edition_line,
+                      downloads=dl.block(pg["title"], f"{pg['title']} as a file", files)))
 
     # User's Guide
     ug = d["users_guide"]
@@ -1016,9 +1047,11 @@ def build(src: Path) -> None:
     h = link_named_refs(h, path, name_map)
     h = link_quoted_titles(h, path, guide_paths)
     h = keep_images(h, path)
+    files = dl.files("1 Directory", "User's Guide", "directory")
+    dl_dir.insert(0, ("User’s Guide", files))
     site.add(Page(path=path, title="User’s Guide", body=h, part="directory",
                   crumbs=[{"label": "Directory", "href": f"{DIR}/index.html"}], side=dir_side,
-                  checked=edition_line))
+                  checked=edition_line, downloads=dl.block("the User’s Guide", "The User’s Guide as a file", files)))
 
     # Index of Places
     ib = d["index_body"]
@@ -1044,8 +1077,10 @@ def build(src: Path) -> None:
             'every county, city, town and village, with its county page.</p>'
             '<h2 id="contents">Statewide, national, area and county pages</h2>'
             + contents.replace("<ul>", '<ul class="tree">', 1))
+    dl_whole = [("Directory", dl.files("1 Directory", "Directory", "directory"))]
     site.add(Page(path=f"{DIR}/index.html", title="Directory", body=body, part="directory",
-                  side=None, checked=edition_line))
+                  side=None, checked=edition_line,
+                  downloads=dl.block("the whole Directory", "The whole Directory as a file", dl_whole[0][1])))
 
     # ---- Basic Legal Concepts pages
     blc_index_items = []
@@ -1061,10 +1096,14 @@ def build(src: Path) -> None:
         glist = "".join(f'<li><a href="{rel(vpath, g["path"])}">{html.escape(g["title"])}</a></li>'
                         for g in v["guides"])
         vintro = html_of(v["intro"])
+        vfile = next(iter(sorted((src / "2 Basic Legal Concepts" / "Volumes").glob(f"Volume {v['num']:02d} - *.docx"))), None)
+        files = dl.files("2 Basic Legal Concepts/Volumes", vfile.stem, "concepts/volumes") if vfile else []
+        dl_blc.append((f"Volume {v['num']}: {v['name']}", files))
         site.add(Page(path=vpath, title=f"Volume {v['num']}: {v['name']}",
                       body=vintro + f"<ul>{glist}</ul>", part="concepts",
                       crumbs=[{"label": "Basic Legal Concepts", "href": f"{BLC}/index.html"}],
-                      side=blc_side, checked=edition_line))
+                      side=blc_side, checked=edition_line,
+                      downloads=dl.block(f"Volume {v['num']}, with all its guides", "This volume as a file", files)))
         # "Other Relevant Guides" is a volume's list of guides kept in other volumes, not a guide of its own.
         own = sum(1 for g in v["guides"] if g["title"] != "Other Relevant Guides")
         blc_index_items.append(f'<li><a href="volume-{v["num"]:02d}.html">Volume {v["num"]}: '
@@ -1121,14 +1160,20 @@ def build(src: Path) -> None:
             page_checked = edition_line
         h = link_quoted_titles(h, path, guide_paths)
         h = link_section_refs(h, path)
+        files = dl.files("2 Basic Legal Concepts", title, "concepts")
+        dl_blc.append((title, files))
         site.add(Page(path=path, title=title, body=h, part="concepts",
                       crumbs=[{"label": "Basic Legal Concepts", "href": f"{BLC}/index.html"}],
-                      side=blc_side, checked=page_checked))
+                      side=blc_side, checked=page_checked,
+                      downloads=dl.block(title if title == "Common Forms" else "the Glossary", f"{'The ' if title == 'Glossary' else ''}{title} as a file", files)))
     blc_intro = keep_images(cover(b["front"]), f"{BLC}/index.html") + html_of(b["intro"])
     site.add(Page(path=f"{BLC}/index.html", title="Basic Legal Concepts",
                   body=blc_intro + "<ul>" + "".join(blc_index_items) + "</ul>"
                        '<p><a href="common-forms.html">Common Forms</a> · <a href="glossary.html">Glossary</a></p>',
-                  part="concepts", checked=edition_line))
+                  part="concepts", checked=edition_line,
+                  downloads=dl.block("the whole of Basic Legal Concepts", "The whole of Basic Legal Concepts as a file",
+                                     dl.files("2 Basic Legal Concepts", "Basic Legal Concepts", "concepts"))))
+    dl_whole.append(("Basic Legal Concepts", site.pages[f"{BLC}/index.html"].downloads["files"]))
 
     nn_side = {"label": "Resources for Native Nations",
                "links": [{"href": p, "label": "Introduction" if t == "Introduction" else t} for t, p, _ in nn_pages]
@@ -1170,10 +1215,16 @@ def build(src: Path) -> None:
         h = keep_images(h, path)
         if t == "Introduction":
             h = h.replace(OPENING_MARK, f'<p>{html.escape(SITE_TEXT["rnn_opening"])}</p>', 1)
+        files = []
+        if t == "Introduction":
+            files = dl.files("3 Resources for Native Nations", "Resources for Native Nations", "native-nations")
+            dl_whole.append(("Resources for Native Nations", files))
         site.add(Page(path=path, title="Resources for Native Nations" if t == "Introduction" else t,
                       body=h, part="native", side=nn_side,
                       crumbs=[] if t == "Introduction" else [{"label": "Resources for Native Nations", "href": f"{RNN}/index.html"}],
-                      checked=checked_line(body) or edition_line))
+                      checked=checked_line(body) or edition_line,
+                      downloads=dl.block("the whole of Resources for Native Nations",
+                                         "The whole of Resources for Native Nations as a file", files)))
 
     if vol17:
         v17 = next(v for v in b["volumes"] if v["num"] == 17)
@@ -1204,12 +1255,16 @@ def build(src: Path) -> None:
                   checked=edition_line))
     site.add(Page(path="about.html", title="About this site", part="about",
                   body=about_page(), checked=edition_line))
+    site.add(Page(path="downloads.html", title="Files to download", part="about",
+                  body=downloads_page(dl_whole, dl_dir, dl_counties, dl_blc), checked=edition_line,
+                  crumbs=[{"label": "About this site", "href": "about.html"}]))
 
     for page in site.pages.values():
         if page.part in ("directory", "concepts", "native"):
             page.body = link_phones(page.body)
     search_data = search_records(site.pages.values(), repeated)
     site.write()
+    print(f"downloads: {dl.copy(OUT)} files")
     import json as _json2
     (OUT / "assets" / "search-data.js").write_text(
         "window.SEARCH_DATA = " + _json2.dumps(search_data, ensure_ascii=False, separators=(",", ":")) + ";\n",
@@ -1514,9 +1569,9 @@ def finder_page() -> str:
   <ul id="place-chosen" class="chosen" aria-label="Places chosen"></ul>
   <p id="place-status" class="sr" role="status"></p>
   <details id="nation-box" class="adv">
-  <summary>Native Nations: add a Nation’s page</summary>
+  <summary>Native Nations: add For All Native Nations or a Nation’s page</summary>
   <p>{html.escape(SITE_TEXT['finder_nations'])}</p>
-  <div id="nations" role="group" aria-label="Nations"></div>
+  <div id="nations" role="group" aria-label="Pages from Resources for Native Nations"></div>
   </details>
 </section>
 <section class="step" aria-labelledby="step-kinds">
@@ -1648,7 +1703,24 @@ of New York State, with plain-language guides to the law. Edition {html.escape(S
       "and Common Forms.")}{card("native-nations/index.html", covers.get("native", ""), "Resources for Native Nations",
       "Legal help and government programs for all Native nations, and a section for each Nation in and around "
       "New York.")}</div>
+<p>{html.escape(SITE_TEXT["downloads_home"])} <a href="downloads.html">Files to download</a>.</p>
 """
+
+
+def downloads_page(whole, directory, counties, concepts) -> str:
+    return (f"""
+<p>{html.escape(SITE_TEXT["downloads_intro"].replace("{edition}", SITE["edition"]))}</p>
+<p>{html.escape(SITE_TEXT["downloads_odt"])}</p>
+<p>{html.escape(SITE_TEXT["downloads_site_text"])}</p>
+<h2 id="whole">The three resources, each whole</h2>
+{files_table("The three resources, each whole", whole, False)}
+<h2 id="directory-parts">Parts of the Directory</h2>
+<p>{html.escape(SITE_TEXT["downloads_counties"])}</p>
+{files_table("The User’s Guide, Statewide and National Services", directory)}
+{files_table("County files", sorted(counties))}
+<h2 id="concepts-parts">Parts of Basic Legal Concepts</h2>
+{files_table("Parts of Basic Legal Concepts", concepts, False)}
+""")
 
 
 def about_page() -> str:
@@ -1666,6 +1738,8 @@ The pages are made directly from the text of that edition.</p>
 <p>Each directory entry ends with the date its details were last compared with the organization’s own website
 or an official page. Each guide gives the date its sources were last accessed. Programs, phone numbers and laws
 change; an entry marked “Unverified: call first” has not yet been confirmed with the organization.</p>
+<h2>Files</h2>
+<p>{html.escape(SITE_TEXT["downloads_home"])} <a href="downloads.html">Files to download</a>.</p>
 <h2>Reuse</h2>
 <p>The text is available under the Creative Commons Attribution 4.0 International license (CC BY 4.0).
 The code that builds the site is available under the MIT License.</p>

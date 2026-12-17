@@ -15,9 +15,10 @@
   var ORDER = ['county','city','town','village','place'], MAX = 40;
   /* noGuides: the guides left out of the booklet, by address. A guide is in unless its box is unchecked. */
   /* guides: whether the Basic Legal Concepts guides are among the kinds of help wanted. */
-  /* nations: the Nations chosen, by their place in the list from Resources for Native Nations. */
+  /* nations: the Nations chosen, by their place in the list from Resources for Native Nations.
+     all: For All Native Nations is chosen by itself; a Nation chosen brings that page with it either way. */
   var NATIONS = (nationsEl && D.nations && D.allNations) ? D.nations : [];
-  var state = {places:[], nations:[], topics:[], word:'', probs:[], kinds:{}, guides:true, noGuides:{}};
+  var state = {places:[], nations:[], all:false, topics:[], word:'', probs:[], kinds:{}, guides:true, noGuides:{}};
   D.kinds.forEach(function(k){ state.kinds[k.digit] = true; });
 
   function el(tag, attrs, text){ var e = document.createElement(tag); for(var k in attrs) e.setAttribute(k, attrs[k]); if(text != null) e.textContent = text; return e; }
@@ -115,18 +116,35 @@
   });
 
   /* ---- 1, also: a Nation, whose page in Resources for Native Nations joins the results ---- */
+  var allBox = null;
+  if(nationsEl && D.allNations){
+    var labA = el('label', {'class':'check'}); allBox = el('input', {type:'checkbox', value:'all'});
+    labA.appendChild(allBox); labA.appendChild(document.createTextNode(' ' + D.allNations.name));
+    nationsEl.appendChild(labA);
+  }
+  /* With a Nation checked, the box for For All Native Nations shows checked and cannot be changed. */
+  function syncAll(){
+    if(!allBox) return;
+    allBox.checked = state.all || state.nations.length > 0;
+    allBox.disabled = state.nations.length > 0;
+  }
   NATIONS.forEach(function(n, i){
     var lab = el('label', {'class':'check'}), cb = el('input', {type:'checkbox', value:String(i)});
     lab.appendChild(cb); lab.appendChild(document.createTextNode(' ' + n.name));
     nationsEl.appendChild(lab);
   });
   if(nationsEl) nationsEl.addEventListener('change', function(e){
+    if(e.target === allBox){
+      state.all = allBox.checked; render();
+      say(placeStatus, (state.all ? 'Added ' : 'Removed ') + D.allNations.name + '.');
+      return;
+    }
     var i = +e.target.value, at = state.nations.indexOf(i);
     if(e.target.checked && at < 0) state.nations.push(i);
     if(!e.target.checked && at >= 0) state.nations.splice(at, 1);
     state.nations.sort(function(a, b){ return a - b; });
-    render();
-    say(placeStatus, (e.target.checked ? 'Added ' : 'Removed ') + NATIONS[i].name + '. ' + count(state.nations.length, 'Nation chosen.', 'Nations chosen.'));
+    syncAll(); render();
+    say(placeStatus, (e.target.checked ? 'Added ' : 'Removed ') + NATIONS[i].name + '. ' + count(state.nations.length, 'Nation chosen.', 'Nations chosen.') + (state.nations.length ? ' ' + D.allNations.name + ' is included.' : ''));
   });
 
   /* ---- 3. problem ---- */
@@ -264,7 +282,9 @@
     var off = D.kinds.filter(function(k){ return !state.kinds[k.digit]; });
     if(off.length) q.set('k', D.kinds.filter(function(k){ return state.kinds[k.digit]; }).map(function(k){ return k.digit; }).join(''));
     if(!state.guides) q.set('ng', '1');
-    if(state.nations.length) q.set('n', state.nations.map(function(i){ return stem(NATIONS[i].href); }).join(','));
+    var ns = state.nations.map(function(i){ return stem(NATIONS[i].href); });
+    if(state.all && allBox) ns.push(stem(D.allNations.href));
+    if(ns.length) q.set('n', ns.join(','));
     return q;
   }
   function link(href, label){ return el('a', {href:root + href}, label); }
@@ -277,11 +297,13 @@
     var probs = state.probs.map(function(i){ return D.problems[i]; });
     var q = query(), qs = q.toString();
     history.replaceState(null, '', location.pathname + (qs ? '#' + qs : ''));
-    var nats = state.nations.map(function(i){ return NATIONS[i]; }), nation = nats.length > 0;
+    var nats = state.nations.map(function(i){ return NATIONS[i]; });
+    /* wholes: the pages from Resources for Native Nations in the result, each whole. */
+    var wholes = (nats.length || (state.all && allBox)) ? nats.concat([D.allNations]) : [], nation = wholes.length > 0;
     if(!place && !nation && !probs.length){ out.appendChild(el('p', {}, 'No place or problem is chosen yet.')); say(resultStatus, '', 0); return; }
     out.appendChild(el('h2', {}, 'Pages for these choices'));
     if(place) out.appendChild(el('p', {}, state.places.map(placeLine).join(' ')));
-    if(nation) out.appendChild(el('p', {}, 'From Resources for Native Nations: ' + listOf(nats.map(function(n){ return n.name; })) + '.'));
+    if(nation) out.appendChild(el('p', {}, 'From Resources for Native Nations: ' + listOf((nats.length ? nats : wholes).map(function(n){ return n.name; })) + '.'));
     var union = [], rnn = false, guides = [], seenG = {}, leftOut = 0, anyGuide = false;
     probs.forEach(function(p){
       kept(p.sections.concat.apply(p.sections, p.alt)).forEach(function(code){
@@ -311,7 +333,7 @@
     var printable = el('ul', {'class':'booklet-one'}); out.appendChild(printable);
     var ol = el('ol', {'class':'booklet-parts'});
     /* A Nation's page and For All Native Nations come first, each whole. */
-    if(nation) nats.concat([D.allNations]).forEach(function(n){ var ln = el('li'); ln.appendChild(link(n.href, n.name)); ol.appendChild(ln); pages++; });
+    wholes.forEach(function(n){ var ln = el('li'); ln.appendChild(link(n.href, n.name)); ol.appendChild(ln); pages++; });
     if(union.length){
       counties.forEach(function(name){ ol.appendChild(part(D.counties[name], name)); });
       ol.appendChild(part(D.statewide, 'Statewide'));
@@ -393,10 +415,12 @@
     (q.get('x') || '').split(',').forEach(function(x){ if(byStem[x]) state.noGuides[byStem[x]] = true; });
     (q.get('n') || '').split(',').forEach(function(x){
       NATIONS.forEach(function(n, i){ if(stem(n.href) === x && state.nations.indexOf(i) < 0) state.nations.push(i); });
+      if(allBox && x === stem(D.allNations.href)) state.all = true;
     });
     state.nations.sort(function(a, b){ return a - b; });
     state.nations.forEach(function(i){ nationsEl.querySelector('input[value="' + i + '"]').checked = true; });
-    if(state.nations.length && nationBox) nationBox.open = true;
+    syncAll();
+    if((state.nations.length || state.all) && nationBox) nationBox.open = true;
     if(q.get('ng') === '1'){ state.guides = false; kindsEl.querySelector('input[value="g"]').checked = false; }
     if(q.get('k') !== null) D.kinds.forEach(function(k){
       state.kinds[k.digit] = q.get('k').indexOf(k.digit) >= 0;
