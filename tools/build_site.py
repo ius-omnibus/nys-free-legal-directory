@@ -1058,8 +1058,10 @@ def build(src: Path) -> None:
                       body=vintro + f"<ul>{glist}</ul>", part="concepts",
                       crumbs=[{"label": "Basic Legal Concepts", "href": f"{BLC}/index.html"}],
                       side=blc_side, checked=edition_line))
+        # "Other Relevant Guides" is a volume's list of guides kept in other volumes, not a guide of its own.
+        own = sum(1 for g in v["guides"] if g["title"] != "Other Relevant Guides")
         blc_index_items.append(f'<li><a href="volume-{v["num"]:02d}.html">Volume {v["num"]}: '
-                               f'{html.escape(v["name"])}</a> ({len(v["guides"])} guides)</li>')
+                               f'{html.escape(v["name"])}</a> ({own} {"guide" if own == 1 else "guides"})</li>')
         for g in v["guides"]:
             nb = b["notes"].get(g["title"], [])
             accessed, notes_html, nums = render_notes(nb, b["soup"])
