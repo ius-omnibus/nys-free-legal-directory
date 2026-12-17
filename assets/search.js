@@ -31,14 +31,16 @@
   var STEP=40;
   function norm(s){return s.toLowerCase().replace(/[‘’]/g,"'").replace(/[“”]/g,'"');}
   function el(tag,attrs,text){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
-  /* For each record: its name, the page line under the name, its text, and the page with its section. */
-  function prepare(){ if(low) return; low=D.recs.map(function(r){return [norm(r[2]),norm(r[3]),norm(r[4]),norm(D.pages[r[0]][1]+' · '+r[3])];}); }
-  /* Only the words looked for in this part of a result (its name or its text) are marked there. */
-  function marked(text,part){
+  /* For each record: its name, the page line under the name, its text, the page with its section (a part
+     of a guide is itself a section, so its heading counts there), and the text without the name it begins with. */
+  function prepare(){ if(low) return; low=D.recs.map(function(r){return [norm(r[2]),norm(r[3]),norm(r[4]),norm(D.pages[r[0]][1]+' · '+r[3]+(r[7]?' · '+r[2]:'')),norm(r[4].slice(r[6]||0))];}); }
+  /* Only the words looked for in this part of a result (its name or its text) are marked there. `skip` is
+     how much of the text is the result's own name, which a word looked for in the text alone passes over. */
+  function marked(text,part,skip){
     var frag=document.createDocumentFragment(), l=norm(text), i=0;
     while(i<text.length){
       var best=-1,len=0;
-      terms.forEach(function(t){ if(t.f&&t.f!==part) return; var f=find(l,t,i); if(f&&(best<0||f[0]<best)){best=f[0];len=f[1];}});
+      terms.forEach(function(t){ if(t.f&&t.f!==part) return; var f=find(l,t,t.f==='text'?Math.max(i,skip||0):i); if(f&&(best<0||f[0]<best)){best=f[0];len=f[1];}});
       if(best<0){frag.appendChild(document.createTextNode(text.slice(i)));break;}
       frag.appendChild(document.createTextNode(text.slice(i,best)));
       frag.appendChild(el('mark',{},text.slice(best,best+len)));
@@ -46,14 +48,15 @@
     }
     return frag;
   }
-  function snippet(text){
+  /* The piece of a result's text shown under it: [the piece, how much of its start is the result's name]. */
+  function snippet(text,off){
     var l=norm(text), p=-1;
-    terms.forEach(function(t){ if(t.f&&t.f!=='text') return; var f=find(l,t,0); if(f&&(p<0||f[0]<p))p=f[0];});
+    terms.forEach(function(t){ if(t.f&&t.f!=='text') return; var f=find(l,t,t.f==='text'?off:0); if(f&&(p<0||f[0]<p))p=f[0];});
     if(p<0)p=0;
     var a=Math.max(0,p-90), b=Math.min(text.length,p+210);
     if(a>0){var s=text.indexOf(' ',a); if(s>=0&&s<p)a=s+1;}
     if(b<text.length){var e=text.lastIndexOf(' ',b); if(e>p)b=e;}
-    return (a>0?'… ':'')+text.slice(a,b)+(b<text.length?' …':'');
+    return [(a>0?'… ':'')+text.slice(a,b)+(b<text.length?' …':''), a>0?Math.max(0,off-a+2):off];
   }
   /* ---- reading a search line ----
      A line is words and "phrases" joined by AND (or nothing), OR and NOT, in capitals, with parentheses.
@@ -143,7 +146,7 @@
     if(n.t==='term'){
       var w=n.w, f=w.f;
       if(f==='page') return find(L[3],w,0)?0:-1;
-      var inT=f!=='text'&&!!find(L[0],w,0), inH=!f&&!!find(L[1],w,0), inX=f!=='name'&&!!find(L[2],w,0);
+      var inT=f!=='text'&&!!find(L[0],w,0), inH=!f&&!!find(L[1],w,0), inX=f!=='name'&&!!find(f==='text'?L[4]:L[2],w,0);
       return inT||inH||inX?(inT?12:0)+(inH?4:0)+(inX?1:0):-1;
     }
     if(n.t==='not') return fit(n.a,L)>=0?-1:0;
@@ -181,7 +184,7 @@
           if(L[0]===phrase) score+=40; else if(L[0].indexOf(phrase)>=0) score+=15;
           if(r[5]==='Glossary'&&L[0].indexOf(phrase)===0) score+=10;
         }
-        if(terms.length>1&&field!=='name'&&L[2].indexOf(phrase)>=0) score+=6;
+        if(terms.length>1&&field!=='name'&&(field==='text'?L[4]:L[2]).indexOf(phrase)>=0) score+=6;
       }
       hits.push([score,i]);
     }
@@ -209,7 +212,7 @@
         var li=el('li',{'class':'search-hit'});
         var a=el('a',{href:root+pg[0]+(r[1]?'#'+r[1]:'')}); a.appendChild(marked(r[2],'name')); li.appendChild(a);
         li.appendChild(el('div',{'class':'where'},r[5]+(r[3]?' · '+r[3]:(pg[1]!==r[2]?' · '+pg[1]:''))));
-        var s=el('div',{'class':'snip'}); s.appendChild(marked(snippet(r[4]),'text')); li.appendChild(s);
+        var s=el('div',{'class':'snip'}); var sn=snippet(r[4],r[6]||0); s.appendChild(marked(sn[0],'text',sn[1])); li.appendChild(s);
         list.appendChild(li); if(!first) first=a;
       });
       shown=Math.min(shown+STEP,hits.length); more.hidden=shown>=hits.length;
@@ -232,13 +235,16 @@
   if(adv&&((wholeIn&&wholeIn.checked)||(fieldIn&&fieldIn.value)))adv.open=true;
   /* ---- Advanced search: boxes that write the search line ---- */
   function words(s){ var o=[], m, re=/"[^"]+"|[^\s"]+/g; s=s.replace(/[“”]/g,'"'); while((m=re.exec(s))) o.push(m[0]); return o; }
+  /* A word typed in a box is a word to look for, so one the line would read as an operator, or one with a
+     hyphen in front or a parenthesis in it, goes into the line inside quotation marks. */
+  function lit(w){ return w.charAt(0)!=='"'&&(/^(OR|AND|NOT)$/.test(w)||w.charAt(0)==='-'||/[()]/.test(w))?'"'+w+'"':w; }
   function compose(){
-    var parts=words(advIn.all.value), ph=advIn.phrase.value.replace(/["“”]/g,'').trim(), any=words(advIn.any.value), none=words(advIn.none.value);
+    var parts=words(advIn.all.value).map(lit), ph=advIn.phrase.value.replace(/["“”]/g,'').trim(), any=words(advIn.any.value).map(lit), none=words(advIn.none.value).map(lit);
     if(ph) parts.push('"'+ph+'"');
     if(any.length===1) parts.push(any[0]); else if(any.length>1) parts.push('('+any.join(' OR ')+')');
     none.forEach(function(w){ parts.push('NOT '+w); });
     var pg=advIn.page.value.replace(/["“”]/g,'').trim();
-    if(pg) parts.push(/\s/.test(pg)?'page:"'+pg+'"':'page:'+pg);
+    if(pg) parts.push(/[\s()]/.test(pg)?'page:"'+pg+'"':'page:'+pg);
     return parts.join(' ');
   }
   var BOXES=['all','phrase','any','none','page'];
