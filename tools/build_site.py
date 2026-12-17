@@ -25,15 +25,24 @@ from search_index import records as search_records  # noqa: E402
 from sitekit import OUT, REPO, SITE, Page, Site, slugify  # noqa: E402
 
 SITE_TEXT = {
-    "ai_note": "Research tools that use artificial intelligence (AI) helped find and check the "
-               "information in this directory and its guides. Each directory entry gives the date "
-               "its details were last checked, and each guide names its sources in its notes.",
+    # The short form is in every page's footer; the full note is on the About page.
+    "ai_note": "The guides in Basic Legal Concepts were researched, written and reviewed with "
+               "artificial intelligence (AI) tools, and no lawyer has reviewed them in full. "
+               "AI tools also helped research and confirm the directory entries.",
+    "ai_note_full": "The guides in Basic Legal Concepts were researched and written with artificial "
+                    "intelligence (AI) tools, from the sources named in each guide’s notes. AI tools "
+                    "then reviewed the guides several times, for accuracy, clarity, usefulness, language "
+                    "and scope. No lawyer has reviewed the guides in full. The directory entries were "
+                    "found and checked with the help of the same tools, and each entry gives the date "
+                    "its details were last checked.",
     "nnl_copy": "On this site, the copy of this volume in Resources for Native Nations is the same set of "
                 "pages as in Basic Legal Concepts:",
     "finder_intro": "The finder points to the pages of this directory for a place in New York State "
                     "and a kind of problem: the county page, the directory sections to look in, in "
                     "the order the directory gives them, and the Basic Legal Concepts guides on that "
-                    "problem. It does not decide anything about a person's situation.",
+                    "problem. A place alone, or a problem alone, is enough for a result, and step 1 can add a "
+                    "Nation's page from Resources for Native Nations. It does not decide anything about a "
+                    "person's situation.",
     "finder_place": "For help with a court case, the directory uses the page for the county where the court "
                     "is, which may not be the county where the person lives. The list shows the 62 counties; "
                     "cities, towns and villages appear as letters are typed. More than one place can be "
@@ -57,9 +66,13 @@ SITE_TEXT = {
         "A private or incognito window keeps no list once it is closed.",
     ],
     "booklet_intro": "This page joins the booklet into one, so that it prints at once: the directory pages, cut "
-                     "down to the sections chosen in the finder, and, where chosen, the guides in full.",
-    "finder_kinds": "The directory sorts its sections into four kinds of help. All four are included unless "
-                    "a box is unchecked.",
+                     "down to the sections the choices in the finder call for, and, where chosen, the guides in full.",
+    "finder_nations": "Resources for Native Nations has a page for each of these Nations, and one page, For All "
+                      "Native Nations, with help and programs available to all Native nations and Native people. "
+                      "Each Nation checked adds its own page and For All Native Nations to the results and the "
+                      "booklet, ahead of the other pages. A Nation can be checked with a county or without one.",
+    "finder_kinds": "The directory sorts its sections into four kinds of help, and Basic Legal Concepts holds "
+                    "the guides. All five are included unless a box is unchecked.",
     # Opening paragraphs written for the site (not in the Word files of build 1211c).
     "rnn_opening": "This collection was made for Native people in and around New York, for their "
                    "Nations, and for the lawyers and advocates who work alongside them. Several systems "
@@ -1052,8 +1065,10 @@ def build(src: Path) -> None:
                       body=vintro + f"<ul>{glist}</ul>", part="concepts",
                       crumbs=[{"label": "Basic Legal Concepts", "href": f"{BLC}/index.html"}],
                       side=blc_side, checked=edition_line))
+        # "Other Relevant Guides" is a volume's list of guides kept in other volumes, not a guide of its own.
+        own = sum(1 for g in v["guides"] if g["title"] != "Other Relevant Guides")
         blc_index_items.append(f'<li><a href="volume-{v["num"]:02d}.html">Volume {v["num"]}: '
-                               f'{html.escape(v["name"])}</a> ({len(v["guides"])} guides)</li>')
+                               f'{html.escape(v["name"])}</a> ({own} {"guide" if own == 1 else "guides"})</li>')
         for g in v["guides"]:
             nb = b["notes"].get(g["title"], [])
             accessed, notes_html, nums = render_notes(nb, b["soup"])
@@ -1171,6 +1186,12 @@ def build(src: Path) -> None:
 
     # ---- Finder, home, about
     finder_data = finder_json(d, problems, section_labels, page_sections, b["volumes"])
+    # The Nation pages of Resources for Native Nations, in the book's order, for the finder's Nation choice.
+    for_all = f"{RNN}/for-all-native-nations.html"
+    if for_all in site.pages:
+        finder_data["nations"] = [{"name": t, "href": path} for t, path, _ in nn_pages
+                                  if t != "Introduction" and path != for_all]
+        finder_data["allNations"] = {"name": site.pages[for_all].title, "href": for_all}
     site.add(Page(path="finder.html", title="Find pages by place and problem", part="finder",
                   body=finder_page(), checked=edition_line))
     site.add(Page(path="booklet.html", title="Booklet", part="finder", body=booklet_page(), checked=edition_line,
@@ -1208,6 +1229,16 @@ def build(src: Path) -> None:
         (parts_dir / (Path(path).stem + ".js")).write_text(
             "window.BOOKLET_PART && window.BOOKLET_PART(" + _json.dumps(part, ensure_ascii=False, separators=(",", ":")) + ");\n",
             encoding="utf-8")
+    # The Nation pages, each whole: they have no numbered sections to cut down to.
+    nation_pages = [n["href"] for n in finder_data.get("nations", [])]
+    if nation_pages:
+        nation_pages.append(finder_data["allNations"]["href"])
+        (parts_dir / "nations").mkdir(parents=True, exist_ok=True)
+    for path in nation_pages:
+        part = booklet_whole(site.pages[path], set(site.pages), part_problems)
+        (parts_dir / "nations" / (Path(path).stem + ".js")).write_text(
+            "window.BOOKLET_PART && window.BOOKLET_PART(" + _json.dumps(part, ensure_ascii=False, separators=(",", ":")) + ");\n",
+            encoding="utf-8")
     # The guides the finder can name, in full, for the booklet that prints with its guides.
     guide_paths_used = sorted({g["href"] for p in finder_data["problems"] for g in p["guides"]})
     note_ids: dict[str, int] = {}
@@ -1222,6 +1253,7 @@ def build(src: Path) -> None:
             "window.BOOKLET_PART && window.BOOKLET_PART(" + _json.dumps(part, ensure_ascii=False, separators=(",", ":")) + ");\n",
             encoding="utf-8")
     print(f"booklet: {len(guide_paths_used)} guides in full; note ids {'kept' if unique_notes else 'dropped (some repeat)'}")
+    print(f"booklet: {len(nation_pages)} pages from Resources for Native Nations")
     print(f"booklet: {len(booklet_pages)} parts" + (f"; {len(part_problems)} links did not resolve: {part_problems[:10]}" if part_problems else ""))
     img_dir.mkdir(parents=True, exist_ok=True)
     for srcp, name in images.items():
@@ -1290,6 +1322,13 @@ def booklet_part(page, known: set, problems: list) -> dict:
     return {"href": page.path, "title": page.title, "checked": page.checked,
             "pre": booklet_fragment(pre, page, known, problems),
             "sections": [[code, label, booklet_fragment(nodes, page, known, problems)] for code, label, nodes in sections]}
+
+
+def booklet_whole(page, known: set, problems: list) -> dict:
+    """One page whole as data for the one-page booklet, where its title becomes a second-level heading."""
+    soup = BeautifulSoup(page.body, "html.parser")
+    return {"href": page.path, "title": page.title, "checked": page.checked,
+            "html": booklet_fragment(list(soup.contents), page, known, problems)}
 
 
 NOTE_ID = re.compile(r"[nr]-\d+")
@@ -1474,20 +1513,25 @@ def finder_page() -> str:
   <div id="place-list" class="picklist" role="listbox" aria-label="Places"></div>
   <ul id="place-chosen" class="chosen" aria-label="Places chosen"></ul>
   <p id="place-status" class="sr" role="status"></p>
+  <details id="nation-box" class="adv">
+  <summary>Native Nations: add a Nation’s page</summary>
+  <p>{html.escape(SITE_TEXT['finder_nations'])}</p>
+  <div id="nations" role="group" aria-label="Nations"></div>
+  </details>
+</section>
+<section class="step" aria-labelledby="step-kinds">
+  <h2 id="step-kinds">2. Kinds of help</h2>
+  <p>{html.escape(SITE_TEXT['finder_kinds'])}</p>
+  <div id="kinds" role="group" aria-labelledby="step-kinds"></div>
 </section>
 <section class="step" aria-labelledby="step-problem">
-  <h2 id="step-problem">2. What the problem is about</h2>
+  <h2 id="step-problem">3. What the problem is about</h2>
   <p>{html.escape(SITE_TEXT['finder_topics'])}</p>
   <div id="topics" class="chips" role="group" aria-label="Topics"></div>
   <label for="word">Or a word from the problem, such as rent or custody</label>
   <input id="word" autocomplete="off">
   <div id="problems"></div>
   <div id="guide-picks"></div>
-</section>
-<section class="step" aria-labelledby="step-kinds">
-  <h2 id="step-kinds">3. Kinds of help</h2>
-  <p>{html.escape(SITE_TEXT['finder_kinds'])}</p>
-  <div id="kinds" role="group" aria-labelledby="step-kinds"></div>
 </section>
 </div>
 <p id="finder-status" class="sr" role="status"></p>
@@ -1615,7 +1659,7 @@ The pages are made directly from the text of that edition.</p>
 <h2>What this site is</h2>
 <p><strong>{html.escape(SITE_TEXT['credit'][0])}</strong> {html.escape(SITE_TEXT['credit'][1])}</p>
 <p>{html.escape(SITE['footer'][0])}</p>
-<p>{html.escape(SITE_TEXT['ai_note'])}</p>
+<p>{html.escape(SITE_TEXT['ai_note_full'])}</p>
 <h2 id="privacy">Privacy and safety</h2>
 {"".join(f"<p>{html.escape(t)}</p>" for t in SITE_TEXT['privacy'])}
 <h2>Dates</h2>

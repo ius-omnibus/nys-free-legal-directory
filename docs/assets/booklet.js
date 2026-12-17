@@ -49,7 +49,8 @@
   var bar = el('div', {'class':'booklet', role:'region', 'aria-label':'Booklet'});
   var title = el('p', {'class':'booklet-title'}); title.appendChild(el('strong', {}, 'Booklet')); bar.appendChild(title);
   var line = el('p');
-  if(shown.length){
+  if(shown.length && shown.length === here.length) line.appendChild(document.createTextNode('Every section of this page is in the booklet.'));
+  else if(shown.length){
     line.appendChild(document.createTextNode('This page is cut down to: '));
     shown.forEach(function(c, i){
       if(i) line.appendChild(document.createTextNode(' · '));
@@ -78,7 +79,9 @@
     var counties = [];
     q.getAll('pc').forEach(function(name){ if(D.counties[name] && counties.indexOf(name) < 0) counties.push(name); });
     var labels = probs.map(function(p){ return p.label; });
-    title.appendChild(document.createTextNode(': ' + counties.concat(labels).join(' · ')));
+    /* n names the Nations chosen, by the file names of their pages in Resources for Native Nations. */
+    var wantN = (q.get('n') || '').split(','), nats = (D.allNations ? D.nations || [] : []).filter(function(n){ return wantN.indexOf(n.href.replace(/^.*\//, '').replace(/\.html$/, '')) >= 0; });
+    title.appendChild(document.createTextNode(': ' + nats.map(function(n){ return n.name; }).concat(counties, labels).join(' · ')));
     var path = location.pathname, ol = el('ol'), pages = 0;
     function item(href, label){
       var li = el('li'); pages++;
@@ -86,14 +89,16 @@
       else li.appendChild(el('a', {href:root + href + state}, label));
       ol.appendChild(li);
     }
+    if(nats.length) nats.concat([D.allNations]).forEach(function(n){ var ln = el('li'); ln.appendChild(el('a', {href:root + n.href}, n.name)); ol.appendChild(ln); });
     counties.forEach(function(name){ item(D.counties[name].href, name); });
     item(D.statewide.href, 'Statewide');
     item(D.national.href, 'National Services');
-    if(probs.some(function(p){ return p.sections.indexOf('RNN') >= 0; })){
+    if(!nats.length && probs.some(function(p){ return p.sections.indexOf('RNN') >= 0; })){
       var lr = el('li'); lr.appendChild(el('a', {href:root + 'native-nations/index.html'}, 'Resources for Native Nations')); ol.appendChild(lr);
     }
     var seen = {}, guides = [], skip = (q.get('x') || '').split(',');
-    probs.forEach(function(p){ p.guides.forEach(function(g){
+    /* ng=1: the reader left the guides out of the kinds of help. */
+    if(q.get('ng') !== '1') probs.forEach(function(p){ p.guides.forEach(function(g){
       if(seen[g.href]) return; seen[g.href] = 1;
       if(skip.indexOf(g.href.replace(/^.*\//, '').replace(/\.html$/, '')) < 0) guides.push(g);
     }); });
@@ -108,7 +113,7 @@
     plain.delete('g'); withG.set('g', '1');
     function printable(u, label){ var li = el('li'); li.appendChild(el('a', {href:root + 'booklet.html#' + u.toString()}, label)); one.appendChild(li); }
     if(guides.length) printable(withG, 'Full printable booklet (with guides)');
-    printable(plain, guides.length ? 'Full printable booklet (directory only)' : 'Full printable booklet');
+    printable(plain, !guides.length ? 'Full printable booklet' : nats.length ? 'Full printable booklet (without guides)' : 'Full printable booklet (directory only)');
     parts.appendChild(one);
   };
   document.head.appendChild(sc);
