@@ -40,8 +40,8 @@ SITE_TEXT = {
     "finder_intro": "The finder points to the pages of this directory for a place in New York State "
                     "and a kind of problem: the county page, the directory sections to look in, in "
                     "the order the directory gives them, and the Basic Legal Concepts guides on that "
-                    "problem. A place alone, or a problem alone, is enough for a result, and step 1 can add a "
-                    "Nation's page from Resources for Native Nations. It does not decide anything about a "
+                    "problem. A place alone, or a problem alone, is enough for a result, and step 1 can add "
+                    "pages from Resources for Native Nations. It does not decide anything about a "
                     "person's situation.",
     "finder_place": "For help with a court case, the directory uses the page for the county where the court "
                     "is, which may not be the county where the person lives. The list shows the 62 counties; "
@@ -67,10 +67,11 @@ SITE_TEXT = {
     ],
     "booklet_intro": "This page joins the booklet into one, so that it prints at once: the directory pages, cut "
                      "down to the sections the choices in the finder call for, and, where chosen, the guides in full.",
-    "finder_nations": "Resources for Native Nations has a page for each of these Nations, and one page, For All "
-                      "Native Nations, with help and programs available to all Native nations and Native people. "
-                      "Each Nation checked adds its own page and For All Native Nations to the results and the "
-                      "booklet, ahead of the other pages. A Nation can be checked with a county or without one.",
+    "finder_nations": "Resources for Native Nations has one page, For All Native Nations, with help and programs "
+                      "available to all Native nations and Native people, and a page for each of the Nations "
+                      "listed under it. For All Native Nations can be checked by itself. Each Nation checked adds "
+                      "its own page and For All Native Nations to the results and the booklet, ahead of the other "
+                      "pages. Any of these boxes can be checked with a county or without one.",
     "finder_kinds": "The directory sorts its sections into four kinds of help, and Basic Legal Concepts holds "
                     "the guides. All five are included unless a box is unchecked.",
     # Opening paragraphs written for the site (not in the Word files of build 1211c).
@@ -1514,9 +1515,9 @@ def finder_page() -> str:
   <ul id="place-chosen" class="chosen" aria-label="Places chosen"></ul>
   <p id="place-status" class="sr" role="status"></p>
   <details id="nation-box" class="adv">
-  <summary>Native Nations: add a Nation’s page</summary>
+  <summary>Native Nations: add For All Native Nations or a Nation’s page</summary>
   <p>{html.escape(SITE_TEXT['finder_nations'])}</p>
-  <div id="nations" role="group" aria-label="Nations"></div>
+  <div id="nations" role="group" aria-label="Pages from Resources for Native Nations"></div>
   </details>
 </section>
 <section class="step" aria-labelledby="step-kinds">
