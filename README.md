@@ -21,7 +21,7 @@ The site is at <https://ius-omnibus.github.io/nys-free-legal-directory/>. GitHub
 
 A county page follows its county file: the county's own programs and the regional ones that serve it are written out, and Statewide and National Services are linked ("See also three courts under Statewide"). The book's page references ("p. 22") are links.
 
-Each page shows when its information was last checked: directory pages give the range of the "Details checked" dates of their entries, and guide pages give their "Sources last accessed" line. Every page carries the book's own disclaimer (its author is not a lawyer, and it is not legal advice) and a note that AI research tools helped put it together.
+Each page shows when its information was last checked: directory pages give the range of the "Details checked" dates of their entries, and guide pages give their "Sources last accessed" line. Every page carries the book's own disclaimer (its author is not a lawyer, and it is not legal advice) and a note that the guides were researched, written and reviewed with AI tools, with no lawyer's review in full, and that AI tools helped research and confirm the directory entries. The About page gives the longer form of that note.
 
 ## Privacy and reading aids
 

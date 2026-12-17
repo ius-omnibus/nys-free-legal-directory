@@ -25,9 +25,16 @@ from search_index import records as search_records  # noqa: E402
 from sitekit import OUT, REPO, SITE, Page, Site, slugify  # noqa: E402
 
 SITE_TEXT = {
-    "ai_note": "Research tools that use artificial intelligence (AI) helped find and check the "
-               "information in this directory and its guides. Each directory entry gives the date "
-               "its details were last checked, and each guide names its sources in its notes.",
+    # The short form is in every page's footer; the full note is on the About page.
+    "ai_note": "The guides in Basic Legal Concepts were researched, written and reviewed with "
+               "artificial intelligence (AI) tools, and no lawyer has reviewed them in full. "
+               "AI tools also helped research and confirm the directory entries.",
+    "ai_note_full": "The guides in Basic Legal Concepts were researched and written with artificial "
+                    "intelligence (AI) tools, from the sources named in each guide’s notes. AI tools "
+                    "then reviewed the guides several times, for accuracy, clarity, usefulness, language "
+                    "and scope. No lawyer has reviewed the guides in full. The directory entries were "
+                    "found and checked with the help of the same tools, and each entry gives the date "
+                    "its details were last checked.",
     "nnl_copy": "On this site, the copy of this volume in Resources for Native Nations is the same set of "
                 "pages as in Basic Legal Concepts:",
     "finder_intro": "The finder points to the pages of this directory for a place in New York State "
@@ -1652,7 +1659,7 @@ The pages are made directly from the text of that edition.</p>
 <h2>What this site is</h2>
 <p><strong>{html.escape(SITE_TEXT['credit'][0])}</strong> {html.escape(SITE_TEXT['credit'][1])}</p>
 <p>{html.escape(SITE['footer'][0])}</p>
-<p>{html.escape(SITE_TEXT['ai_note'])}</p>
+<p>{html.escape(SITE_TEXT['ai_note_full'])}</p>
 <h2 id="privacy">Privacy and safety</h2>
 {"".join(f"<p>{html.escape(t)}</p>" for t in SITE_TEXT['privacy'])}
 <h2>Dates</h2>
