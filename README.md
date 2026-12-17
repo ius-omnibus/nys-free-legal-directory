@@ -17,7 +17,7 @@ The site is at <https://ius-omnibus.github.io/nys-free-legal-directory/>. GitHub
 
 - **Tab icon:** `assets/favicon.svg`, a drawing of scales made for this site, with PNG copies for browsers and phones that do not take an SVG icon.
 
-- **Search:** looks through the directory entries, the guides, the Glossary and Common Forms. It stands in for the book's Word Index, whose page numbers do not apply on the web. A place name also shows its county page.
+- **Search:** looks through the directory entries, the guides, the Glossary and Common Forms. It stands in for the book's Word Index, whose page numbers do not apply on the web. A place name also shows its county page. A search line can use OR, NOT, parentheses and quoted phrases, and `name:`, `text:` or `page:` before a word to say where to look; the Advanced search boxes on the page write such a line, with options for whole words and for where to look.
 
 A county page follows its county file: the county's own programs and the regional ones that serve it are written out, and Statewide and National Services are linked ("See also three courts under Statewide"). The book's page references ("p. 22") are links.
 

@@ -23,8 +23,18 @@ def records(pages, repeated=frozenset()) -> dict:
     county pages is listed once, on the page where the one-volume Directory has it."""
     page_list, recs = [], []
 
-    def add(pi, anchor, title, heading, text, kind):
-        recs.append([pi, anchor, title, heading, text, kind])
+    def add(pi, anchor, title, heading, text, kind, named=True, section=0):
+        """`named`: the text begins with the record's own name, as an entry's or a Glossary word's does.
+        The record then says where the text under the name starts, so a search of the text alone can
+        leave the name out. `section`: the name is the heading of a part of a page."""
+        start = 0
+        if named and title:
+            p = text.find(title)
+            if 0 <= p <= 3:
+                start = p + len(title)
+                while start < len(text) and text[start] in ": ":
+                    start += 1
+        recs.append([pi, anchor, title, heading, text, kind, start, section])
 
     for page in pages:
         if page.part not in KINDS or page.path.endswith(("places.html", "/index.html")):
@@ -46,7 +56,8 @@ def records(pages, repeated=frozenset()) -> dict:
             nonlocal buf
             text = " ".join(t for t in buf if t)
             if text:
-                add(pi, anchor, page.title if not heading else heading, page.title if heading else "", text, kind)
+                add(pi, anchor, page.title if not heading else heading, page.title if heading else "", text, kind,
+                    named=False, section=1 if heading else 0)
             buf = []
 
         for n in body.children:
