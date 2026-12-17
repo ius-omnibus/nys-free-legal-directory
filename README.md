@@ -13,6 +13,7 @@ The site is at <https://ius-omnibus.github.io/nys-free-legal-directory/>. GitHub
 
 - **Booklet on one page:** `booklet.html` joins the booklet's county, Statewide and National pages, cut down to the chosen sections, so that the whole booklet prints at once. It has two versions: with the guides in full after the directory pages (`g=1` in the address), and with the guides as a list of links (directory only). Nation pages chosen in the finder come first, whole. It reads each directory page from a small file in `assets/parts/`, each guide from one in `assets/parts/guides/` and each Nation page from one in `assets/parts/nations/`, all written by the build.
 
+- **Files to download:** `downloads.html` lists every file of the edition as PDF, Word (.docx) and OpenDocument (.odt): the three resources whole, the User's Guide, Statewide, National Services, the 62 county files, the 19 volumes of Basic Legal Concepts, Common Forms and the Glossary. Each county page, Statewide, National Services, the User's Guide, each volume page, Common Forms, the Glossary and the contents page of each resource ends with its own files. The build copies them from `source/` to `docs/downloads/` under names without spaces.
 - **Home page and link preview:** the home page's four cards carry the three cover drawings and a drawing for the finder (`assets/finder-card.svg`). `assets/social-card.png` is the picture a shared link shows; its full address comes from `SITE["url"]` in `tools/sitekit.py`, which has to match where the site is published.
 
 - **Tab icon:** `assets/favicon.svg`, a drawing of scales made for this site, with PNG copies for browsers and phones that do not take an SVG icon.
@@ -34,7 +35,7 @@ Each page shows when its information was last checked: directory pages give the 
 
 ## Source
 
-`source/` holds the Word files of build 1211c (edition December 11, 2026): `Directory.docx`, `Basic Legal Concepts.docx`, `Resources for Native Nations.docx`, and the 62 county files in `1 Directory/Counties/`. The county pages come from the county files, where each county's resources are written out in full; their "see the Statewide file" lines become links. The site text comes only from these files. The few lines the site adds of its own (the AI note, the finder's lead-in and step notes, the opening paragraph of Resources for Native Nations and of the guide "Native Nations’ Sovereignty in U.S. Law", the Privacy and safety note, the credit line, the home and About pages) are in `tools/build_site.py`.
+`source/` holds the files of build 1211c (edition December 11, 2026), each as Word and PDF: `Directory`, `Basic Legal Concepts`, `Resources for Native Nations`, the 62 county files in `1 Directory/Counties/`, `Statewide`, `National Services` and `User's Guide` beside the Directory, and the 19 volumes in `2 Basic Legal Concepts/Volumes/` with `Common Forms` and `Glossary`. The site's pages are made from four of them: the three whole resources and the county files; the rest are there to be downloaded. The `.odt` file beside each Word file is not part of the build: `tools/make_odt.py` makes it from the Word file with LibreOffice and checks that its text is the same. The county pages come from the county files, where each county's resources are written out in full; their "see the Statewide file" lines become links. The site text comes only from the Word files. The few lines the site adds of its own (the AI note, the finder's lead-in and step notes, the opening paragraph of Resources for Native Nations and of the guide "Native Nations’ Sovereignty in U.S. Law", the Privacy and safety note, the credit line, the home and About pages) are in `tools/build_site.py`.
 
 ## Building
 
@@ -45,9 +46,11 @@ python3 tools/build_site.py            # reads source/, writes docs/
 python3 -m http.server -d docs 8000    # preview at http://localhost:8000
 
 python3 tools/check_links.py           # checks every internal link and anchor in docs/
+
+python3 tools/make_odt.py              # only after the Word files change: remakes and checks the .odt files (needs LibreOffice)
 ```
 
-The build prints any book reference it could not turn into a link. A new edition is built by replacing the files in `source/`, running the build, and running the link check.
+The build prints any book reference it could not turn into a link. A new edition is built by replacing the files in `source/`, running `tools/make_odt.py`, running the build, and running the link check.
 
 ## Layout
 
@@ -56,6 +59,8 @@ The build prints any book reference it could not turn into a link. A new edition
 - `tools/search_index.py`: the records the search reads.
 - `tools/check_links.py`: the link check.
 - `tools/sitekit.py`: page model and writing.
+- `tools/downloads.py`: which page gets which of the edition's files, and the tables on the Files to download page.
+- `tools/make_odt.py`: the OpenDocument files, made from the Word files and checked against them.
 - `templates/page.html`, `assets/style.css`, `assets/finder.js`, `assets/booklet.js`, `assets/search.js`, `assets/home-search.js`, `assets/booklet-page.js`, `assets/site.js`: the page frame, styles, finder, the cut-down booklet view of a directory page, search, the home page's search box, the one-page booklet, and the Quick exit button.
 
 ## License
