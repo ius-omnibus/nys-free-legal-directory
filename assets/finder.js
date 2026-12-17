@@ -14,7 +14,8 @@
   var KIND_WORD = {city:'city', town:'town', village:'village', place:'place'};
   var ORDER = ['county','city','town','village','place'], MAX = 40;
   /* noGuides: the guides left out of the booklet, by address. A guide is in unless its box is unchecked. */
-  var state = {places:[], topics:[], word:'', probs:[], kinds:{}, noGuides:{}};
+  /* guides: whether the Basic Legal Concepts guides are among the kinds of help wanted. */
+  var state = {places:[], topics:[], word:'', probs:[], kinds:{}, guides:true, noGuides:{}};
   D.kinds.forEach(function(k){ state.kinds[k.digit] = true; });
 
   function el(tag, attrs, text){ var e = document.createElement(tag); for(var k in attrs) e.setAttribute(k, attrs[k]); if(text != null) e.textContent = text; return e; }
@@ -111,7 +112,7 @@
     if(o) choosePlace(D.places[+o.getAttribute('data-i')]);
   });
 
-  /* ---- 2. problem ---- */
+  /* ---- 3. problem ---- */
   D.topics.forEach(function(t, i){
     var b = el('button', {type:'button', 'aria-pressed':'false', 'data-t':i}, t.label);
     topicsEl.appendChild(b);
@@ -150,7 +151,7 @@
     if(extra.length) group('Also chosen', extra);
   }
   /* A problem whose guides are not all in the booklet shows a dash in its box, not a check. */
-  function partly(i){ return D.problems[i].guides.some(function(g){ return state.noGuides[g.href]; }); }
+  function partly(i){ return state.guides && D.problems[i].guides.some(function(g){ return state.noGuides[g.href]; }); }
   function syncBoxes(){
     Array.prototype.forEach.call(probsEl.querySelectorAll('input'), function(cb){
       cb.checked = state.probs.indexOf(+cb.value) >= 0;
@@ -170,6 +171,10 @@
     var with_ = state.probs.filter(function(i){ return D.problems[i].guides.length; });
     if(!with_.length) return;
     var fs = el('fieldset'); fs.appendChild(el('legend', {}, 'Guides for the problems checked'));
+    if(!state.guides){
+      fs.appendChild(el('p', {}, 'The guides are left out: the box for Basic Legal Concepts guides in step 2 is unchecked.'));
+      guidesEl.appendChild(fs); return;
+    }
     fs.appendChild(el('p', {}, 'Each guide listed here goes into the booklet. Unchecking a guide leaves it out.'));
     with_.forEach(function(i, k){
       var p = D.problems[i], gid = 'guide-group-' + k;
@@ -211,7 +216,7 @@
     prune(); syncBoxes(); renderGuides(); render();
   });
 
-  /* ---- 3. kinds of help ---- */
+  /* ---- 2. kinds of help: the directory's four, and the guides ---- */
   D.kinds.forEach(function(k){
     var lab = el('label', {'class':'check'}), cb = el('input', {type:'checkbox', value:k.digit});
     cb.checked = true; lab.appendChild(cb);
@@ -219,7 +224,16 @@
     lab.appendChild(document.createTextNode(' ' + k.label + ' (Sections ' + codes[0] + (codes.length === 2 ? ' and ' : ' to ') + codes[codes.length - 1] + ')'));
     kindsEl.appendChild(lab);
   });
-  kindsEl.addEventListener('change', function(e){ state.kinds[e.target.value] = e.target.checked; render(); });
+  (function(){
+    var lab = el('label', {'class':'check'}), cb = el('input', {type:'checkbox', value:'g'});
+    cb.checked = true; lab.appendChild(cb); lab.appendChild(document.createTextNode(' Basic Legal Concepts guides'));
+    kindsEl.appendChild(lab);
+  })();
+  kindsEl.addEventListener('change', function(e){
+    if(e.target.value === 'g'){ state.guides = e.target.checked; syncBoxes(); renderGuides(); }
+    else state.kinds[e.target.value] = e.target.checked;
+    render();
+  });
 
   /* ---- results ---- */
   function kept(codes){ return codes.filter(function(c){ return c === 'RNN' || state.kinds[c.charAt(0)]; }); }
@@ -232,6 +246,7 @@
     if(left.length) q.set('x', left.join(','));
     var off = D.kinds.filter(function(k){ return !state.kinds[k.digit]; });
     if(off.length) q.set('k', D.kinds.filter(function(k){ return state.kinds[k.digit]; }).map(function(k){ return k.digit; }).join(''));
+    if(!state.guides) q.set('ng', '1');
     return q;
   }
   function link(href, label){ return el('a', {href:root + href}, label); }
@@ -247,21 +262,19 @@
     if(!place && !probs.length){ out.appendChild(el('p', {}, 'No place or problem is chosen yet.')); say(resultStatus, '', 0); return; }
     out.appendChild(el('h2', {}, 'Pages for these choices'));
     if(place) out.appendChild(el('p', {}, state.places.map(placeLine).join(' ')));
-    if(!probs.length){
-      var ul0 = el('ul');
-      counties.forEach(function(name){ var li0 = el('li'); li0.appendChild(link(D.counties[name].href, name + ': the whole county page')); ul0.appendChild(li0); });
-      out.appendChild(ul0);
-      out.appendChild(el('p', {}, 'With a problem chosen as well, the finder cuts each county page down to the sections for that problem and lists the guides.'));
-      say(resultStatus, 'Results updated: ' + count(counties.length, 'county page.', 'county pages.'), 900);
-      return;
-    }
-    var union = [], rnn = false, guides = [], seenG = {}, leftOut = 0;
+    var union = [], rnn = false, guides = [], seenG = {}, leftOut = 0, anyGuide = false;
     probs.forEach(function(p){
       kept(p.sections.concat.apply(p.sections, p.alt)).forEach(function(code){
         if(code === 'RNN') rnn = true; else if(union.indexOf(code) < 0) union.push(code);
       });
-      p.guides.forEach(function(g){ if(!seenG[g.href]){ seenG[g.href] = 1; if(state.noGuides[g.href]) leftOut++; else guides.push(g); } });
+      p.guides.forEach(function(g){
+        anyGuide = true;
+        if(!state.guides || seenG[g.href]) return;
+        seenG[g.href] = 1; if(state.noGuides[g.href]) leftOut++; else guides.push(g);
+      });
     });
+    /* A place with no problem: every section of the kinds of help checked in step 2. */
+    if(!probs.length) union = kept(Object.keys(D.sections).sort());
     var pages = 0;
     function part(page, name, note){
       var have = union.filter(function(code){ return page.sections.indexOf(code) >= 0; });
@@ -269,12 +282,12 @@
       if(!have.length){ li.appendChild(document.createTextNode(name + ': no entries in these sections.')); return li; }
       var u = new URLSearchParams(qs); u.set('s', union.join(','));
       pages++;
-      li.appendChild(link(page.href + '#' + u.toString(), name + ', cut down to ' + (have.length === 1 ? 'Section ' : 'Sections ') + listOf(have)));
+      li.appendChild(link(page.href + '#' + u.toString(), have.length === page.sections.length ? name + ': all sections' : name + ', cut down to ' + (have.length === 1 ? 'Section ' : 'Sections ') + listOf(have)));
       if(note) li.appendChild(document.createTextNode(' ' + note));
       return li;
     }
     out.appendChild(el('h3', {}, 'Booklet'));
-    out.appendChild(el('p', {}, probs.map(function(p){ return p.label; }).join(' · ')));
+    if(probs.length) out.appendChild(el('p', {}, probs.map(function(p){ return p.label; }).join(' · ')));
     var printable = el('ul', {'class':'booklet-one'}); out.appendChild(printable);
     var ol = el('ol', {'class':'booklet-parts'});
     if(union.length){
@@ -288,19 +301,20 @@
       guides.forEach(function(g){ var li = el('li'); li.appendChild(link(g.href, g.title)); ug.appendChild(li); });
       lg.appendChild(ug); ol.appendChild(lg);
     }
-    if(leftOut) ol.appendChild(el('li', {}, count(leftOut, 'guide is', 'guides are') + ' left out by the choices in step 2.'));
+    if(leftOut) ol.appendChild(el('li', {}, count(leftOut, 'guide is', 'guides are') + ' left out by the choices in step 3.'));
+    if(anyGuide && !state.guides) ol.appendChild(el('li', {}, 'The guides are left out by the choice in step 2.'));
     out.appendChild(el('p', {'class':'booklet-head'}, 'Parts of the booklet, one at a time:'));
     out.appendChild(ol);
-    if(pages){
-      var u1 = new URLSearchParams(qs); u1.set('s', union.join(','));
+    if(pages || guides.length){
+      var u1 = new URLSearchParams(qs); if(pages) u1.set('s', union.join(','));
       var u2 = new URLSearchParams(u1.toString()); u2.set('g', '1');
       var l1 = el('li'), l2 = el('li');
-      if(guides.length){ l1.appendChild(link('booklet.html#' + u2.toString(), 'Full printable booklet (with guides)')); printable.appendChild(l1); }
-      l2.appendChild(link('booklet.html#' + u1.toString(), guides.length ? 'Full printable booklet (directory only)' : 'Full printable booklet'));
-      printable.appendChild(l2);
+      if(guides.length){ l1.appendChild(link('booklet.html#' + u2.toString(), pages ? 'Full printable booklet (with guides)' : 'Full printable booklet (guides only)')); printable.appendChild(l1); }
+      if(pages){ l2.appendChild(link('booklet.html#' + u1.toString(), guides.length ? 'Full printable booklet (directory only)' : 'Full printable booklet')); printable.appendChild(l2); }
     } else out.removeChild(printable);
     say(resultStatus, 'Results updated: ' + count(pages, 'booklet page', 'booklet pages') + ' and ' + count(guides.length, 'guide.', 'guides.'), 900);
     if(!place) out.appendChild(el('p', {}, 'With a place chosen as well, the booklet starts with that county’s page.'));
+    if(!probs.length) out.appendChild(el('p', {}, 'With a problem chosen as well, the booklet is cut down to the sections for that problem and lists its guides.'));
     if(!union.length && !rnn) out.appendChild(el('p', {}, 'No section is left with these kinds of help unchecked.'));
 
     function sectionItem(code){
@@ -355,6 +369,7 @@
     var byStem = {};
     state.probs.forEach(function(i){ D.problems[i].guides.forEach(function(g){ byStem[stem(g.href)] = g.href; }); });
     (q.get('x') || '').split(',').forEach(function(x){ if(byStem[x]) state.noGuides[byStem[x]] = true; });
+    if(q.get('ng') === '1'){ state.guides = false; kindsEl.querySelector('input[value="g"]').checked = false; }
     if(q.get('k') !== null) D.kinds.forEach(function(k){
       state.kinds[k.digit] = q.get('k').indexOf(k.digit) >= 0;
       kindsEl.querySelector('input[value="' + k.digit + '"]').checked = state.kinds[k.digit];

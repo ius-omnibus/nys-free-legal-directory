@@ -33,7 +33,8 @@ SITE_TEXT = {
     "finder_intro": "The finder points to the pages of this directory for a place in New York State "
                     "and a kind of problem: the county page, the directory sections to look in, in "
                     "the order the directory gives them, and the Basic Legal Concepts guides on that "
-                    "problem. It does not decide anything about a person's situation.",
+                    "problem. A place alone, or a problem alone, is enough for a result. It does not decide "
+                    "anything about a person's situation.",
     "finder_place": "For help with a court case, the directory uses the page for the county where the court "
                     "is, which may not be the county where the person lives. The list shows the 62 counties; "
                     "cities, towns and villages appear as letters are typed. More than one place can be "
@@ -57,9 +58,9 @@ SITE_TEXT = {
         "A private or incognito window keeps no list once it is closed.",
     ],
     "booklet_intro": "This page joins the booklet into one, so that it prints at once: the directory pages, cut "
-                     "down to the sections chosen in the finder, and, where chosen, the guides in full.",
-    "finder_kinds": "The directory sorts its sections into four kinds of help. All four are included unless "
-                    "a box is unchecked.",
+                     "down to the sections the choices in the finder call for, and, where chosen, the guides in full.",
+    "finder_kinds": "The directory sorts its sections into four kinds of help, and Basic Legal Concepts holds "
+                    "the guides. All five are included unless a box is unchecked.",
     # Opening paragraphs written for the site (not in the Word files of build 1211c).
     "rnn_opening": "This collection was made for Native people in and around New York, for their "
                    "Nations, and for the lawyers and advocates who work alongside them. Several systems "
@@ -1475,19 +1476,19 @@ def finder_page() -> str:
   <ul id="place-chosen" class="chosen" aria-label="Places chosen"></ul>
   <p id="place-status" class="sr" role="status"></p>
 </section>
+<section class="step" aria-labelledby="step-kinds">
+  <h2 id="step-kinds">2. Kinds of help</h2>
+  <p>{html.escape(SITE_TEXT['finder_kinds'])}</p>
+  <div id="kinds" role="group" aria-labelledby="step-kinds"></div>
+</section>
 <section class="step" aria-labelledby="step-problem">
-  <h2 id="step-problem">2. What the problem is about</h2>
+  <h2 id="step-problem">3. What the problem is about</h2>
   <p>{html.escape(SITE_TEXT['finder_topics'])}</p>
   <div id="topics" class="chips" role="group" aria-label="Topics"></div>
   <label for="word">Or a word from the problem, such as rent or custody</label>
   <input id="word" autocomplete="off">
   <div id="problems"></div>
   <div id="guide-picks"></div>
-</section>
-<section class="step" aria-labelledby="step-kinds">
-  <h2 id="step-kinds">3. Kinds of help</h2>
-  <p>{html.escape(SITE_TEXT['finder_kinds'])}</p>
-  <div id="kinds" role="group" aria-labelledby="step-kinds"></div>
 </section>
 </div>
 <p id="finder-status" class="sr" role="status"></p>

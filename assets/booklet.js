@@ -49,7 +49,8 @@
   var bar = el('div', {'class':'booklet', role:'region', 'aria-label':'Booklet'});
   var title = el('p', {'class':'booklet-title'}); title.appendChild(el('strong', {}, 'Booklet')); bar.appendChild(title);
   var line = el('p');
-  if(shown.length){
+  if(shown.length && shown.length === here.length) line.appendChild(document.createTextNode('Every section of this page is in the booklet.'));
+  else if(shown.length){
     line.appendChild(document.createTextNode('This page is cut down to: '));
     shown.forEach(function(c, i){
       if(i) line.appendChild(document.createTextNode(' · '));
@@ -93,7 +94,8 @@
       var lr = el('li'); lr.appendChild(el('a', {href:root + 'native-nations/index.html'}, 'Resources for Native Nations')); ol.appendChild(lr);
     }
     var seen = {}, guides = [], skip = (q.get('x') || '').split(',');
-    probs.forEach(function(p){ p.guides.forEach(function(g){
+    /* ng=1: the reader left the guides out of the kinds of help. */
+    if(q.get('ng') !== '1') probs.forEach(function(p){ p.guides.forEach(function(g){
       if(seen[g.href]) return; seen[g.href] = 1;
       if(skip.indexOf(g.href.replace(/^.*\//, '').replace(/\.html$/, '')) < 0) guides.push(g);
     }); });

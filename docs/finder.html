@@ -41,7 +41,7 @@
 <h1>Find pages by place and problem</h1>
 <p class="checked">Text as of the edition of December 11, 2026.</p>
 
-<p>The finder points to the pages of this directory for a place in New York State and a kind of problem: the county page, the directory sections to look in, in the order the directory gives them, and the Basic Legal Concepts guides on that problem. It does not decide anything about a person&#x27;s situation.</p>
+<p>The finder points to the pages of this directory for a place in New York State and a kind of problem: the county page, the directory sections to look in, in the order the directory gives them, and the Basic Legal Concepts guides on that problem. A place alone, or a problem alone, is enough for a result. It does not decide anything about a person&#x27;s situation.</p>
 <div class="finder" id="finder">
 <section class="step" aria-labelledby="step-place">
   <h2 id="step-place">1. Where the case or problem is</h2>
@@ -53,19 +53,19 @@
   <ul id="place-chosen" class="chosen" aria-label="Places chosen"></ul>
   <p id="place-status" class="sr" role="status"></p>
 </section>
+<section class="step" aria-labelledby="step-kinds">
+  <h2 id="step-kinds">2. Kinds of help</h2>
+  <p>The directory sorts its sections into four kinds of help, and Basic Legal Concepts holds the guides. All five are included unless a box is unchecked.</p>
+  <div id="kinds" role="group" aria-labelledby="step-kinds"></div>
+</section>
 <section class="step" aria-labelledby="step-problem">
-  <h2 id="step-problem">2. What the problem is about</h2>
+  <h2 id="step-problem">3. What the problem is about</h2>
   <p>The topics are the volumes of Basic Legal Concepts. Each topic opens a short list of problems from the directory&#x27;s Sections by Problem table, and more than one problem can be checked. More than one topic can be open at a time.</p>
   <div id="topics" class="chips" role="group" aria-label="Topics"></div>
   <label for="word">Or a word from the problem, such as rent or custody</label>
   <input id="word" autocomplete="off">
   <div id="problems"></div>
   <div id="guide-picks"></div>
-</section>
-<section class="step" aria-labelledby="step-kinds">
-  <h2 id="step-kinds">3. Kinds of help</h2>
-  <p>The directory sorts its sections into four kinds of help. All four are included unless a box is unchecked.</p>
-  <div id="kinds" role="group" aria-labelledby="step-kinds"></div>
 </section>
 </div>
 <p id="finder-status" class="sr" role="status"></p>
