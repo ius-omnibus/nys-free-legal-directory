@@ -91,6 +91,11 @@ def cards() -> dict:
     return out
 
 
+def lists(text: str) -> list:
+    """The lists under a heading in bold: [(heading, lines)]."""
+    return [(m[0], bullets(m[1])) for m in re.findall(r"^\*\*(.*?)\*\*\n((?:- .*\n?)*)", text, re.M)]
+
+
 def lenses() -> dict:
     """The rows of choices about the person: {code: {name, row, points, text, lists, extra}}."""
     out = {}
@@ -103,15 +108,21 @@ def lenses() -> dict:
         text = [p for p in first.split("\n\n") if p.strip() and not re.match(r"\s*(Row: |Points: |\*\*)", p)]
         out[code] = {"name": name.strip(), "row": row.group(1) if row else "", "points": points,
                      "text": " ".join(" ".join(p.split()) for p in text),
-                     "lists": [(m[0], bullets(m[1])) for m in re.findall(r"^\*\*(.*?)\*\*\n((?:- .*\n?)*)", first, re.M)],
-                     "extra": {e.partition("\n")[0].strip(): " ".join(e.partition("\n")[2].split()) for e in extra}}
+                     "lists": lists(first),
+                     # What a point adds: its words, and lines or guides of its own.
+                     "extra": {point.strip(): {"text": " ".join(re.split(r"^\*\*", rest, maxsplit=1, flags=re.M)[0].split()), "lists": lists(rest)}
+                               for point, _, rest in (e.partition("\n") for e in extra)}}
     return out
 
 
 def reaching_out() -> dict:
     """What happens when a person reaches out: {number: text}."""
     text = (START / "reaching-out.md").read_text(encoding="utf-8")
-    return {m[0]: " ".join(m[1].split()) for m in re.findall(r"^## (.*?) \| .*\n(.*?)(?=^## |\Z)", text, re.M | re.S)}
+    out = {m[0]: " ".join(m[1].split()) for m in re.findall(r"^## ([^\n]*?) \| [^\n]*\n(.*?)(?=^## |\Z)", text, re.M | re.S)}
+    empty = [k for k, v in out.items() if not v]
+    if empty or len(out) != len(re.findall(r"^## ", text, re.M)):
+        raise SystemExit(f"reaching-out.md: a part has no text or no date: {', '.join(empty)}")
+    return out
 
 
 def rows(name: str) -> list:

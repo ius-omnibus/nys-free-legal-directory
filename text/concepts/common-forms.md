@@ -105,7 +105,7 @@ Family Court charges no filing fees.^11^
 **EOIR (www.justice.gov/eoir)**
 
 - Change of Address/Contact Information, Immigration Court (EOIR-33/IC): tells the immigration court that the filer has moved. EOIR-33/BIA is used if the case is on appeal.^74^ If the court does not have a person’s current address, they can miss their hearing and be ordered deported without knowing it.^75^ A person can file it themselves online through EOIR’s Respondent Access portal.^76^
-- Notice of Appeal from a Decision of an Immigration Judge (EOIR-26) and Fee Waiver Request (EOIR-26A): appeals an immigration judge’s decision to the Board of Immigration Appeals and asks to skip the fee. Fee: \$1,060; no fee for a bond appeal. Deadline: for an immigration judge decision issued on or after December 17, 2026, usually 10 days from the date the decision is stated or sent (30 days for a decision on the merits of an asylum claim). The decision gives the deadline.^77^
+- Notice of Appeal from a Decision of an Immigration Judge (EOIR-26) and Fee Waiver Request (EOIR-26A): appeals an immigration judge’s decision to the Board of Immigration Appeals and asks to skip the fee. Fee: \$1,060; no fee for a bond appeal. Deadline: the appeal must reach the Board within 30 calendar days after the decision is stated or sent. A federal rule cutting this to 10 days for most decisions was put on hold by a federal court on December 16, 2026, while the case goes on. This could change, so it is safest to file within 10 days where possible (see “Immigration Agencies”).^77^
 
 ## Native Nations and the Law
 
@@ -379,7 +379,7 @@ Family Court charges no filing fees.^11^
 
 76\. Executive Office for Immigration Review, Forms & Fees, supra note 74.
 
-77\. Id.; Executive Office for Immigration Review, Appellate Procedures for the Board of Immigration Appeals, 91 Fed. Reg. 73876 (Nov. 17, 2026) (effective Dec. 17, 2026), available at https://www.federalregister.gov/d/2026-23320 (last accessed Nov. 20, 2026).
+77\. Id.; Executive Office for Immigration Review, Appellate Procedures for the Board of Immigration Appeals, 91 Fed. Reg. 73876 (Nov. 17, 2026), available at https://www.federalregister.gov/d/2026-23320 (last accessed Nov. 20, 2026); Amica Center for Immigrant Rights v. Executive Office for Immigration Review, No. 1:26-cv-00696 (D.D.C. Dec. 16, 2026) (Dkt. Nos. 68, 69) (postponing the amendments to 8 CFR 1003.1 (d) (2) (ii), 1003.38 (b) and 1003.106 (c)), available at https://www.courtlistener.com/docket/72338638/amica-center-for-immigrant-rights-v-executive-office-for-immigration/ (last accessed Dec. 22, 2026).
 
 ## Native Nations and the Law
 

@@ -41,7 +41,7 @@
 - County jails must allow at least two hours of visits each week, with each visit at least 30 minutes, and a visit within 24 hours of admission.^41^ New York City jails allow people awaiting trial three visits a week and sentenced people two, each up to one hour.^42^
 - In a state prison, legal mail (such as letters from a lawyer or court) may be opened only in front of the person it is addressed to. It cannot be read without the superintendent’s written permission, given only if there is reason to believe it breaks a rule or threatens safety.^43^
 - When it is practical, and if the parent agrees and it is in the child’s best interests, DOCCS must place a parent of a minor child in the prison closest to the child’s home.^44^ Prison officials must work with child welfare agencies to arrange visits between a parent and their child.^45^
-- A baby born to a person in custody can stay with the parent in the facility until age 1 (in rare cases, 18 months). Restraints cannot be used during labor or on the way to the hospital, except in extraordinary circumstances.^46^
+- A baby born to a person in custody can stay with the parent in the facility until age 1 (in rare cases, 18 months). Restraints cannot be used in the hospital, or during labor. While a person is pregnant, and for 12 weeks after a pregnancy ends in any way, they cannot be used during transport either, except in an emergency with an immediate risk of serious injury (see “Parents in Jail or Prison”).^46^
 
 **Sexual abuse, transgender people and outside complaints**
 
@@ -150,7 +150,7 @@ Related Directory Sections: 2.4 Specialized Legal Help, 4.1 Government Offices a
 
 45\. Correction Law § 619.
 
-46\. Correction Law § 611 (1), (2).
+46\. Correction Law § 611 (1), (2), as amended by L. 2026, ch. 561 (S2667-C), available at https://www.nysenate.gov/legislation/bills/2025/S2667 (last accessed Dec. 22, 2026).
 
 47\. New York State Department of Corrections and Community Supervision, Prison Rape Elimination Act (PREA), available at https://doccs.ny.gov/prea; New York State Department of Corrections and Community Supervision, File a Complaint, available at https://doccs.ny.gov/node/26081; New York State Department of Corrections and Community Supervision, The Prevention of Sexual Victimization in Prison (DC055EC, 11-24), available at https://doccs.ny.gov/system/files/documents/2025/04/the-prevention-of-sexual-victimization-in-prison-dc055ec-11-24.pdf.
 

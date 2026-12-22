@@ -8,6 +8,7 @@ danger: yes
 
 **Things you could do**
 - Getting a forensic exam, even without deciding about the police
+- Getting medicine to prevent HIV (within 72 hours, and sooner is better) and emergency contraception
 - Applying to the Office of Victim Services for costs
 
 **Rights to remember**

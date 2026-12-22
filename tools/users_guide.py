@@ -36,8 +36,9 @@ def volumes() -> dict:
 def problems() -> list[dict]:
     out = []
     for block in (REPO / "text/directory/sections-by-problem.md").read_text().split("\n## ")[1:]:
-        label, codes, *guides = block.strip().split("\n")
-        out.append({"label": label, "ways": [w.split() for w in codes.split(" or ")],
+        head, codes, *guides = block.strip().split("\n")
+        label, key = re.fullmatch(r"(.+) \{([a-z0-9-]+)\}", head).groups()
+        out.append({"label": label, "key": key, "ways": [w.split() for w in codes.split(" or ")],
                     "guides": guides[0].split("; ") if guides else []})
     return out
 

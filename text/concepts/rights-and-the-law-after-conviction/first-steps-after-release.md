@@ -47,10 +47,11 @@
 
 - Unpaid surcharges, fines and restitution: “Money Owed after a Conviction”.
 - Child support that built up while inside: “Parents in Jail or Prison”.
-- A license suspended for unpaid traffic fines or missed court dates: “A Suspended Driver’s License”.
+- A license suspended for a missed traffic court date or an unanswered ticket: “A Suspended Driver’s License”.
 - Registration for a sex offense: “Sex Offense Registration”.
 - Mistakes on a rap sheet: “Getting and Correcting a Criminal Record”.
 - Voting: the right to vote comes back on release from prison, but the person must register again (see “Civic Rights after a Conviction”).
+- Notice of a release: others, such as the victim of a crime, can sign up to be told when a person leaves jail or prison (see “Crime Victims”). Someone who fears for their safety after a release can plan with an advocate: the New York State Domestic and Sexual Violence Hotline is (800) 942-6906, or text (844) 997-2121, 24 hours a day.
 - See also “ID, Records and Mail on Little Money.”
 
 This guide gives general information, not legal advice for a particular case. Deadlines and rules can turn on details; the free legal programs in the Directory can advise on a specific case.

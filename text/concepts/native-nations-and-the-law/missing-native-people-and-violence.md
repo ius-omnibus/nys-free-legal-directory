@@ -1,6 +1,6 @@
 ## Missing Native People and Violence
 
-Two federal laws of 2020 set out how the Justice Department and the Interior Department respond when Native people go missing or are killed. In New York, police who get a report of an adult missing in circumstances that raise concern for the adult’s safety must file it with the national crime database, and no police agency may make a family wait before it takes a report of a missing child or a missing vulnerable adult. A family can also enter a case in NamUs, a free national database, and the Bureau of Indian Affairs takes tips on cases in Native jurisdiction. A State task force created in 2023 studies missing and murdered women and girls who are Black, Indigenous and people of color.
+Two federal laws of 2020 set out how the Justice Department and the Interior Department respond when Native people go missing or are killed. In New York, police who get a report of an adult missing in circumstances that raise concern for the adult’s safety must file it with the national crime database, and no police agency may make a family wait before it takes a report of a missing child or a missing vulnerable adult. A family can also enter a case in NamUs, a free national database, and the Bureau of Indian Affairs takes tips on cases in Native jurisdiction. A State task force reported in August 2026 on missing women and girls who are Black, Indigenous and people of color.
 
 **What this means in practice:** A family can report a missing person to the police right away. A report of a missing child, or of an adult whose safety is in doubt, goes into the national crime database, and New York sends it on to NamUs, where the family can also enter and search the case and ask for a free DNA kit. Tips about a missing or murdered person in Native jurisdiction can also go to the Bureau of Indian Affairs’ Missing and Murdered Unit.
 
@@ -27,8 +27,8 @@ Two federal laws of 2020 set out how the Justice Department and the Interior Dep
 
 **New York’s task force**
 
-- A 2023 law (chapter 732, signed December 21, 2023) created a task force on missing and murdered women and girls who are Black, Indigenous and people of color. Its members are the heads of the Office of Children and Family Services, the Division of Criminal Justice Services and the State Police, or their designees, and six members named by legislative leaders.^10^
-- The task force’s work includes ways to make first responders culturally competent, a plan to collect statistics, preventive programs and a statewide awareness campaign. It holds public hearings in each region of the State. Its report was due two years after the law took effect, and the law expires after three years.^10^
+- A State law (chapter 732 of 2023, replaced in large part by chapter 12 of 2024) created a task force on missing women and girls who are Black, Indigenous and people of color. Its members are the heads of ten State agencies, or their designees, and appointed members.^10^
+- The task force’s report is dated August 2026. It says that Indigenous people are sometimes recorded as “Unknown” or “White” in missing-person data. It recommends better records, more training and a permanent State office. A family can ask the police to write down the person’s Nation, and can check how the report lists the person’s race.^10a^
 
 **Violence: who can act**
 
@@ -64,4 +64,6 @@ Related Directory Sections: 2.4 Specialized Legal Help, 4.1 Government Offices a
 
 9\. Bureau of Indian Affairs, Office of Justice Services, Submit a Tip or Case Information, available at https://www.bia.gov/service/mmu/submit-tip-or-case-information.
 
-10\. L. 2023, ch. 732 (S4266-A/A5088-A), approval memo 58 (Dec. 21, 2023), available at https://www.nysenate.gov/legislation/bills/2023/S4266; Office of the Governor, Governor Hochul Signs Legislation to Establish Task Force on Missing BIPOC Women and Girls (Dec. 21, 2023), available at https://www.governor.ny.gov/news/governor-hochul-signs-legislation-establish-task-force-missing-bipoc-women-and-girls.
+10\. L. 2024, ch. 12 (S8026), available at https://www.nysenate.gov/legislation/bills/2023/S8026 (last accessed Dec. 22, 2026); L. 2023, ch. 732 (S4266-A/A5088-A), approval memo 58 (Dec. 21, 2023), available at https://www.nysenate.gov/legislation/bills/2023/S4266; Office of the Governor, Governor Hochul Signs Legislation to Establish Task Force on Missing BIPOC Women and Girls (Dec. 21, 2023), available at https://www.governor.ny.gov/news/governor-hochul-signs-legislation-establish-task-force-missing-bipoc-women-and-girls.
+
+10a\. New York State Division of Criminal Justice Services, report of the task force (Aug. 2026), at 8, available at https://criminaljustice.ny.gov/system/files/documents/2026/09/bipoc\_task\_force\_report.pdf (last accessed Dec. 22, 2026).

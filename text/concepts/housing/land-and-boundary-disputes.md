@@ -9,7 +9,7 @@
 **Adverse possession**
 
 - A person who openly occupies land belonging to someone else can, in some cases, become its owner. This is called adverse possession.^4^
-- An owner who has not had possession of the land within the last 10 years cannot bring a court case to get it back.^5^
+- An owner can lose the right to get land back in court if another person has occupied it for 10 years in a way that meets the rules for adverse possession. An owner does not lose that right only by being away from the land: the law presumes that the person with legal title has possession, unless someone else has held the land against that title for 10 years.^5^
 - The person occupying the land must have a “claim of right”: a reasonable basis for believing the land belongs to them. A claim of right is not needed if the owner cannot be identified from the county records.^6^
 - The occupation must be open enough to put a reasonably careful owner on notice, or the land must be protected by a substantial enclosure.^7^
 - Small encroachments that are not structures, such as fences, hedges, shrubs, plantings, sheds and walls that are not part of a building, are treated as done with the owner’s permission. So is mowing a lawn or similar upkeep across the line. None of these can be used to gain the land by adverse possession.^8^
@@ -49,7 +49,7 @@ Related Directory Sections: 1.1 Courts, 2.1 Civil Legal Help, 2.3 Law School Cli
 
 4\. RPAPL 501 (1).
 
-5\. CPLR 212 (a).
+5\. CPLR 212 (a); Real Property Actions and Proceedings Law § 311, available at https://www.nysenate.gov/legislation/laws/RPA/311 (last accessed Dec. 22, 2026).
 
 6\. RPAPL 501 (3).
 

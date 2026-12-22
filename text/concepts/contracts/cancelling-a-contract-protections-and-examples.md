@@ -24,7 +24,7 @@
 - A health club contract can also be cancelled later if the buyer dies, cannot use the services for more than three months because of a significant physical disability (on a doctor’s order), moves more than 25 miles from any of the seller’s clubs, or if the services stop being offered. The club can keep the share of the price for services already used.^17^
 - A health club must accept a cancellation by website, email, phone, mail or in person. A club that lets a buyer sign up through its website must also accept a cancellation through that website. The buyer can cancel a yearly renewal within 15 business days after it takes effect, and a monthly renewal within three business days.^18^
 - A health club contract cannot last more than 36 months, and payments or financing cannot run more than 37 months from signing. Installments must be substantially equal and due no more than one month apart. The buyer can choose to renew for a like period.^19^
-- A health club contract cannot require payments of more than \$3,600 a year (tennis, platform tennis and racquetball contracts are not covered by this cap). It cannot take away the buyer’s claims or defenses against the seller or a company the contract is assigned to, and it cannot be assigned to a club at another location without the buyer’s written consent.^20^
+- A health club contract cannot require payments of more than \$3,600 a year, adjusted each year for inflation (tennis, platform tennis and racquetball contracts are not covered by this cap). The adjustment was added by a law signed on December 19, 2026, which does not say what year it counts from. It cannot take away the buyer’s claims or defenses against the seller or a company the contract is assigned to, and it cannot be assigned to a club at another location without the buyer’s written consent.^20^
 - A health club contract that does not follow these rules is void (see “Contract Terms a Court Will Not Enforce”).^21^
 
 **Dating services**
@@ -91,7 +91,7 @@ Related Directory Sections: 1.2 Court Services, 2.1 Civil Legal Help, 2.4 Specia
 
 19\. Gen. Bus. Law § 623 (2).
 
-20\. Gen. Bus. Law § 623 (1), (3), (4), (5).
+20\. Gen. Bus. Law § 623 (1), (3), (4), (5); L 2026, ch 520 (A8638-B) (amending § 623 (1)), available at https://www.nysenate.gov/legislation/bills/2025/A8638 (last accessed Dec. 22, 2026).
 
 21\. Gen. Bus. Law § 627.
 

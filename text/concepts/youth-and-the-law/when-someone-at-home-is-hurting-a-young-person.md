@@ -14,7 +14,7 @@
 
 **After a report**
 
-- Child Protective Services (CPS) investigates. A report does not by itself mean a young person is taken from home (see “If Child Protective Services Investigates You”).^6^
+- Child Protective Services (CPS) must start looking into a report within 24 hours. Once the child is safe, it must tell the people the report is about, in writing, that there is a report. The hotline does not tell the family who called, but a parent may guess. A young person who is afraid of what could happen at home afterward can say so on the call. A report does not by itself mean a young person is taken from home (see “If Child Protective Services Investigates You”).^6^
 - If the case goes to Family Court as an abuse or neglect case, the court must appoint a lawyer for the young person (an attorney for the child) if they do not have one (see “A Free Lawyer in Family Court”).^7^
 
 **Orders of protection**

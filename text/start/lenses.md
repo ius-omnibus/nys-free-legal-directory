@@ -145,7 +145,7 @@ New York law bars discrimination for sexual orientation, gender identity and exp
 
 Points: family = family of someone who served; out = served, now out; reserve = Reserve or National Guard; serving = serving now
 
-VA must give free emergency suicide care, at a VA or any hospital, whether or not the person is enrolled. A dishonorable discharge is excluded, and other less-than-honorable discharges are covered only on conditions.
+Veterans, and some former service members, can get free emergency suicide care at a VA hospital or any other hospital, enrolled in VA care or not. A dishonorable discharge is excluded, and other less-than-honorable discharges are covered only on conditions. Anyone, including a person serving now, can go to any emergency room in a crisis.
 
 **Lines that may fit**
 - Veterans Crisis Line: call 988 and press 1, or text 838255, 24 hours
@@ -158,8 +158,24 @@ VA must give free emergency suicide care, at a VA or any hospital, whether or no
 ### family
 The Veterans Crisis Line also takes calls from family and friends.
 
+**Guides**
+- “Survivors and Families of Veterans”
+
+### out
+**Guides**
+- “Housing Help for Veterans”
+- “VA Claims and Appeals”
+- “Veterans: Protecting VA Benefits and Money”
+
+### serving
+**Guides**
+- “Rights While Serving: Debts, Housing and Jobs”
+
 ### reserve
-The Veterans Crisis Line’s own pages name veterans, service members and family; they don’t name the Guard or Reserve.
+The Veterans Crisis Line is also for members of the National Guard and Reserve.
+
+**Guides**
+- “Rights While Serving: Debts, Housing and Jobs”
 
 ## age: Age
 
@@ -231,22 +247,38 @@ Shelter, courts and transport can be far away. The guides on shelter outside the
 
 ## rec: Criminal record
 
-Points: arrest = an arrest, no conviction; sealed = a sealed record; conviction = a conviction; parole = on probation or parole
-
-On parole, any contact with police is reported to the parole officer, even as a victim; calling the police for help is still a right. On probation, the written conditions say whether contact with police has to be reported.
+Points: open = a case that is still open; arrest = an arrest, no conviction; sealed = a sealed record; conviction = a conviction; parole = on probation or parole
 
 **Guides**
-- “Probation and Parole”
+- “Getting and Correcting a Criminal Record”
 - “Sealing a Record”
-- “First Steps after Release”
-- “Sex Offense Registration”
-- “Shorter Sentences for Survivors of Domestic Violence”
+
+### open
+**Guides**
+- “Working with an Assigned Lawyer”
+- “Keeping Life Steady While a Case Is Open”
+- “Missed Court Dates”
+
+### arrest
+An arrest is not a conviction. The guide on sealing says when a record is sealed after a case ends in the person’s favor.
 
 ### sealed
 The guide on sealing says who can still see a sealed record, and when.
 
+### conviction
+**Guides**
+- “First Steps after Release”
+- “Sex Offense Registration”
+- “Shorter Sentences for Survivors of Domestic Violence”
+
 ### parole
-No line was found that promises a call won’t lead to a violation.
+On parole, any contact with police is reported to the parole officer, even as a victim; calling the police for help is still a right. On probation, the written conditions say whether contact with police has to be reported. No line was found that promises a call won’t lead to a violation.
+
+**Guides**
+- “Probation and Parole”
+- “First Steps after Release”
+- “Sex Offense Registration”
+- “Shorter Sentences for Survivors of Domestic Violence”
 
 ## abuse: Abuse
 
@@ -304,7 +336,7 @@ Points: daily = part of daily life; shapes = shapes dress, diet or days off; no 
 New York law bars discrimination for religion at work, in housing and in public places. An attack because of religion can be a hate crime, which turns on the attacker’s belief.
 
 **Lines that may fit**
-- NYS Hate and Bias Prevention Unit (844) 662-4283
+- NYS Hate and Bias Prevention Unit (844) 662-4283, weekdays 9 a.m. to 5 p.m.; not for emergencies
 
 **Guides**
 - “Religious Accommodation”

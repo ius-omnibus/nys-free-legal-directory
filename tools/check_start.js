@@ -5,7 +5,7 @@
 var fs = require('fs'), path = require('path'), run = require('child_process').execFileSync;
 var here = path.join(__dirname, '..'), dir = path.join(here, 'text', 'start', 'search');
 var data = JSON.parse(run('python3', [path.join(__dirname, 'start_cards.py')], {maxBuffer: 1 << 26}));
-var S = require(path.join(here, 'assets', 'start-rank.js'))(data), PASS = 257, verbose = process.argv.indexOf('-v') > 0;
+var S = require(path.join(here, 'assets', 'start-rank.js'))(data), PASS = 302, verbose = process.argv.indexOf('-v') > 0;
 function rows(name){ return fs.readFileSync(path.join(dir, name), 'utf8').split('\n').slice(1).filter(Boolean).map(function(l){ return l.split('\t'); }); }
 function list(s){ return (s || '').split(',').filter(Boolean); }
 var danger = {}; data.danger.forEach(function(d){ danger[d] = 1; }); data.needs.forEach(function(n){ danger[n.card] = 1; });

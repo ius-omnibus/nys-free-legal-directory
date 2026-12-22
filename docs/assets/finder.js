@@ -275,8 +275,8 @@
   function query(){
     var q = new URLSearchParams();
     state.places.forEach(function(p){ q.append('place', p.name); q.append('pk', p.kind); q.append('pc', p.county); });
-    if(state.probs.length) q.set('p', state.probs.join(','));
-    if(state.topics.length) q.set('t', state.topics.join(','));
+    if(state.probs.length) q.set('p', state.probs.map(function(i){ return D.problems[i].key; }).join(','));
+    if(state.topics.length) q.set('t', state.topics.map(function(i){ return D.topics[i].key; }).join(','));
     var left = Object.keys(state.noGuides).map(stem);
     if(left.length) q.set('x', left.join(','));
     var off = D.kinds.filter(function(k){ return !state.kinds[k.digit]; });
@@ -405,12 +405,8 @@
       if(!hit) D.places.forEach(function(p){ if(!hit && (norm(p.name) === n || norm(p.name).indexOf(n + ' (') === 0 || norm(p.name + ' (' + p.county + ')') === n)) hit = p; });
       if(hit) choosePlace(hit, true); else placeIn.value = name;
     });
-    (q.get('p') || q.get('issue') || '').split(',').forEach(function(x){
-      if(/^\d+$/.test(x) && D.problems[+x] && state.probs.indexOf(+x) < 0) state.probs.push(+x);
-    });
-    (q.get('t') || '').split(',').forEach(function(x){
-      if(/^\d+$/.test(x) && D.topics[+x] && state.topics.indexOf(+x) < 0) state.topics.push(+x);
-    });
+    state.probs = STATE.rows(q.get('p') || q.get('issue'), D.problems, D.old.p);
+    state.topics = STATE.rows(q.get('t'), D.topics, D.old.t);
     var byStem = {};
     state.probs.forEach(function(i){ D.problems[i].guides.forEach(function(g){ byStem[stem(g.href)] = g.href; }); });
     (q.get('x') || '').split(',').forEach(function(x){ if(byStem[x]) state.noGuides[byStem[x]] = true; });

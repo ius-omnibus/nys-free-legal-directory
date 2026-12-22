@@ -117,7 +117,7 @@ Related Directory Sections: 2.4 Specialized Legal Help and 4.1 Government Office
 
 9\. U.S. Department of Health and Human Services, Administration for Children and Families, Administration for Native Americans, Native American Language Preservation and Maintenance, HHS-2026-ACF-ANA-NL-0117 (posted July 8, 2026), available at https://simpler.grants.gov/opportunity/361743; 42 USC 2991b (a).
 
-10\. Social Services Law § 39 (4); see “Membership, Recognition and Proof,” note [[An Introduction to Courts in New York#12]] (New York State Office of Children and Family Services, 17-OCFS-ADM-08 (July 31, 2017)).
+10\. Social Services Law § 39 (4); see “Membership, Recognition and Proof,” note [[Membership, Recognition and Proof#12]] (New York State Office of Children and Family Services, 17-OCFS-ADM-08 (July 31, 2017)).
 
 11\. Federally Recognized Indian Tribe List Act of 1994, Pub. L. 103-454, title I, § 103 (3), 108 Stat. 4791 (Nov. 2, 1994), 25 USC 5130 note, available at https://www.govinfo.gov/link/uscode/25/5130?link-type=html.
 

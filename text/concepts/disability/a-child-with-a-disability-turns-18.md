@@ -10,7 +10,7 @@
 
 **School**
 
-- A student with an IEP can stay in special education until they earn a local or Regents diploma, or until the end of the school year in which they turn 21.^6^
+- A student with an IEP can stay in special education until they earn a local or Regents diploma, or until the day before their 22nd birthday, whichever comes first. The state’s written rule still says the end of the school year in which the student turns 21, but the State Education Department has told districts to follow the later date, and an appeals court upheld that in 2025. The Court of Appeals, the state’s highest court, was reviewing that decision in December 2026, so it helps to check the latest.^6^
 - From the IEP in effect when the student turns 15 (or earlier), the IEP must plan for life after school: goals for further education, work and living, and the services to reach them. It is updated every year.^7^
 - A student whose special education ends gets a Student Exit Summary, with recommendations for reaching those goals.^8^
 - Federal law lets each state decide whether a parent’s special education rights pass to the student at 18; New York’s rules do not provide for it. At 18, the student gives the consent needed before their information goes to agencies that provide or pay for transition services, such as ACCES-VR, the state’s vocational rehabilitation program (see “School Rights: Special Education and Discipline”).^9^
@@ -47,7 +47,7 @@ Related Directory Sections: 1.1 Courts, 1.2 Court Services, 2.1 Civil Legal Help
 
 5\. Mental Hyg. Law § 81.02; SCPA 1750, 1750-a; Guardianship of an Adult (Article 81), supra note [[Guardianship of an Adult (Article 81)#31]].
 
-6\. 8 NYCRR 200.4 (d) (2) (ix) (c); 8 NYCRR 200.5 (a) (5) (iii).
+6\. 8 NYCRR 200.4 (d) (2) (ix) (c); 8 NYCRR 200.5 (a) (5) (iii); New York State Education Department, Office of Counsel, memorandum (Oct. 10, 2025), available at https://www.counsel.nysed.gov/sites/counsel/files/memo-re-fape-22.pdf (last accessed Dec. 22, 2026); Matter of Mahopac Cent. Sch. Dist. v New York State Educ. Dept., 2025 NY Slip Op 04214 (3d Dept July 17, 2025); Matter of Katonah-Lewisboro Union Free Sch. Dist. v New York State Educ. Dept., 2025 NY Slip Op 04211 (3d Dept July 17, 2025), lv granted (Apr. 21, 2026).
 
 7\. 8 NYCRR 200.4 (d) (2) (ix); New York State Education Department, Office of Special Education, Transition Planning and Services for Students with Disabilities (Apr. 2017), available at https://www.nysed.gov/sites/default/files/special-education/transition-planning-and-services-for-students-with-disabilities.pdf.
 

@@ -185,7 +185,7 @@ my son was arrested	g-arrested
 my husband is in jail	g-arrested	
 how do I post bail	g-arrested	
 where is he being held	g-arrested	
-arraignment tomorrow	g-arrested	
+arraignment tomorrow	g-charged	
 ICE at my door	g-immagents	
 my husband was detained by ICE	g-immagents	
 immigration raid at work	g-immagents	
@@ -268,3 +268,48 @@ how do I renew my work permit	g-immpapers
 I want to apply for citizenship but I can't pay the fee	g-immpapers	
 a notario took my money and never filed anything	g-immpapers	
 I have an ICE check-in next week	g-immagents	
+I was arrested	g-charged	
+I got arrested last night	g-charged	
+I was charged with a crime	g-charged	
+I am accused of something I did not do	g-charged	
+falsely accused	g-charged	
+got an appearance ticket	g-charged	
+DWI	g-charged	
+talk to my public defender	g-charged	
+my husband was arrested	g-arrested	
+someone I love was arrested	g-arrested	
+my son was charged with a crime	g-arrested	
+abortion	g-pregnant	
+i need an abortion	g-pregnant	
+birth control	g-pregnant	
+transgender	g-name	
+trans	g-name	
+lesbian	g-unfair	
+gay	g-unfair	
+sexually harassed at work	g-unfair	
+race discrimination	g-unfair	
+discrimination	g-unfair	
+boss says my locs are unprofessional	g-unfair	
+racism	g-unfair	
+stalking	g-stalked	
+hes stalking me	g-stalked	
+my ex keeps following me	g-stalked	g-abuse
+custody of my kids	g-courtpapers	
+child support is too high	g-courtpapers	
+foreclosure papers	g-courtpapers	
+want to expunge my record	g-released	
+ex offender	g-released	
+returning citizen	g-released	
+rap sheet	g-released	
+i want to disappear	g-crisis	
+elder care	g-relative	
+respite care	g-relative	
+caring for my husband	g-relative	
+taking care of my mom	g-relative	
+my ex took my daughter to another state	g-missing	
+I ran away	g-sleep	
+I want to run away	g-sleep	
+my son ran away	g-missing	
+soldier wants to kill himself	2e	g-crisis
+im a marine and want to die	2e	g-crisis
+cps took my kids	g-child	

@@ -41,6 +41,7 @@
 **Severance agreements**
 
 - A severance agreement is a contract. When it contains a release, the worker gives up legal claims against the employer in exchange for the payment. For releases, see “Common Contract Clauses.”^25^
+- A state law signed on December 14, 2026 covers any worker offered a severance agreement that gives up claims. The employer must tell the worker that they can consult a lawyer, that they have at least 21 calendar days to consider the agreement, and that they can revoke it within 7 calendar days after signing. The agreement does not take effect until those 7 days pass. A worker can choose to sign sooner, but the employer may not push for that with fraud, a threat to withdraw or change the offer before the 21 days end, or different terms for signing early. An agreement that breaks these rules is void. A union agreement can waive them only if it names this law. The law took effect when it was signed, but the Governor and the Legislature have agreed to move its start to a later date, in a bill planned for 2027, so it helps to check the latest before counting on it.^25a^
 - When an employer settles a claim of discrimination, harassment or retaliation, it may include a term keeping the facts confidential only if that is the worker’s preference. The worker has up to 21 days to consider the term and at least 7 days after signing to revoke the agreement. A release is not enforceable if it requires the worker to pay money or give back the payment for breaking a nondisclosure clause, or to state that there was no discrimination. For the full rules, see “Contract Terms a Court Will Not Enforce.”^26^
 - **Workers aged 40 and older.** A release of federal age discrimination claims is valid only if it is knowing and voluntary. Among other things, it must be in writing, name the federal age discrimination rights, give the worker something beyond what they were already owed, and advise the worker in writing to consult a lawyer. The worker must get at least 21 days to consider it (45 days when a group of workers is offered a package) and at least 7 days after signing to revoke it.^27^
 
@@ -101,6 +102,8 @@ Related Directory Sections: 2.1 Civil Legal Help, 2.4 Specialized Legal Help and
 24\. New York State Department of Labor, WARN For Jobseekers: Frequently Asked Questions, supra note 22.
 
 25\. General Obligations Law § 5-336 (3); 29 USC 626 (f) (1) (A).
+
+25a\. Labor Law § 215-d, as added by L 2026, ch 459 (S372-A), available at https://www.nysenate.gov/legislation/bills/2025/S372; Governor’s Approval Memorandum No. 22 of 2026 (last accessed Dec. 22, 2026).
 
 26\. GOL 5-336 (1) (a), (b), (3).
 

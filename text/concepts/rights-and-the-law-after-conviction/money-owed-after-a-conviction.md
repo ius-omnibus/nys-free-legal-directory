@@ -2,7 +2,7 @@
 
 **What a person can owe**
 
-- At sentencing, the court adds a mandatory surcharge and a \$25 crime victim assistance fee to every conviction. The surcharge is \$300 for a felony, \$175 for a misdemeanor and \$95 for a violation.^1^
+- At sentencing, the court adds a mandatory surcharge and a \$25 crime victim assistance fee to most convictions. The surcharge is \$300 for a felony, \$175 for a misdemeanor and \$95 for a violation. Convictions under the Vehicle and Traffic Law have their own amounts: for most of them, a \$55 surcharge and a \$5 fee; for equipment violations, \$25 and \$5; and for drunk or drugged driving crimes, \$300 for a felony or \$175 for a misdemeanor, and \$25. Other charges can be added.^1^
 - Some convictions add more: a \$50 sex offender registration fee, a \$50 DNA databank fee, and a \$1,000 supplemental sex offender victim fee for certain sex offenses.^2^ A town or village court adds \$5.^3^
 - When one act leads to several convictions, the surcharge and fees follow the most serious one, and the \$50 fees are charged only once.^4^
 - A person who has paid restitution or reparation does not owe the surcharge or the crime victim assistance fee.^5^
@@ -45,7 +45,7 @@
 **Collection after the sentence**
 
 - Unpaid restitution and fines can be entered with the county clerk as a civil judgment. The person harmed or the district attorney can collect it that way, even after any jail term for not paying has been served. Once entered, the judgment is a lien on real property the person gets later.^29^
-- Unpaid traffic fines and missed traffic court dates can lead to a suspended driver’s license (see “A Suspended Driver’s License”).
+- Missing a traffic court date, or not answering a ticket, can lead to a suspended driver’s license. Not being able to pay a traffic fine does not, except for tickets for oversize or overweight trucks in New York City. The court must offer a payment plan (see “A Suspended Driver’s License”).^29a^
 
 This guide gives general information, not legal advice for a particular case. Deadlines and rules can turn on details; the free legal programs in the Directory can advise on a specific case.
 
@@ -55,7 +55,7 @@ Related Directory Sections: 1.2 Court Services, 2.1 Civil Legal Help, 2.2 Crimin
 
 *Sources last accessed Dec. 17, 2026, unless a note gives another date.*
 
-1\. Penal Law § 60.35 (1) (a) (i)-(iii).
+1\. Penal Law § 60.35 (1) (a) (i)-(iii); Vehicle and Traffic Law § 1809 (1), available at https://www.nysenate.gov/legislation/laws/VAT/1809 (last accessed Dec. 22, 2026).
 
 2\. Penal Law § 60.35 (1) (a) (iv), (v), (1) (b).
 
@@ -112,4 +112,6 @@ Related Directory Sections: 1.2 Court Services, 2.1 Civil Legal Help, 2.2 Crimin
 28\. CPL 420.35 (1).
 
 29\. CPL 420.10 (6).
+
+29a\. Vehicle and Traffic Law § 510 (4-a), available at https://www.nysenate.gov/legislation/laws/VAT/510 (last accessed Dec. 22, 2026); New York State Department of Motor Vehicles, Traffic Ticket Payment Plans, available at https://dmv.ny.gov/tickets/payment-plans (last accessed Dec. 22, 2026).
 

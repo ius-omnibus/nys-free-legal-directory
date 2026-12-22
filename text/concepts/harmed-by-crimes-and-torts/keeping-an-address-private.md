@@ -3,7 +3,7 @@
 **The Address Confidentiality Program**
 
 - The state Department of State runs the Address Confidentiality Program (ACP). It gives a person a substitute address to use in place of their real one.^1^
-- Who can apply: survivors of domestic violence, stalking, a sexual offense, human trafficking or kidnapping who fear for their safety, and members of their household who also need protection. Reproductive health care providers, workers, volunteers and patients, and their immediate family, can also apply.^2^ The Department’s page says the program is for people who have moved to a place the person causing harm does not know.^3^
+- Who can apply: survivors of domestic violence, stalking, a sexual offense, human trafficking or kidnapping who fear for their safety, and members of their household who also need protection. Reproductive health care providers, workers, volunteers and patients, and their immediate family, can also apply.^2^ A survivor must have moved out of the home they lived in; the Department’s page says the program is for people who have moved to a place the person causing harm does not know. The law does not require a move from reproductive health care providers, workers, volunteers and patients.^3^
 - An adult applies for themselves. A parent or guardian can apply for a minor, and a guardian for an adult under guardianship.^4^
 - The application includes a sworn statement that the person is a survivor and fears for their safety, and names the Secretary of State as the person’s agent to receive mail and legal papers.^5^
 - A person can apply online, send the paper application by email, mail or fax, or get help from an Application Assistant Provider registered with the program. The assistant’s help is not legal advice.^6^
@@ -50,7 +50,7 @@ Related Directory Sections: 1.1 Courts, 1.2 Court Services, 4.1 Government Offic
 
 2\. Exec. Law § 108 (1), (2).
 
-3\. New York State Department of State, Address Confidentiality Program – Frequently Asked Questions, supra note 1.
+3\. Exec. Law § 108 (2) (a), available at https://www.nysenate.gov/legislation/laws/EXC/108 (last accessed Dec. 22, 2026); New York State Department of State, Address Confidentiality Program – Frequently Asked Questions, supra note 1.
 
 4\. Exec. Law § 108 (2).
 

@@ -5,7 +5,7 @@
 **Tickets for being outside**
 
 - In 2024, the U.S. Supreme Court held that the federal Constitution’s ban on cruel and unusual punishment does not stop a city from enforcing a general law against camping on public property. The Court said that homelessness policy is for the people and their elected representatives to decide.^1^
-- New York’s loitering law now covers only a few kinds of loitering: for gambling, on or near school grounds, and to solicit business in a bus, train or airport station. Loitering is a violation, not a crime.^2^
+- New York’s loitering laws now cover only a few kinds of loitering. Three are violations, not crimes: loitering for gambling; loitering on or near school grounds without a good reason; and selling, doing business or performing in a bus, train or airport station without permission. One is a crime, a class B misdemeanor: staying in a place with one or more other people in order to use or possess illegal drugs.^2^
 - The Court of Appeals struck down an older part of the loitering law that made it an offense to stay in a transportation station without a good explanation. It held that the law was too vague and allowed arbitrary enforcement.^3^
 - For most minor offenses, the police must give a person an appearance ticket (a paper with a court date) instead of arresting them. A person does not have to show photo identification if their identity can be checked another way. A person can still be arrested if, for example, they have an open warrant, missed court in the last two years, or cannot or will not give their identity and a way to reach them.^4^
 - Missing the court date on a ticket can lead to a warrant (see “Missed Court Dates”).
@@ -42,7 +42,7 @@ Related Directory Sections: 2.1 Civil Legal Help, 2.2 Criminal and Family Court,
 
 1\. City of Grants Pass v Johnson, 603 US —, No. 23-175 (June 28, 2024), available at https://supreme.justia.com/cases/federal/us/603/23-175/.
 
-2\. Penal Law § 240.35 (2), (5), (6).
+2\. Penal Law §§ 240.35 (2), (5), (6), 240.36.
 
 3\. People v Bright, 71 NY2d 376 (1988).
 

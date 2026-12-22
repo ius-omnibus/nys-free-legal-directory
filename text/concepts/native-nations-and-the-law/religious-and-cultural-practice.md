@@ -46,8 +46,7 @@ Since 1978 it has been federal policy to protect Native people’s freedom to pr
 **Sacred items and other settings**
 
 - Federal rules on returning sacred objects and other cultural items held by museums, and on Nations’ consent before items are shown, are explained in “Protecting Cultural Heritage through Intellectual Property.”
-- Religious accommodation at work, at jury duty and in an autopsy is explained in “\[Religious Accommodation guide, set 8: exact title to come\].”
-- See also “Religious Accommodation.”
+- Religious accommodation at work, at jury duty and in an autopsy is explained in “Religious Accommodation.”
 
 This guide gives general information, not legal advice for a particular case. Deadlines and rules can turn on details; the free legal programs in the Directory can advise on a specific case.
 

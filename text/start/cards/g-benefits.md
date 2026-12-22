@@ -9,8 +9,9 @@ group: If you got papers with a date on them
 - Asking for a fair hearing, online at otda.ny.gov/hearings/request or by phone
 
 **Rights to remember**
-- A hearing asked for before the date on the notice keeps benefits the same until the decision.
-- The last day to ask is 60 days after the decision (90 for SNAP).
+- The last day to ask for a hearing is 60 days after the date of the notice (90 days for SNAP).
+- When benefits are being cut or stopped, asking before the date the change starts, shown on the notice, usually keeps them the same until the hearing is decided. A person who loses may have to pay back what they got while waiting.
+- For a decision by a Medicaid managed care plan, the first step is an appeal to the plan, within 60 days.
 
 **Places to go**
 - Office of Administrative Hearings, in New York City or Albany

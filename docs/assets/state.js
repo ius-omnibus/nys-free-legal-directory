@@ -3,7 +3,7 @@
    Back works, and for a moment in the tab's own storage while one page hands them to the next. Quick exit
    clears them.
 
-   A link that carries choices has them after the # (booklet.html#p=30&s=2.1). An ordinary click hands them
+   A link that carries choices has them after the # (booklet.html#p=eviction&s=2.1). An ordinary click hands them
    over without that part; a link opened in a new tab, or one made with "Copy a link", arrives with it, and the
    page takes it out of the address at once. A # with a plain name (#s-2-1) is a place on a page and is left alone,
    except on a link marked data-quiet, whose place is handed over the same way. */
@@ -48,12 +48,23 @@ window.STATE = (function(){
   /* Back or Forward between two versions of one page (the booklet with and without its guides). */
   window.addEventListener('popstate', function(e){ if(e.state && typeof e.state.q === 'string' && e.state.q !== given) location.reload(); });
   /* A page the browser kept whole and brings back after Quick exit is made again, without its choices. */
-  window.addEventListener('pageshow', function(e){ if(e.persisted && (+read(LEFT) || 0) > now) location.reload(); });
+  window.addEventListener('pageshow', function(e){ if(e.persisted && (+read(LEFT) || 0) > now){ document.documentElement.hidden = true; location.reload(); } });
 
   return {
     get: function(){ return given; },
     /* A place on this page that a link asked for. */
     at: function(){ return at; },
+    /* The rows of a list (the finder's problems or topics) that a link names, by their short names. A plain number is
+       a row of the edition of December 11, 2026, whose links had numbers; "old" gives those rows' names. */
+    rows: function(value, list, old){
+      var at = {}, out = [];
+      list.forEach(function(x, i){ at[x.key] = i; });
+      (value || '').split(',').forEach(function(x){
+        var i = at[/^\d+$/.test(x) ? old[+x] : x];
+        if(i !== undefined && out.indexOf(i) < 0) out.push(i);
+      });
+      return out;
+    },
     set: function(qs){ given = qs; put(qs); },
     go: go,
     leave: function(){ write(HAND, null); write(LEFT, String(Date.now())); try { history.replaceState(null, '', plain()); } catch(e){} },

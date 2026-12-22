@@ -79,7 +79,7 @@ Related Directory Sections: 2.1 Civil Legal Help, 2.2 Criminal and Family Court,
 
 6\. OCFS, Pub. 2001 (Rev. 09/2023), supra note 1; 23-OCFS-ADM-15-R1, supra note 1.
 
-7\. 42 USC § 675a (b), available at https://www.law.cornell.edu/uscode/text/42/675a. The document covers the child’s rights “with respect to education, health, visitation, and court participation,” the right to the documents listed in note [[An Introduction to Courts in New York#25]], and “the right to stay safe and avoid exploitation.”
+7\. 42 USC § 675a (b), available at https://www.law.cornell.edu/uscode/text/42/675a. The document covers the child’s rights “with respect to education, health, visitation, and court participation,” the right to the documents listed in note 23, and “the right to stay safe and avoid exploitation.”
 
 8\. 42 USC § 675 (1) (B), (5) (C) (iv), available at https://www.law.cornell.edu/uscode/text/42/675. The people chosen may not be the child’s foster parent or caseworker, and the agency may reject a person it has good cause to believe would not act in the child’s best interests.
 

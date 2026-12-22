@@ -9,6 +9,7 @@ lines the site adds of its own are in SITE_TEXT below.
 from __future__ import annotations
 
 import html
+import json
 import re
 import shutil
 import sys
@@ -25,6 +26,7 @@ from search_index import records as search_records  # noqa: E402
 from sitekit import OUT, REPO, SITE, Page, Site, slugify  # noqa: E402
 from downloads import Downloads, table as files_table  # noqa: E402
 import start_page  # noqa: E402
+import users_guide  # noqa: E402
 
 SITE_TEXT = {
     # The short form is in every page's footer; the full note is on the About page.
@@ -59,15 +61,20 @@ SITE_TEXT = {
     # Privacy and safety note on the About page (wording approved December 15, 2026).
     "privacy": [
         "This site asks for no name and no account, sets no cookies and does not track readers. What a reader "
-        "types in the search or chooses in the finder or on the Where Do I Start? page stays in the reader’s own browser "
-        "and is not sent to the site. The page’s address does not show the choices, so the browser’s list of pages does "
-        "not hold them. A link made with a “Copy a link” button does hold them, for whoever has the link.",
+        "types in the search or on the Where Do I Start? page stays in the reader’s own browser and is not sent to the "
+        "site. The choices made in the finder are not sent either, but when a page or booklet is opened, the browser "
+        "asks GitHub for the files it needs, such as those for a county or a guide. The page’s address does not show the "
+        "choices, so the browser’s list of pages does not normally hold them. A link made with a “Copy a link” button "
+        "does hold them, and so does a finder link opened in a new tab. Anyone who has such a link can see the choices, "
+        "and a browser that opens it may keep the whole link in its list.",
         "The site is hosted on GitHub Pages. GitHub records the internet (IP) address of each visitor for security "
         "purposes, as it does for every site it hosts. A link to another organization opens that organization’s "
         "own website, which has its own privacy practices.",
         "A browser keeps its own list of the pages opened on a phone or computer. The Quick exit button on every "
-        "page, or the Esc key, leaves this site at once and opens a weather page. It does not remove the pages from that list. "
-        "A private or incognito window keeps no list once it is closed.",
+        "page, or the Esc key, leaves this site at once and opens a weather page. It does not remove the pages from that "
+        "list, which can show the name of a county or a guide. It does not close other tabs or delete downloaded files. "
+        "A private or incognito window keeps no list once it is closed, but someone who watches the phone, computer or "
+        "internet connection may still see what was opened.",
     ],
     "booklet_intro": "This page joins the booklet into one, so that it prints at once: the directory pages, cut "
                      "down to the sections the choices in the finder call for, and, where chosen, the guides in full.",
@@ -515,7 +522,7 @@ PAGE_REF_COMMA = re.compile(
 PAGE_REF_UNDER = re.compile(r"under ([^,<>]+?), p\. <a href=\"#([\w-]+)\">\d+</a>")
 PAGE_REF_LEFT = re.compile(r"(,? )?\(?p\. <a href=\"#([\w-]+)\">\d+</a>\)?")
 BLC_REF = re.compile(r"<em>([^<]+?)</em>( \(Volume \d+\))")
-QUOTED_TITLE = re.compile(r"“([^”<]{4,90}?)(,?)”")
+QUOTED_TITLE = re.compile(r"“([^”<]{4,90}?)([,.]?)”")
 
 
 def resolve_anchor(a_id: str, anchors: dict, entries: dict, county_by_code: dict, area_by_code: dict) -> str | None:
@@ -1503,6 +1510,27 @@ HELP_KINDS = ["Courts and Court Help", "Free Lawyers and Legal Funds", "Legal In
               "Other Help, not legal help"]  # the Directory's four groups of sections, 1.x to 4.x
 
 
+def finder_names(probs: list, topics: list, volumes: list) -> dict:
+    """Give each problem and topic of the finder its short fixed name, which its links use. Returns the names that go
+    with the row numbers in links made from the edition of December 11, 2026."""
+    text = REPO / "text"
+    keys = {p["label"]: p["key"] for p in users_guide.problems()}
+    if len(set(keys.values())) != len(keys):
+        raise SystemExit("sections-by-problem.md: a short name is there twice")
+    for p in probs:
+        if p["label"] not in keys:
+            raise SystemExit(f"finder: no short name for “{p['label']}”; is the User’s Guide up to date?")
+        p["key"] = keys[p["label"]]
+    folders = {v["name"]: v["dir"] for v in json.loads((text / "concepts/volumes.json").read_text(encoding="utf-8"))}
+    for t in topics:
+        t["key"] = folders[t["label"]]
+    old = json.loads((text / "directory/finder-old-numbers.json").read_text(encoding="utf-8"))
+    lost = (set(old["problems"]) - set(keys.values())) | (set(old["topics"]) - set(folders.values()))
+    if lost:
+        raise SystemExit(f"finder-old-numbers.json: names that are gone: {', '.join(sorted(lost))}")
+    return {"p": old["problems"], "t": old["topics"]}
+
+
 def finder_json(d, problems, section_labels, page_sections, volumes) -> dict:
     counties, places = {}, []
     by_anchor = {anc: re.sub(r"^The ", "", n) for anc, n in d["county_anchor"].items()}
@@ -1550,7 +1578,8 @@ def finder_json(d, problems, section_labels, page_sections, volumes) -> dict:
         if nums:
             last = nums[0]
     sw, nat = f"{DIR}/statewide.html", f"{DIR}/national.html"
-    return {"places": places, "counties": counties, "sections": sections, "problems": probs,
+    old = finder_names(probs, topics, volumes)
+    return {"old": old, "places": places, "counties": counties, "sections": sections, "problems": probs,
             "topics": [t for t in topics if t["problems"]],
             "kinds": [{"label": label, "digit": str(i + 1)} for i, label in enumerate(HELP_KINDS)],
             "statewide": {"href": sw, "sections": page_sections.get(sw, [])},

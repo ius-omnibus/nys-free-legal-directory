@@ -10,13 +10,14 @@
    - A danger card comes first when the text has a danger word, or a phrase of that card. Everyday words
      (partner, son, kids) never bring one up on their own.
    - A danger word with no closer match brings up the general card, "Someone is hurt or in danger right now".
+   - Words that only say who the reader is (lesbian, veteran) bring up no danger card on their own.
    - A word with an everyday meaning too (ice, Indian, vet) ranks its group's card below the general one.
    - With no match: the card for a problem that is hard to name.
    text/start/search/README.md explains the data. tools/check_start.js runs the tests. */
 (function(root, make){
   if(typeof module === 'object' && module.exports) module.exports = make(); else root.START_RANK = make();
 })(typeof self !== 'undefined' ? self : this, function(){
-  var KEEP = {missing:1, missed:1, miss:1}, SUFFIXES = ['ing', 'ed', 'es', 's'];
+  var KEEP = {missing:'missing', missed:'missed', miss:'miss', rape:'rape', raped:'rape'}, SUFFIXES = ['ing', 'ed', 'es', 's'];
   var FOLD = {'á':'a', 'é':'e', 'í':'i', 'ó':'o', 'ú':'u', 'ñ':'n', 'ü':'u'};
   /* How much words shared with a card's phrases count, and how many of them make a danger card a match. */
   var SHARED = 2, DANGER_FIT = 2, DANGER_WORDS_BONUS = 1;
@@ -26,7 +27,7 @@
       .replace(/['’‘]/g, '').replace(/[^a-z0-9\- ]+/g, ' ').replace(/\s+/g, ' ').trim();
   }
   function stem(w){
-    if(KEEP[w]) return w;
+    if(KEEP[w]) return KEEP[w];
     for(var i = 0; i < SUFFIXES.length; i++){
       var s = SUFFIXES[i];
       if(w.length > s.length + 2 && w.slice(-s.length) === s){
@@ -163,6 +164,10 @@
       var words = content(text), first = [], other = [];
       /* A phrase of an everyday card was typed: words merely shared with a danger card then don't bring it up. */
       var calmPhrase = sids.some(function(sid){ return !danger[sid] && tags[sid].some(function(t){ return t.split(/\s+/).length > 1 && find(ts, t, true) >= 0; }); });
+      /* Only words for who the reader is ("lesbian", "a veteran") and no danger word: no danger card comes up on shared words. */
+      var who = Object.create(null);
+      lensWords.forEach(function(row){ var i = find(ts, row[0], false); if(i >= 0) parts(row[0]).forEach(function(x, k){ who[i + k] = 1; }); });
+      var onlyWho = !sign && ts.length > 0 && ts.every(function(x, i){ return who[i] || stop[x[0]]; });
       sids.forEach(function(sid){
         var score = 0, real = false, tagged = false, w = weights[sid] || {}, shared = Object.keys(words).filter(function(x){ return w[x]; }), sum = 0;
         tags[sid].forEach(function(tag){
@@ -170,6 +175,7 @@
           var k = tag.split(/\s+/).length;
           score += k > 1 ? 3 + k : 1; real = real || !everyday[tag]; tagged = true;
         });
+        if(onlyWho && danger[sid] && !tagged) return;
         shared.forEach(function(x){ sum += w[x]; });
         if(shared.length && !score) real = (sign || !danger[sid]) && (shared.length >= 2 || shared.some(function(x){ return !everydayStems[x]; }));
         score += SHARED * sum;

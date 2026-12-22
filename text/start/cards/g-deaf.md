@@ -14,11 +14,12 @@ group: If calling or reading is hard
 **Places to go**
 
 **People to call**
-- 711 from any phone reaches a free relay operator
+- 711, from any phone, reaches a free relay operator, for calls that are not to 911
 - Courts: ada@nycourts.gov
 - Disability Rights New York (800) 993-8982
 
 **Articles to read**
+- “Reaching 911 by Text, Relay or Interpreter”
 - “Asking for Accommodations and Communication Access”
 - “Interpreters and Access in Court”
 

@@ -24,12 +24,16 @@ danger: yes
 
 **People to call**
 - 911, in an emergency
-- NYS Division of Human Rights, Hate and Bias Prevention Unit (844) 662-4283
+- NYS Division of Human Rights, Hate and Bias Prevention Unit (844) 662-4283, weekdays 9 a.m. to 5 p.m.; not for emergencies
 - NYS Office of Victim Services (800) 247-8035, for costs
+- NYS Division of Human Rights (844) 697-3471, when a store, landlord, employer or other place refused you or treated you worse
 
 **Articles to read**
 - “Hate and Bias Incidents, Including Those That Are Not Crimes”
 - “Crime Victims”
 - “Online Harassment and Intimate Images”
+- “Discrimination in Stores, Restaurants and Public Places”
+- “Discrimination in Housing”
+- “Discrimination at Work”
 
-**Free legal help for this:** Crime victims · Police misconduct; civil rights
+**Free legal help for this:** Crime victims · Police misconduct; civil rights · Discrimination or bias in housing, a store or another public place; a hate incident · Discrimination at work

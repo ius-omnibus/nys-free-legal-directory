@@ -14,7 +14,7 @@
   3. has a history of not following treatment, shown in one of three ways (below);
   4. is, because of their mental illness, unlikely to take part in treatment voluntarily;
   5. needs AOT, in view of their treatment history and current behavior, and is likely to benefit from it.
-- The history of not following treatment means: at least twice in the last 36 months, not following treatment was a significant factor in a psychiatric hospital stay or in mental health care in a jail or prison; or, in the last 48 months, serious violent behavior, or threats or attempts of serious physical harm, toward themself or others. Time spent in a hospital or jail, and the 6 months after release, are not counted in those periods.^5^
+- The history of not following treatment means: at least twice in the last 36 months, not following treatment was a significant factor in a psychiatric hospital stay or in mental health care in a jail or prison; or, in the last 48 months, serious violent behavior, or threats or attempts of serious physical harm, toward themself or others. A hospital or jail stay that is still going on, or that ended within the last 6 months, is not counted in those periods.^5^
 - Since 2025, a new petition can also be filed within 6 months after an AOT order ends, if the person’s symptoms have since increased a lot, or not following treatment has led to emergency care, a hospital stay or jail.^6^
 - The court must also find that no appropriate and workable less restrictive alternative exists.^7^
 
@@ -27,7 +27,7 @@
 **The person’s rights in the case**
 
 - The person has the right to a lawyer at every stage: Mental Hygiene Legal Service (MHLS), free, or a lawyer they hire.^11^ MHLS in general: see “Getting Help with Mental Health.”
-- The court must set the hearing within 3 days of the petition, not counting weekends and holidays. A treating physician must testify.^12^
+- The court must set the hearing within 3 days of the petition, not counting weekends and holidays. A physician who recommends the order, and who examined the person no more than 10 days before the petition was filed, must testify.^12^
 - At the hearing, the person can present evidence, call witnesses and question the other side’s witnesses. If the person does not come and efforts to bring them have failed, the court can hold the hearing without them, and must state the reasons.^13^
 - A physician writes a treatment plan. The person and their treating physician can take an active part in writing it, and so can a relative or close friend if the person asks. Any instructions in the person’s health care proxy must be considered.^14^
 

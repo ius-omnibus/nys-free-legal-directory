@@ -11,7 +11,8 @@ group: If you got papers with a date on them
 - Reaching a free legal program before it
 
 **Rights to remember**
-- Papers handed over in person usually allow 20 days to answer, and papers left at home or posted on the door, 30. Some courts allow less.
+- A summons handed over in person usually allows 20 days to answer, and one left at home or posted on the door, 30. Some courts allow less.
+- A petition is different: it usually gives a court date, and in New York City a case about unpaid rent allows 10 days to answer.
 
 **Places to go**
 - The court clerk’s office named on the papers

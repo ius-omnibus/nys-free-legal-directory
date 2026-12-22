@@ -17,7 +17,7 @@
   var finderLink = root + 'finder.html' + (back.toString() ? '#' + back.toString() : '');
   var counties = [];
   q.getAll('pc').forEach(function(name){ if(D.counties[name] && counties.indexOf(name) < 0) counties.push(name); });
-  var probs = (q.get('p') || '').split(',').filter(function(x){ return /^\d+$/.test(x) && D.problems[+x]; }).map(function(x){ return D.problems[+x]; });
+  var probs = STATE.rows(q.get('p'), D.problems, D.old.p).map(function(i){ return D.problems[i]; });
   /* x names the guides the reader left out in the finder; ng=1 leaves all of them out. */
   var seen = {}, guides = [], skip = (q.get('x') || '').split(',');
   if(q.get('ng') !== '1') probs.forEach(function(p){ p.guides.forEach(function(g){

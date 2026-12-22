@@ -5,13 +5,13 @@
 - Enhanced STAR lowers school taxes on a home where at least one owner who lives there is 65 or older by December 31 of the benefit year. Household income must be at or under a limit that changes every year: \$110,750 for the 2026–2027 school year and \$113,550 for 2027–2028.^1^
 - The home must be the owner’s primary residence. The Tax Department looks at where the owner spends time, votes, and registers vehicles, and the address on government ID.^2^
 - A homeowner who gets the STAR credit (a check or direct deposit) does not need to apply. The Tax Department moves them to Enhanced STAR automatically when they qualify.^3^
-- A homeowner who gets the older STAR exemption (a reduction on the school tax bill) and turns 65 applies to the local assessor, in most places by March 1, on Forms RP-425-E and RP-425-IVP, with proof of income.^4^
-- Form RP-425-IVP enrolls the owner in the Income Verification Program. The Tax Department then checks the owner’s income each year, and the owner does not reapply while still eligible. If the income no longer qualifies, the Tax Department writes to the owner and the assessor.^5^
+- A homeowner who gets the older STAR exemption (a reduction on the school tax bill) does not need to apply either. Since 2026, the Tax Department tells the assessor when the owner turns 65, and moves them to Enhanced STAR automatically if they qualify. An owner who turned 65 and does not see the change on the school tax bill can ask the assessor or the Tax Department.^4^
+- For an owner already in the Income Verification Program (Form RP-425-IVP), the Tax Department checks income each year, and the owner does not reapply while still eligible. If the income no longer qualifies, the Tax Department writes to the owner and the assessor.^5^
 - For STAR for first-time owners, see “Buying a First Home.”
 
 **The senior citizens exemption**
 
-- Each county, city, town, village and school district decides whether to lower property taxes for owners 65 or older with limited income, by up to 50% of the home’s assessed value. Each one sets its own income limit, within a range set by state law, and many give a smaller exemption on a sliding scale as income rises.^6^
+- Each county, city, town, village and school district decides whether to lower property taxes for owners 65 or older with limited income. The usual maximum is 50% of the home’s assessed value. A community can choose to go as high as 65% for owners with the lowest incomes. Each one sets its own income limit, which can be up to \$50,000, or up to \$75,000 from July 1, 2027. Many give a smaller exemption on a sliding scale as income rises.^6^
 - Every owner must be 65 or older, except that spouses, or siblings with a parent in common, qualify when one of them is 65 or older.^7^
 - The owner must generally have owned the home for 12 months in a row before applying, unless they had this exemption on an earlier home. The home must be the legal residence of all owners and used only as a residence, with some exceptions.^8^
 - The application goes to the local assessor by the taxable status date, March 1 in most communities, on Form RP-467; renewals use Form RP-467-Rnw. In New York City the program is the Senior Citizen Homeowners’ Exemption (SCHE), through the Department of Finance.^9^
@@ -49,11 +49,11 @@ Related Directory Sections: 2.1 Civil Legal Help, 2.4 Specialized Legal Help, 3.
 
 3\. New York State Department of Taxation and Finance, Deadline to Upgrade to the Enhanced STAR Property Tax Exemption Is March 1, available at https://www.tax.ny.gov/press/rel/2025/enhancedstar022625.htm.
 
-4\. Id.
+4\. New York State Department of Taxation and Finance, It’s getting easier to qualify for STAR, available at https://www.tax.ny.gov/star/changes/; New York State Department of Taxation and Finance, STAR exemption program, available at https://www.tax.ny.gov/pit/property/star/star-exemption-program.htm (last accessed Dec. 22, 2026).
 
 5\. New York State Department of Taxation and Finance, Enhanced STAR Income Verification Program (IVP): Questions and answers for property owners, available at https://www.tax.ny.gov/pit/property/star/ivpfaq-propertyowners.htm.
 
-6\. Real Property Tax Law § 467 (1) (a), (b); New York State Department of Taxation and Finance, Senior citizens exemption, available at https://www.tax.ny.gov/pit/property/exemption/seniorexempt.htm.
+6\. Real Property Tax Law § 467 (1) (a), (b) (including (b) (4)), (3) (a); New York State Department of Taxation and Finance, Senior citizens exemption, available at https://www.tax.ny.gov/pit/property/exemption/seniorexempt.htm.
 
 7\. New York State Department of Taxation and Finance, Senior citizens exemption, supra note 6.
 

@@ -7,7 +7,7 @@
 - For immigration purposes, a “conviction” includes a formal judgment of guilt. It also includes a case where the person pleaded guilty, admitted enough facts to show guilt, or was found guilty, and the judge ordered some form of punishment, penalty or restraint, even if the court did not formally enter a judgment of guilt.^3^
 - The Board of Immigration Appeals has held that when a state later erases a guilty plea under a rehabilitation law, the conviction still counts for immigration purposes.^4^ This bears on programs that require a guilty plea first (see “Alternatives to Jail and Treatment Courts”).
 - The Board has held that a New York youthful offender finding is not a conviction for immigration purposes, even if the person is later resentenced for breaking probation.^5^
-- In New York, the longest jail sentence for a class A misdemeanor is 364 days. An older misdemeanor sentence of one year or 365 days now counts as 364 days.^6^
+- In New York, the longest jail sentence for a class A misdemeanor has been 364 days since 2019. State law also treats an older misdemeanor sentence of one year or 365 days as 364 days, but federal immigration law may not. The federal appeals court that covers New York has held that a conviction from before the change could still count as one with a possible sentence of one year.^6^
 
 **The defense lawyer and immigration advice**
 
@@ -42,7 +42,7 @@ Related Directory Sections: 2.2 Criminal and Family Court and 2.4 Specialized Le
 
 5\. Matter of Devison-Charles, 22 I&N Dec 1362 (BIA 2000), available at https://www.justice.gov/sites/default/files/eoir/legacy/2014/07/25/3435.pdf.
 
-6\. Penal Law § 70.15 (1), (1-a).
+6\. Penal Law § 70.15 (1), (1-a); Peguero Vasquez v. Garland, 80 F.4th 422 (2d Cir. 2023).
 
 7\. New York State Office of Indigent Legal Services, ILS Regional Immigration Assistance Centers: Protecting the Rights of Noncitizens (Feb. 2025), available at https://www.ils.ny.gov/sites/ils.ny.gov/files/RIAC%20Report%20February%202025.pdf.
 

@@ -21,5 +21,6 @@ danger: yes
 
 **Articles to read**
 - “Crime Victims”
+- “Reaching 911 by Text, Relay or Interpreter”
 
 **Free legal help for this:** Crime victims

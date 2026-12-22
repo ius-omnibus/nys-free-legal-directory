@@ -17,6 +17,7 @@
 - Medicaid covers abortion.^7^
 - Health insurance plans regulated by the state must cover abortion, including medication abortion. In most of these plans there is no copay, coinsurance or deductible for it; high-deductible plans are the exception. A plan may not limit or exclude a medically necessary abortion.^8^
 - These plans must also cover contraception without cost-sharing, including emergency contraception, contraception sold over the counter, voluntary sterilization and counseling. A 12-month supply can be filled at one time.^9^
+- Some religious employers do not have to cover abortion or contraception in the plan they offer. For abortion, the insurer must then give those employees the coverage at no cost. For contraception, employees can buy the coverage directly from the health plan.^9a^
 - These rules cover plans bought in New York by a person or an employer, including plans bought through NY State of Health, and the state employees’ plan (NYSHIP). They do not cover self-funded employer plans, plans issued in another state, or Medicare.^10^
 - A person whose plan refuses coverage can file a complaint or appeal with the Department of Financial Services (DFS) online at dfs.ny.gov/complaint (see also “Health Insurance and Medicaid Coverage”).^11^
 
@@ -75,7 +76,9 @@ Related Directory Sections: 2.1 Civil Legal Help, 2.4 Specialized Legal Help, 4.
 
 9\. New York State Department of Financial Services, Women’s Healthcare Protections, supra note 8.
 
-10\. Id.
+9a\. New York State Department of Financial Services, Women’s Healthcare Protections, supra note 8 (last accessed Dec. 22, 2026).
+
+10\. New York State Department of Financial Services, Women’s Healthcare Protections, supra note 8.
 
 11\. Id.
 

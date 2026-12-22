@@ -22,7 +22,8 @@
 
 - State law requires police to send a report to the FBI’s national database when a missing adult has a proven disability, may be in physical danger, is missing after a catastrophe, may have disappeared against their will, or is missing in circumstances that raise “a reasonable concern for his or her safety”.^8^
 - A person reporting a missing adult with dementia, autism, a brain injury or a similar condition can tell the police so. That starts the process for a state alert.^9^
-- Police are not the only place to look. Federal privacy rules let a hospital tell a caller who asks for a patient by name where the patient is and their general condition, unless the patient has objected.^10^ Lookups for people in jail or prison are in “When a Family Member or Friend Is Arrested,” and for people held by immigration in “If Someone Is Detained by Immigration.”
+- Police are not the only place to look. Federal privacy rules let a hospital tell a caller who asks for a patient by name where the patient is and their general condition, unless the patient has objected.^10^ A patient can ask the hospital not to tell callers. Lookups for people in jail or prison are in “When a Family Member or Friend Is Arrested,” and for people held by immigration in “If Someone Is Detained by Immigration.”
+- An adult may have left to get away from abuse, and may not want to be found. The New York State Domestic and Sexual Violence Hotline can help a person plan for their safety: (800) 942-6906, or text (844) 997-2121, 24 hours a day.^10a^
 
 **Public alerts**
 
@@ -79,6 +80,8 @@ Related Directory Sections: 2.4 Specialized Legal Help, 4.1 Government Offices a
 9\. New York State Division of Criminal Justice Services, Missing Adult: Frequently Asked Questions for Families, available at https://www.criminaljustice.ny.gov/missing/aware/missing-adult-faqs-for-families.htm.
 
 10\. 45 CFR 164.510 (a); U.S. Department of Health and Human Services, Does HIPAA Permit a Hospital to Inform Callers of a Patient’s Location and Condition?, available at https://www.hhs.gov/hipaa/for-professionals/faq/484/does-hipaa-permit-a-hospital-to-inform-callers-of-a-patients-location-and-condition/index.html.
+
+10a\. New York State Office for the Prevention of Domestic Violence, Domestic and Sexual Violence Hotline, available at https://opdv.ny.gov/.
 
 11\. New York State Division of Criminal Justice Services, How to Request a Missing Child, College Student or Vulnerable Adult Alert, available at https://www.ejustice.ny.gov/LawEnforcement/docs/mecc/How%20to%20Request%20Missing%20a%20Child,%20College%20Student%20or%20Vulnerable%20Adult%20Alert.pdf.
 

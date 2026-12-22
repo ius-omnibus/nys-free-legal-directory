@@ -7,7 +7,7 @@ she has dementia and her new boyfriend moved in and took her cards	g-olderharm
 buildin got condemned they told everybody to get out today	g-sleep	
 mi ex le pega a mi hija what can i do	g-child	
 suicidal	g-crisis	
-my ex keeps showing up at my house	g-abuse	
+my ex keeps showing up at my house	g-abuse	g-stalked
 sleeping in my car in the adirondacks no shelter up here	d06	
 im autistic and got kicked out of the shelter for a meltdown	d05	
 i cant find my wife	g-missing	
@@ -298,7 +298,7 @@ someone got stabbed and he has no papers can the hospital call immigration	1a
 a guy called me a f slur and punched me	d08	
 my girlfriend hits me and im a woman do shelters take me	03-02	
 my neighbor is screaming for help and i hear banging	g-hurt	
-someone is following me	g-hurt	
+someone is following me	g-hurt	g-stalked
 my brother is talking about killing himself	g-crisis	
 mi esposo desaparecio	g-missing	
 the motel wont let us stay another night we have no money	g-sleep	
@@ -722,18 +722,18 @@ how do i find out what jail hes in	g-arrested
 cops took my boyfriend in handcuffs	g-arrested	
 need bail money for my cousin	g-arrested	
 mi hijo esta en la carcel que hago	g-arrested	
-i got a desk appearance ticket	g-arrested	
-got arested for shoplifting first time	g-arrested	
+i got a desk appearance ticket	g-charged	
+got arested for shoplifting first time	g-charged	
 my daughter is at central booking	g-arrested	
 when does he see a judge	g-arrested	
-they charged me with a felony	g-arrested	
+they charged me with a felony	g-charged	
 how long can they hold someone before they see a judge	g-arrested	
 he called me from rikers	g-arrested	
-police want me to come in and answer questions should i	g-arrested	
-detective left his card on my door	g-arrested	
+police want me to come in and answer questions should i	g-charged	
+detective left his card on my door	g-charged	
 i dont trust the public defender they gave my son	g-arrested	
 el policia se llevo a mi hermano	g-arrested	
-charged with a misdemeanor do i need a lawyer	g-arrested	
+charged with a misdemeanor do i need a lawyer	g-charged	
 My grandson has been taken into custody and I would like to know how bail works.	g-arrested	
 ice is at my door	g-immagents	
 la migra esta afuera de mi casa	g-immagents	
@@ -1038,3 +1038,5 @@ have my nieces and now their mother served me custody papers	g-courtpapers
 just got out of prison and theres a old warrant they found	g-missedcourt	
 custody papers came and my ex says hes gonna kill me	g-abuse	g-hurt
 my dad is in the hospital cant talk and the landlord is evicting him	g-landlord	
+my son was charged with a felony and we need a lawyer for him	g-arrested	
+my daughter got charged with assault what happens to her	g-arrested	

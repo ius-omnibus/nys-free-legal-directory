@@ -12,7 +12,7 @@ group: Money, work and benefits
 
 **Rights to remember**
 - It’s illegal to fire or punish a worker for complaining about pay, or to threaten to call immigration.
-- Minimum wage and overtime laws cover most workers, including undocumented workers and people paid off the books.
+- The minimum wage and overtime laws cover most workers, regardless of immigration status and whether they are paid off the books.
 - The last paycheck is due by the next regular payday.
 - An employer can’t take pay for breakage or cash shortages, or keep any part of a worker’s tips.
 - The Labor Department takes claims for pay earned in the last three years, but not a claim already filed in court.
@@ -41,7 +41,7 @@ group: Money, work and benefits
 
 Points: imm=green,nopapers,ns,visa
 
-**Along this lens:** Wage laws apply whatever a worker’s status. The State Labor Department does not report undocumented workers or witnesses to any state or federal enforcement agency.
+**Along this lens:** Wage laws apply whatever a worker’s status. The State Labor Department does not report workers or witnesses without legal immigration status to any state or federal enforcement agency.
 
 **For this point:**
 

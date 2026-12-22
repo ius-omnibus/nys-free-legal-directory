@@ -2,7 +2,7 @@
 
 Some rights and programs follow a Native person who lives away from the Nation’s lands, wherever in New York the person lives: federal health programs for Native people in cities, protections in Medicaid and the State’s health plan marketplace, the Indian Child Welfare Act, and the State’s Indian Aid for college. Others depend on living on a reservation or taking delivery there: New York’s income tax exclusion, its sales tax exemption and DEC’s free hunting, fishing and trapping licenses. Whether a member who lives away can vote or hold office in the Nation is for the Nation’s own law.
 
-**What this means in practice:** A Native person who moves to a city can get care from a federally funded urban Indian health program there, and pays no Medicaid premiums or cost sharing once eligible for care from an Indian health care provider. A child-custody case about a member’s child goes by the Indian Child Welfare Act wherever the child lives. Wages earned off the reservation are taxed by New York, and DEC’s free licenses are only for members who live on a reservation in New York.
+**What this means in practice:** A Native person who moves to a city can get care from a federally funded urban Indian health program there, and, if eligible for care from an Indian health care provider, pays no Medicaid premiums. Once they have received care from one, they pay no Medicaid co-payments. The Indian Child Welfare Act covers foster care, adoption and parental-rights cases about a child who is a member of a Nation, or is eligible and is a member’s child, wherever the child lives. It does not cover custody between parents in a divorce. Wages earned off the reservation are taxed by New York, and DEC’s free licenses are only for members who live on a reservation in New York.
 
 **Health care**
 
@@ -12,12 +12,14 @@ Some rights and programs follow a Native person who lives away from the Nation�
 - Who can get care at IHS and Nation clinics is explained in “Membership, Recognition and Proof.” The State’s American Indian Health Program, for members of the Nations New York recognizes, works through clinics on Nation territories and contracted providers off them; see its entry in Resources for Native Nations, For All Native Nations: New York State Programs.
 - Medicaid charges no premiums to a Native person who “is eligible to receive or has received an item or service furnished by an Indian health care provider” (IHS, a Nation’s or a Nation organization’s program, or an urban Indian organization). A Native person who has ever received such an item or service pays no Medicaid cost sharing (co-payments and the like).^4^ Federal rules changed often in 2025 and 2026; the federal Centers for Medicare & Medicaid Services’ page for American Indians and Alaska Natives has the latest.
 - NY State of Health, the State’s marketplace for health plans, says that American Indians and Alaska Natives “can enroll anytime during the year,” without waiting for open enrollment, and pay nothing for services from IHS, a Nation, a Nation organization, an urban Indian organization or a provider under contract with one of them.^5^
+- Medicaid’s work rules, which begin January 1, 2027, do not apply to many Native people (see “Membership, Recognition and Proof”).
 - More on Medicaid and marketplace plans is in “Health Insurance and Medicaid Coverage.”
 
 **Children and families**
 
 - The Indian Child Welfare Act (ICWA) applies to a child who is a member of a federally recognized Nation, or is eligible and is a member’s child, whether or not the child lives on Nation land (see “If Child Protective Services Investigates You”).^6^
 - If the child does not live on the Nation’s reservation, the state court must move a foster care or parental-rights case to the Nation’s court when a parent, the Indian custodian or the Nation asks. It does not if there is good cause not to, if either parent objects, or if the Nation’s court declines.^7^
+- New York applies most of these rules also to children of a Nation recognized only by the State, such as the Unkechaug Nation (see “Membership, Recognition and Proof”).
 
 **School and college**
 
@@ -54,7 +56,7 @@ Related Directory Sections: 2.4 Specialized Legal Help, 4.1 Government Offices a
 
 5\. NY State of Health, Questions About Applying and Enrolling, available at https://info.nystateofhealth.ny.gov/questions-about-applying-and-enrolling (enrolling anytime); NY State of Health, Members of Federally-Recognized Tribes and Alaska Native Claims Settlement Act Corporation Shareholders (fact sheet 10178, 05/17), available at https://info.nystateofhealth.ny.gov/sites/default/files/American%20Indians%20and%20Alaskan%20Natives%20Fact%20Sheet.pdf.
 
-6\. 25 USC 1903 (4), 1912.
+6\. 25 USC 1903 (1), (4), 1912.
 
 7\. 25 USC 1911 (b).
 

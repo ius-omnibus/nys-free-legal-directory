@@ -1,5 +1,5 @@
 /* Booklet view: a directory page cut down to the sections the finder chose.
-   The choices (s=2.1,1.2&p=30) come from the finder and are not in the address (state.js). */
+   The choices (s=2.1,1.2&p=eviction) come from the finder and are not in the address (state.js). */
 (function(){
   var q = new URLSearchParams(window.STATE ? STATE.get() : ''), s = q.get('s');
   if(!s) return;
@@ -74,7 +74,7 @@
   var sc = el('script', {src:root + 'assets/finder-data.js'});
   sc.onload = function(){
     var D = window.FINDER_DATA; if(!D) return;
-    var probs = (q.get('p') || '').split(',').filter(function(x){ return /^\d+$/.test(x) && D.problems[+x]; }).map(function(x){ return D.problems[+x]; });
+    var probs = STATE.rows(q.get('p'), D.problems, D.old.p).map(function(i){ return D.problems[i]; });
     var counties = [];
     q.getAll('pc').forEach(function(name){ if(D.counties[name] && counties.indexOf(name) < 0) counties.push(name); });
     var labels = probs.map(function(p){ return p.label; });

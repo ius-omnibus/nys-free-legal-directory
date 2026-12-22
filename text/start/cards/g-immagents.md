@@ -6,6 +6,7 @@ group: If police, jail or immigration agents are involved
 **If this is you:** 
 
 **Things you could do**
+- Looking for a detained person at locator.ice.gov, with their full name, country of birth, and A-number or date of birth
 - Choosing a standby guardian for children ahead of time
 
 **Rights to remember**
@@ -16,9 +17,10 @@ group: If police, jail or immigration agents are involved
 
 **People to call**
 - New Americans Hotline (800) 566-7636, more than 200 languages
-- National Immigration Detention Hotline, for families by email
+- National Immigration Detention Hotline: families can email hotline@freedomforimmigrants.org; a person in ICE detention can dial 9233# from the facility’s phone, Mon–Fri 11 a.m.–11 p.m.
 
 **Articles to read**
+- “If Someone Is Detained by Immigration”
 - “Immigration Agents at Your Door”
 - “Not a Citizen and Charged with a Crime”
 

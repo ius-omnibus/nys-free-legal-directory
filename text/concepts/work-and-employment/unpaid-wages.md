@@ -4,7 +4,7 @@
 
 - The State Labor Department takes claims from workers who were not paid for all hours worked, whose paycheck bounced, who did not get all their tips, or who did not get vacation or holiday pay they were promised.^1^
 - A worker can file online on the “Unpaid/Withheld Wages and Wage Supplements” page at dol.ny.gov, or mail form LS 223 to the address on the form.^2^ The form comes in languages other than English.^3^ The Labor Department’s line for help filing is (888) 525-2267.^4^
-- The Labor Department does not report undocumented workers or witnesses to any state or federal enforcement agency.^5^
+- The Labor Department does not report workers or witnesses without legal immigration status to any state or federal enforcement agency.^5^
 - The Labor Department does not accept claims for unpaid wages earned more than three years ago, or claims the worker has already filed in small claims court or civil court.^6^
 - A worker must start a court case for unpaid wages within six years. Filing a complaint with the Labor Department pauses that six-year deadline.^7^
 - The State Attorney General also investigates wage complaints: (800) 771-7755, or the online complaint form at ag.ny.gov.^8^
@@ -13,7 +13,7 @@
 
 **Minimum wage and overtime**
 
-- The minimum wage and overtime laws cover most workers, including undocumented workers and workers paid off the books.^10^
+- The minimum wage and overtime laws cover most workers, regardless of immigration status and whether they are paid off the books.^10^
 - The current minimum wage is posted at dol.ny.gov/minimum-wage. It is higher in New York City, Long Island and Westchester.^11^
 - Most workers must get 1½ times their regular pay rate for every hour over 40 in a week.^12^
 - Farm workers get overtime after 52 hours a week. The number drops by 4 hours on January 1, 2028, and every two years after, until it reaches 40 in 2032. Farm workers also have a right to 24 hours in a row of rest each week. If they agree to work on their day of rest, they must be paid at least 1½ times their regular rate.^13^

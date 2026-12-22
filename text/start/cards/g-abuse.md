@@ -12,7 +12,7 @@ danger: yes
 
 **Rights to remember**
 - Family Court charges no fee to file a petition.
-- A home address can be kept private through the state’s Address Confidentiality Program.
+- After moving to a place the person causing harm doesn’t know, a survivor can ask the state’s Address Confidentiality Program for a substitute address to use instead of the real one.
 
 **Places to go**
 - Domestic and sexual violence programs, by county

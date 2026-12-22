@@ -4,7 +4,7 @@
 
 1. The day the period starts from, such as the day papers were delivered, is not counted. Counting starts the next day.^1^
 2. Every calendar day is counted after that, including Saturdays, Sundays and holidays.^2^
-3. If the papers were mailed, five days are added when they were mailed from inside New York State, or six days when mailed from another state. One business day is added for overnight delivery.^3^
+3. After a case has started, when one side mails papers to the other and the time to act runs from that, five days are added if they were mailed from inside New York State, or six days if mailed from another state. One business day is added for overnight delivery. These extra days are not for the first papers in a case (“If You Get Court Papers” gives the time to answer those) or for a letter from a government agency, which follows its own rules.^3^
 4. If the last day falls on a Saturday, a Sunday or a public holiday, the deadline moves to the next business day.^4^
 
 - Example: papers are handed to a person on Monday, June 1, and the person has 20 days. Day 1 is Tuesday, June 2, and day 20 is Sunday, June 21. Because that is a Sunday, the deadline is Monday, June 22.^5^
@@ -38,7 +38,7 @@ Related Directory Sections: 1.2 Court Services, 2.1 Civil Legal Help and 3.2 Gui
 
 2\. Id.
 
-3\. CPLR 2103 (b) (2), (6), available at https://www.nysenate.gov/legislation/laws/CVP/2103.
+3\. CPLR 2103 (b) (2), (6), (c), available at https://www.nysenate.gov/legislation/laws/CVP/2103.
 
 4\. General Construction Law § 25-a (1), available at https://www.nysenate.gov/legislation/laws/GCN/25-A.
 

@@ -30,7 +30,7 @@
 2. A person harmed by the decision can challenge it in the Appellate Division for the area, within 30 days after the condemnor finishes publishing. The court looks only at whether the taking is constitutional, within the condemnor’s authority, done by the required procedure, and for a public use, benefit or purpose.^17^
 3. The condemnor makes a written offer of 100% of what it values the property at, never less than its highest approved appraisal, before taking it where practicable.^18^
 4. The owner can accept the offer as an advance payment and still claim more. The owner must accept in writing within 90 days, or the offer counts as rejected.^19^
-5. The owner must file any claim for more within three years after the notice of acquisition is served or title passes, whichever is later. If no claim is filed, the payment counts as full settlement.^20^
+5. The owner must file any claim for more on time. When the State takes the property, the case is in the Court of Claims, and the limit is three years after the notice of acquisition is served or title passes, whichever is later, unless the court sets another time. When a city, county, town, school district or other body takes it, the case is in Supreme Court and the court sets the deadline, which can be much shorter; it is in the court’s papers. If no claim is filed on time, the payment counts as full settlement.^20^
 
 **Licenses**
 
@@ -86,7 +86,7 @@ Related Directory Sections: 1.1 Courts, 2.1 Civil Legal Help, 2.2 Criminal and F
 
 19\. EDPL § 304 (A) (3), (B), available at https://www.nysenate.gov/legislation/laws/EDP/304.
 
-20\. EDPL § 503 (A), available at https://www.nysenate.gov/legislation/laws/EDP/503. Copies go to the Attorney General and to the official named in the notice of acquisition.
+20\. EDPL §§ 501, 503 (A), (B), available at https://www.nysenate.gov/legislation/laws/EDP/503. In a taking by the State, copies go to the Attorney General and to the official named in the notice of acquisition.
 
 21\. State Administrative Procedure Act § 401 (1), available at https://www.nysenate.gov/legislation/laws/SAP/401.
 

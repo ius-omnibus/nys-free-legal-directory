@@ -32,7 +32,7 @@
 
 **Pregnancy and babies**
 
-- A pregnant person in a correctional facility may not be restrained during labor, delivery or recovery. During transport while pregnant, or within 8 weeks after the pregnancy ends, restraints are not allowed except in extraordinary circumstances, and then only wrist restraints in front of the body.^15^
+- A person in a prison or jail who is pregnant, or within 12 weeks after a pregnancy ends in any way, may not be restrained during transport or hospital care, including labor and delivery. The only exception is an emergency during transport with an immediate risk of serious injury, and then only wrist restraints in front of the body. Since December 19, 2026, police must follow similar limits, and may never restrain a person who is in labor.^15^
 - A baby born to a person in a correctional facility can stay with the parent in the facility until age 1, when it is good for the child. A parent in a state reformatory who is about to be paroled can keep the baby until parole, but not after 18 months.^16^
 
 **Planning for a child’s care**
@@ -75,6 +75,6 @@ Related Directory Sections: 1.1 Courts, 2.1 Civil Legal Help, 2.2 Criminal and F
 
 14\. New York State Office of Temporary and Disability Assistance, Child Support: Modify an Order, available at https://childsupport.ny.gov/order/modify.
 
-15\. Correction Law § 611 (1).
+15\. Correction Law § 611 (1) and Executive Law § 837-t-1, as amended and added by L. 2026, ch. 561 (S2667-C), available at https://www.nysenate.gov/legislation/bills/2025/S2667 (last accessed Dec. 22, 2026).
 
 16\. Correction Law § 611 (2).

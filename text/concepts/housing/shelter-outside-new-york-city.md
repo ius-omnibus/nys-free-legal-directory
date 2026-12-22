@@ -5,7 +5,7 @@
 - Outside New York City, a person who is homeless, or about to be, asks the county Department of Social Services (DSS) for emergency housing.^1^ The DSS must help anyone in need who lives in the county or is found there (see “Homeless Shelters and the Right to Shelter”).^2^
 - In some counties a town’s social services officer can make an emergency grant and send the application on to the county.^3^
 - The DSS must give the person a written notice (form LDSS-4002) on the same day they ask for help with an immediate housing need.^4^
-- While the DSS checks whether the person is eligible, it can give temporary housing right away (a “pre-investigation grant”). The notice must say how long that lasts. The person must give the papers they have and help get the rest.^5^
+- If a person appears to be in immediate need, the DSS must give emergency help while it checks whether they are eligible (a “pre-investigation grant”). If it says no, it must give the reason in writing, and the person can ask for an expedited (faster) hearing. The notice must say how long the emergency help lasts. The person must give the papers they have and help get the rest.^5^
 - Emergency Assistance, a same-day decision on an emergency need, is described in “Applying for Public Assistance, SNAP and Medicaid.”
 - Survivors of domestic violence can get emergency shelter at a residential program for survivors (see “Homeless Shelters and the Right to Shelter”), and young people can go to “Runaway and Homeless Youth.”
 
@@ -55,7 +55,7 @@ Related Directory Sections: 2.1 Civil Legal Help, 4.1 Government Offices, 4.2 Cr
 
 4\. New York State Office of Temporary and Disability Assistance, Temporary Housing Assistance: Consolidation and Clarification of Policy, 16-ADM-11 (Nov. 3, 2016), at 5, available at https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-11.pdf.
 
-5\. Id. at 5-6.
+5\. Soc. Serv. Law § 133, available at https://www.nysenate.gov/legislation/laws/SOS/133; New York State Office of Temporary and Disability Assistance, 16-ADM-11, supra note 4, at 5-6.
 
 6\. 18 NYCRR 352.35 (b) (3), (4).
 

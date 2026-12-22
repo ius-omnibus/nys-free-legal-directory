@@ -16,7 +16,7 @@ group: Money, work and benefits
 - Most jobs can end for any reason or none, but not an illegal one, such as discrimination, complaining about pay, a workers’ compensation claim, jury service or union activity.
 - The employer must give the end date of the job and of benefits in writing, within five working days.
 - Federal law often lets a worker keep the job’s health plan, usually at their own cost, with at least 60 days to choose.
-- Workers 40 and older get at least 21 days to consider a severance agreement that gives up age discrimination claims.
+- A new state law gives any worker offered a severance agreement that gives up legal claims at least 21 days to consider it, and 7 days after signing to cancel it. Its start may be moved to later in 2027. Workers 40 and older already have these times for age discrimination claims.
 
 **Places to go**
 

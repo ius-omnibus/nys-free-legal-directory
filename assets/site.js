@@ -12,7 +12,8 @@
   a.addEventListener('click', function(e){ e.preventDefault(); leave(); });
   /* Esc first closes an open list a reader is moving through (the finder's list of places says so). */
   document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && !e.defaultPrevented && !e.isComposing) leave();
+    /* The key's own action, which stops a page that is loading, would stop the weather page too. */
+    if(e.key === 'Escape' && !e.defaultPrevented && !e.isComposing){ e.preventDefault(); leave(); }
   });
   window.addEventListener('pageshow', function(){ document.body.hidden = false; });
 })();

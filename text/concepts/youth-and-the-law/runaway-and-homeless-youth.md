@@ -112,7 +112,7 @@ Related Directory Sections: 2.1 Civil Legal Help, 2.2 Criminal and Family Court,
 
 15\. Exec. Law § 532-c (1); 9 NYCRR 182-1.9 (c) (1), (2), (3), supra note 12. OCFS’s rules name two compelling reasons: danger of physical injury from the parent, and the parent’s conduct that would be grounds for an abuse or neglect petition.
 
-16\. Exec. Law §§ 532-b (2), 532-c (1); 9 NYCRR 182-1.9 (c), (d), supra note 12; 9 NYCRR 182-1.5 (n) (2) (iv), available at https://www.law.cornell.edu/regulations/new-york/9-NYCRR-182-1.5 (last accessed Oct. 26, 2026). A parent’s written agreement is needed only for the longer stays in note [[An Introduction to Courts in New York#13]].
+16\. Exec. Law §§ 532-b (2), 532-c (1); 9 NYCRR 182-1.9 (c), (d), supra note 12; 9 NYCRR 182-1.5 (n) (2) (iv), available at https://www.law.cornell.edu/regulations/new-york/9-NYCRR-182-1.5 (last accessed Oct. 26, 2026). A parent’s written agreement is needed only for the longer stays in note 13.
 
 17\. Exec. Law § 532-b (1) (f). The report must be made at once when the program has reasonable cause to suspect abuse or neglect, or when the young person says so.
 

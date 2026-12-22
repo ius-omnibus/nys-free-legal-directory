@@ -8,7 +8,7 @@
 - Farmworkers have a right to at least 24 hours in a row of rest each calendar week. Work on that day must be voluntary and paid at the overtime rate.^4^
 - The overtime and day-of-rest rules do not apply to close family members of the farm owner who work out of family obligation and are not paid by the hour or day.^5^
 - Workers on H-2A visas (temporary farm work visas) are covered by New York’s overtime rules. Their overtime is figured from their H-2A pay rate (the federal minimum rate for H-2A work, the prevailing wage or the contract rate).^6^
-- Complaints about pay, overtime, the day of rest or the work agreement go to the State Labor Department’s Division of Labor Standards: (888) 469-7365.^7^ The Labor Department does not report undocumented workers to immigration authorities (see “Unpaid Wages”).^8^
+- Complaints about pay, overtime, the day of rest or the work agreement go to the State Labor Department’s Division of Labor Standards: (888) 469-7365.^7^ The Labor Department does not report workers without legal immigration status to immigration authorities (see “Unpaid Wages”).^8^
 
 **Unions**
 
@@ -33,6 +33,7 @@
 
 **Water, toilets and transport in the fields**
 
+- Under state law, every grower that uses paid farm workers must supply safe drinking water, at its own cost, within reasonable reach of each work site. Where five or more paid farm workers work in one place at the same time, there must be at least one toilet and handwashing station for every 20 workers, within a quarter-mile walk or at the closest point a vehicle can reach.^20a^
 - Under federal rules, a farm with 11 or more workers doing hand labor in the fields on any day must give free, cool drinking water, and one toilet and one handwashing station for every 20 workers, within a quarter-mile walk. Workers must get reasonable chances to use them during the day.^21^
 - Vehicles that a farm labor contractor uses to carry workers must meet safety standards and be insured, and the drivers must be licensed.^22^
 
@@ -90,6 +91,8 @@ Related Directory Sections: 2.1 Civil Legal Help, 2.4 Specialized Legal Help, 4.
 19\. Id.
 
 20\. New York State Department of Labor, Protection for Farm Workers, supra note 1; New York State Department of Labor, Employer-Provided Farmworker Housing in New York State, supra note 17.
+
+20a\. Labor Law §§ 212, 212-d, available at https://www.nysenate.gov/legislation/laws/LAB/212 and https://www.nysenate.gov/legislation/laws/LAB/212-D (last accessed Dec. 22, 2026).
 
 21\. 29 CFR 1928.110.
 

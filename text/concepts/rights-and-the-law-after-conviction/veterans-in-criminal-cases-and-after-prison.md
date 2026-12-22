@@ -20,7 +20,7 @@
 - These cuts do not apply while the veteran is in work release or a halfway house.^9^
 - Part or all of the money withheld can be paid to the veteran’s spouse, children or dependent parents, based on need. It is not automatic: the family member must apply (VA Form 21-0788). Nothing is paid to a person who is in prison for a felony.^10^
 - A veteran in prison for a felony can still have tuition, fees, books and supplies paid under VA education benefits. A veteran in jail for a misdemeanor keeps full education payments.^11^
-- If VA is not told about the incarceration, VA says the veteran can lose all VA payments until the money overpaid is recovered.^12^ A veteran can ask VA to waive a debt within 180 days of VA’s first letter about it.^13^
+- If VA is not told about the incarceration, VA says the veteran can lose all VA payments until the money overpaid is recovered.^12^ A veteran can ask VA to waive a debt within one year of VA’s first letter about it (see “Veterans: Protecting VA Benefits and Money”).^13^
 
 **After release**
 
@@ -70,9 +70,9 @@ Related Directory Sections: 2.2 Criminal and Family Court, 2.4 Specialized Legal
 
 12\. Id.
 
-13\. New York State Department of Veterans’ Services, Incarcerated Veterans Program, supra note 6.
+13\. 38 USC 5302 (a) (1); U.S. Department of Veterans Affairs, Options to request help with VA debt, available at https://www.va.gov/resources/options-to-request-help-with-va-debt/ (last accessed Dec. 22, 2026).
 
-14\. Id.; 38 CFR 3.665.
+14\. New York State Department of Veterans’ Services, Incarcerated Veterans Program, supra note 6; 38 CFR 3.665.
 
 15\. U.S. Department of Veterans Affairs, Incarcerated Veterans, supra note 7.
 

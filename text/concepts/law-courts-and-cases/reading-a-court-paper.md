@@ -9,7 +9,7 @@
 **Which paper is which**
 
 - Summons and complaint: the papers that start a lawsuit. The summons tells the person they are being sued; the complaint says what the case is about.^4^ How long a person has to answer is in “If You Get Court Papers.”
-- Petition: the paper that starts a special proceeding, such as an eviction case or an Article 78 case against a government agency. It comes with a notice of petition or an order to show cause that gives the court date.^5^
+- Petition: the paper that starts a special proceeding, such as an eviction case or an Article 78 case against a government agency. It comes with a notice of petition or an order to show cause, which usually gives the court date.^5^ In a New York City case about unpaid rent, there may be no date on it: the tenant must answer within 10 days, and the clerk then sets the date (see “If You Get Court Papers”).^5a^
 - Notice of motion: a request to the judge in a case already started. It gives the date and place it will be heard, the papers it relies on, and what it asks for and why.^6^
 - Order to show cause: an order the court grants in place of a notice of motion. It says when and how it must be delivered.^7^
 - Subpoena: an order to come and testify. A “subpoena duces tecum” is an order to bring or send papers or other things.^8^
@@ -51,6 +51,8 @@ Related Directory Sections: 1.2 Court Services, 2.1 Civil Legal Help, 3.1 Legal 
 4\. CPLR 304 (a), available at https://www.nysenate.gov/legislation/laws/CVP/304.
 
 5\. Id.; CPLR 2214 (d), available at https://www.nysenate.gov/legislation/laws/CVP/2214.
+
+5a\. Real Property Actions and Proceedings Law § 732, available at https://www.nysenate.gov/legislation/laws/RPA/732 (last accessed Dec. 22, 2026).
 
 6\. CPLR 2214 (a), supra note 5.
 
