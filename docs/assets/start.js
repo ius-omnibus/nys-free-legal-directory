@@ -65,8 +65,8 @@
     });
     return o;
   }
-  /* A point that says nothing needs to change: hearing, English is fine, no disability, no faith. */
-  function says(point){ return !/^(hearing|english|none|ok)$/.test(point); }
+  /* A point that says nothing needs to change: hearing, legal words are fine, no disability, no faith. */
+  function says(point){ return !/^(hearing|none|ok)$/.test(point); }
 
   /* The sliders are radio buttons, one for each stop and one for between each two, so the arrow keys and a screen reader
      need nothing here. This lets the knob rest wherever it is let go: close to a stop it means that stop, and anywhere
@@ -88,7 +88,7 @@
     var i = line.querySelector('input:checked');
     draw(line, i ? Array.prototype.indexOf.call(line.children, i.parentNode) / 2 : -1);
   }
-  function syncAll(){ Array.prototype.forEach.call(document.querySelectorAll('.slider .line'), sync); }
+  function syncAll(){ Array.prototype.forEach.call(document.querySelectorAll('.slider .line'), sync); Array.prototype.forEach.call(document.querySelectorAll('.years'), drawAge); }
   function spots(line, down){
     return stopsOf(line).map(function(s){ var r = s.querySelector('.stop').getBoundingClientRect(); return down ? r.top + r.height / 2 : r.left + r.width / 2; });
   }
@@ -129,7 +129,65 @@
     if(down ? e.clientX > r.right + 4 : e.clientY > r.bottom + 2) return;
     e.preventDefault(); rest(line, down, down ? e.clientY : e.clientX).focus({preventScroll:true}); counts();
   });
-  $('lens-form').addEventListener('change', function(e){ sync(e.target.closest('.slider').querySelector('.line')); });
+  $('lens-form').addEventListener('change', function(e){
+    var slider = e.target.closest('.slider'), line = slider.querySelector('.line'), years = slider.querySelector('.years');
+    if(line) sync(line);
+    if(years && e.target.type === 'radio'){ years.querySelector('[type=checkbox]').checked = false; drawAge(years); }
+  });
+
+  /* The line of years: any age, one year at a time. The browser's own slider takes the keys, and a hidden box, ticked once
+     an age is chosen, holds the group the age falls in ("age.18-20") and its words. */
+  function drawAge(years){
+    var range = years.querySelector('[type=range]'), box = years.querySelector('[type=checkbox]'), n;
+    if(!box.checked) range.value = range.defaultValue;
+    n = +range.value;
+    var words = !box.checked ? '' : n === +range.min ? years.dataset.first : n === +range.max ? years.dataset.last : String(n);
+    box.nextElementSibling.textContent = years.querySelector('b').textContent = words;
+    years.classList.toggle('at', box.checked);
+    years.style.setProperty('--f', (n - range.min) / (range.max - range.min));
+    range.setAttribute('aria-valuetext', words || 'no age chosen');
+    return words;
+  }
+  function setAge(years, n){
+    var range = years.querySelector('[type=range]'), box = years.querySelector('[type=checkbox]');
+    range.value = n;
+    years.dataset.groups.split(' ').forEach(function(g){ var at = g.indexOf(':'); if(+range.value >= +g.slice(0, at)) box.value = g.slice(at + 1).replace(/,/g, ' '); });
+    box.checked = true;
+    Array.prototype.forEach.call(years.parentNode.querySelectorAll('[type=radio]'), function(r){ r.checked = false; });
+    counts();
+    return drawAge(years);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.years'), function(years){
+    var range = years.querySelector('[type=range]'), track = years.querySelector('.track'), moved = false, off = 0;
+    function to(x){
+      var r = track.getBoundingClientRect(), half = years.querySelector('.knob').offsetWidth / 2 || r.height / 2;
+      setAge(years, Math.round(+range.min + (x - off - r.left - half) / (r.width - 2 * half) * (range.max - range.min)));
+    }
+    range.addEventListener('input', function(){ setAge(years, range.value); });
+    track.addEventListener('pointerdown', function(e){
+      moved = false; off = 0; if(e.button) return;
+      var from = e.clientX, onKnob = e.target.classList.contains('knob');
+      if(onKnob){ var r = e.target.getBoundingClientRect(); off = from - r.left - r.width / 2; }
+      function move(ev){
+        if(!moved && Math.abs(ev.clientX - from) < 6) return;
+        if(!moved){ moved = true; track.setPointerCapture(e.pointerId); }
+        to(ev.clientX);
+      }
+      function end(ev){
+        if(moved && ev.type === 'pointerup') move(ev);
+        track.removeEventListener('pointermove', move); track.removeEventListener('pointerup', end); track.removeEventListener('pointercancel', end);
+        if(moved) range.focus({preventScroll:true});
+      }
+      track.addEventListener('pointermove', move); track.addEventListener('pointerup', end); track.addEventListener('pointercancel', end);
+    });
+    track.addEventListener('click', function(e){ if(e.detail && !moved){ to(e.clientX); range.focus({preventScroll:true}); } moved = false; });
+    /* The first press chooses the age the slider starts at; the next ones go up or down by a year. */
+    years.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      status.textContent = 'Age: ' + setAge(years, +range.value + (years.classList.contains('at') ? +b.value : 0));
+    });
+    drawAge(years);
+  });
 
   /* Each heading over the sliders says how many choices are made under it, so a closed one still shows them. */
   function counts(){
@@ -209,7 +267,10 @@
     codes.forEach(function(l){ for(var r in named[l]) sliders[r] = 1; });
     count = lens.length && Object.keys(sliders).length;
     if(alone && lens.length && urgent(codes[0], picked[codes[0]]) && codes[0] === 'mh') out.appendChild(lens.shift());
-    first.forEach(function(id, i){ out.appendChild(render(id, i === 0 || max === Infinity && first.length < 3, picked)); });
+    first.forEach(function(id, i){
+      if(i === 1 && max === SHOWN) out.appendChild(el('p', {'class':'cell-title'}, 'Other cards, in case one of these is closer'));
+      out.appendChild(render(id, i === 0 || max === Infinity && first.length < 3, picked));
+    });
     var hints = Object.keys(said || {}).filter(function(l){ return !picked[l] && START_CARDS.lenses[l]; });
     if(hints.length){
       var p = el('p', {}, 'Some of these words can matter to help written for a group. More on each: ');

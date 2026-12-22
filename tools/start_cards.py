@@ -116,7 +116,8 @@ def lenses() -> dict:
 
 def sliders(ls: dict) -> list:
     """The sliders about the person: [{heading, name, stops: [(words, ["lens.point", …])], buttons: [the same],
-    between: [the same, one for each two stops side by side], unsure: ["lens.ns", …], unsaid: "rather not say"}].
+    between: [the same, one for each two stops side by side], unsure: ["lens.ns", …], unsaid: "rather not say",
+    years: None, or [first words, last words] of a line of years, whose stops are the groups the ages fall in}].
     Every point of lenses.md has to be on a stop, and every stop has to stand for a point there."""
     out, seen, heading = [], set(), ""
     # The first "# " line is the file's own title.
@@ -133,15 +134,21 @@ def sliders(ls: dict) -> list:
             if lens not in ls or point not in ["none", *dict(ls[lens]["points"])]:
                 raise SystemExit(f"sliders.md: {name}: no such point: {p}")
         seen |= used
+        years = re.search(r"^Years: (.*)$", body, re.M)
+        years = years.group(1).split(", ") if years else None
+        if years and not (len(years) == 2 and all(re.match(r"\d+", w) for w in [*years, *(w for w, _ in stops)])):
+            raise SystemExit(f"sliders.md: {name}: a line of years needs a first and a last age, and stops that start with a number")
         # "Not sure" can also stand for a point whose own words it should bring up.
         also = re.search(r"^Not sure also: (.*)$", body, re.M)
         also = also.group(1).split(", ") if also else []
+        # It brings up what every point of the line adds.
+        also += sorted(p for p in used - set(also) if p.partition(".")[2] in ls[p.partition(".")[0]]["extra"])
         if not set(also) <= used:
             raise SystemExit(f"sliders.md: {name}: \"Not sure also\" names a point that is on no stop there")
         # Between two stops, the button stands for the points of both.
-        between = [(f"between “{a}” and “{b}”", list(dict.fromkeys(x + y))) for (a, x), (b, y) in zip(stops, stops[1:])]
+        between = [(f"between “{a}” and “{b}”", list(dict.fromkeys(x + y))) for (a, x), (b, y) in zip(stops, stops[1:]) if not years]
         unsaid = re.search(r"^Rather not say: (.*)$", body, re.M)
-        out.append({"heading": heading, "name": name.strip(), "stops": stops, "buttons": buttons, "between": between,
+        out.append({"heading": heading, "name": name.strip(), "stops": stops, "buttons": buttons, "between": between, "years": years,
                     "unsaid": unsaid.group(1) if unsaid else "rather not say", "unsure": sorted({p.partition(".")[0] + ".ns" for p in used}) + also})
     missing = {f"{code}.{p}" for code, L in ls.items() for p, _ in L["points"]} - seen
     if missing:

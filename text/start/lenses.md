@@ -29,7 +29,7 @@ The New Americans Hotline gives free immigration legal help whatever a person’
 
 ## dis: Disability
 
-Points: none = no disability; sometimes = it comes and goes; ongoing = ongoing; daily = with daily help from someone
+Points: none = no disability; sometimes = it comes and goes; ongoing = ongoing; daily = with daily help from someone; sight = blind, low vision, or some sight loss
 
 Disability here includes autism, ADHD, learning disabilities, long-term illness, and conditions that affect sight, speech, movement or thinking. Offices, courts, shelters and police must make reasonable changes so a person with a disability can use them. Large print, Braille, a reader, or someone trained to understand unclear speech can be asked for; the guides below say how.
 
@@ -45,6 +45,15 @@ Disability here includes autism, ADHD, learning disabilities, long-term illness,
 
 ### daily
 When the person who helps every day is the one causing harm, Adult Protective Services takes reports, and so does the Justice Center for programs the State runs, licenses or certifies.
+
+### sight
+**Lines that may fit**
+- Commission for the Blind (866) 871-3000, for New Yorkers who are legally blind: work, and living independently
+
+**Guides**
+- “Asking for Accommodations and Communication Access”
+- “Voting with a Disability”
+- “Working with a Disability and Keeping Benefits”
 
 ## hear: Hearing
 
@@ -241,7 +250,7 @@ At 16 or 17 a person can apply for their own admission to a psychiatric hospital
 
 ## lang: Language
 
-Points: english = English is fine; legal = legal words are hard; hard = English is hard; interp = needs an interpreter
+Points: legal = legal words are hard; hard = English is hard; interp = needs an interpreter
 
 State agencies and the courts must offer an interpreter for free. 911 centers must be able to talk with callers who don’t speak English.
 
