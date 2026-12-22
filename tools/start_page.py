@@ -25,7 +25,7 @@ TEXT = {
     "title": "Where Do I Start?",
     "groups_title": "Cards written for particular groups",
     # Approved December 21, 2026.
-    "top": ["Pick the situation closest to yours to see possible next steps, rights, people to call and articles to "
+    "top": ["Type what’s happening, or pick the situation closest to yours, to see possible next steps, rights, people to call and articles to "
             "read. This is legal information, not advice: what fits depends on the person and the place.",
             "Some numbers here won’t suit everyone. The directory also lists groups that serve particular "
             "communities, such as Native people, LGBTQ+ people, veterans, immigrants, and Deaf and disabled people, "
@@ -40,12 +40,16 @@ TEXT = {
     "enter": "Enter shows the cards. Shift and Enter together start a new line.",
     "private": "The words typed and the choices made here stay on this page. They are not sent anywhere, not kept, "
                "and not put in the address.",
-    "about": "This part can be skipped, and one or two lines are enough. "
-             "The lines are under seven headings. Laws, services and safe ways to get help can "
-             "differ with these. Every line starts at “rather not say”, and any of them can be left there. The "
-             "button can rest anywhere on a line, and between two choices it brings up the help for both. “It’s "
-             "complicated” brings up as much help as “yes”. The choices stay on this page: they are not sent, not kept, "
-             "and not put in the address.",
+    "about": ["These lines are about you, not about what happened. Some laws, programs and safe ways to get help are "
+              "different for a veteran, a teenager or someone who is Deaf, for example. What you choose adds the parts "
+              "that fit you: what can change, people to call and guides to read.",
+              ["Start with two or three that feel important, or that affect your daily life.",
+               "Each one adds its own part. More choices bring more detail, and more to read.",
+               "Open a heading, then tap or drag along a line. Between two choices, you get the help for both.",
+               "“It’s complicated” brings as much help as “yes”. “Not sure” brings everything for that line.",
+               "Skip anything you like. A line left alone adds nothing."],
+              "Then press Show cards. Your choices stay on this page: they are not sent, not kept, and not put in the "
+              "address."],
     "columns": ["If this is you", "Potential next steps: a few of many options", "Free legal help for this"],
     "reach": "What its own page says about privacy, police and reports",
 }
@@ -357,11 +361,26 @@ class Builder:
             between = [radio(points, words).replace("<label>", '<label class="between">') for words, points in s["between"]] + [""]
             line = "".join(a + b for a, b in zip(stops, between))
             buttons = "".join(radio(points, words) for words, points in s["buttons"])
-            out.setdefault(s["heading"], []).append(f'<fieldset class="slider"><legend>{esc(s["name"])}</legend>'
-                       f'<div class="line n{n}{" few" if n < 4 else ""}">{line}</div><p class="where" aria-hidden="true"></p>'
+            line = f'<div class="line n{n}{" few" if n < 4 else ""}">{line}</div><p class="where" aria-hidden="true"></p>'
+            if s["years"]:
+                line = self.years_line(s)
+            out.setdefault(s["heading"], []).append(f'<fieldset class="slider"><legend>{esc(s["name"])}</legend>{line}'
                        f'<div class="aside">{buttons}{radio(s["unsure"], "not sure")}{radio([], s["unsaid"], on=" checked")}</div></fieldset>')
         # Closed until opened; start.js says on a heading how many choices are made under it.
         return "".join(f'<details class="slider-group"><summary>{esc(h)} <span class="count"></span></summary>{"".join(fs)}</details>' for h, fs in out.items())
+
+    def years_line(self, s: dict) -> str:
+        """A line of years. The browser's own slider is there for the keys and for a screen reader; start.js draws the knob,
+        and ticks the hidden box, which holds the group the age falls in, once an age is chosen."""
+        number = lambda words: int(re.match(r"\d+", words)[0])
+        first, last = s["years"]
+        groups = " ".join(f'{number(words)}:{",".join(points)}' for words, points in s["stops"])
+        name = esc(s["name"])
+        return (f'<div class="years" data-groups="{groups}" data-first="{esc(first)}" data-last="{esc(last)}">'
+                '<label hidden><input type="checkbox" value=""><span></span></label>'
+                f'<div class="track"><input type="range" min="{number(first)}" max="{number(last)}" step="1" value="40" aria-label="{name}"><i class="knob"></i></div>'
+                f'<div class="ends"><span>{esc(first)}</span><span class="year"><button type="button" value="-1" aria-label="One year younger">−</button>'
+                f'<b aria-hidden="true"></b><button type="button" value="1" aria-label="One year older">+</button></span><span>{esc(last)}</span></div></div>')
 
     # ---- pages
     def start(self) -> str:
@@ -402,7 +421,7 @@ class Builder:
   <p id="happening-how">{esc(TEXT["enter"])} {esc(TEXT["private"])}</p>
 </form>
 <details class="adv" id="about-you"><summary>Anything about you that might change what helps? (optional)</summary>
-  <p>{esc(TEXT["about"])}</p>
+  {"".join(f"<p>{esc(t)}</p>" if isinstance(t, str) else f"<ul>{''.join(f'<li>{esc(x)}</li>' for x in t)}</ul>" for t in TEXT["about"])}
   <form id="lens-form" autocomplete="off">{self.lens_form()}
   <p class="adv-actions"><button type="submit" id="lens-show">Show cards</button> <button type="reset" class="plain">Clear all of these</button></p></form>
 </details>

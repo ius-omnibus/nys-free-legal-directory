@@ -5,9 +5,10 @@ starts with `#` is a heading of the page, closed until it is opened. Each line o
 then the points in lenses.md it stands for (a lens and a point; more than one, with commas). `none` is a point that
 brings nothing up. The slider's button can rest anywhere on the line: between two stops, it stands for the points of
 both. The page adds two buttons to each slider: "not sure" (the point ns of every lens the slider names, which brings up
-every card for them) and "rather not say" (nothing at all). "Button:" adds one more button beside them. "Not sure also:"
+every card for them, and the points of the line that have words of their own in lenses.md) and "rather not say" (nothing at all). "Button:" adds one more button beside them. "Not sure also:"
 names points of the slider that "not sure" stands for too. "Rather not say:" gives that button other words, for a line
-that may not apply to someone and has no stop that says so. All start at "rather not say".
+that may not apply to someone and has no stop that says so. "Years:" makes the line one of years, from the first age to
+the last, one at a time; its stops are then the groups the ages fall in, each from the number it starts with. All start at "rather not say".
 
 Things that can be true together (served in the past, and in the Reserve now) are on lines of their own.
 
@@ -20,7 +21,8 @@ Things that can be true together (served in the past, and in the Reserve now) ar
 - a rural area = place.rural
 
 ## Age
-- under 13 = age.u13
+Years: 12 or younger, 80 or older
+- 12 or younger = age.u13
 - 13 to 15 = age.13-15
 - 16 to 17 = age.16-17
 - 18 to 20 = age.18-20
@@ -30,10 +32,10 @@ Things that can be true together (served in the past, and in the Reserve now) ar
 - 65 or older = age.65+
 
 ## Language
-- English is fine = lang.english
-- legal words are hard = lang.legal
+- legal words are fine = lang.none
+- English is fine, legal words are hard = lang.legal
 - English is hard = lang.hard
-- needs an interpreter = lang.interp
+- need an interpreter = lang.interp
 
 # Health and disability
 
@@ -59,6 +61,11 @@ Things that can be true together (served in the past, and in the Reserve now) ar
 - deaf or deafened = hear.deaf
 - Deaf, part of the Deaf community = hear.deaf
 
+## Sight
+- sighted = dis.none
+- low vision, or some sight loss = dis.ongoing, dis.sight
+- blind = dis.ongoing, dis.sight
+
 ## DeafBlind
 - no = hear.none
 - some hearing and sight loss = hear.deafblind
@@ -69,21 +76,15 @@ Things that can be true together (served in the past, and in the Reserve now) ar
 - it’s complicated = preg.pregnant
 - yes = preg.pregnant
 
-Not sure also: preg.pregnant
-
 ## A pregnancy that ended
 - no = preg.none
 - it’s complicated = preg.ended
 - yes = preg.ended
 
-Not sure also: preg.ended
-
 ## A new parent
 - no = preg.none
 - it’s complicated = preg.new
 - yes = preg.new
-
-Not sure also: preg.new
 
 # Immigration, Native identity and faith
 
@@ -157,21 +158,15 @@ Rather not say: doesn’t apply, or rather not say
 - it’s complicated = mil.out
 - yes = mil.out
 
-Not sure also: mil.out
-
 ## Reserve or National Guard
 - no = mil.none
 - it’s complicated = mil.reserve
 - yes = mil.reserve
 
-Not sure also: mil.reserve
-
 ## On active duty
 - no = mil.none
 - it’s complicated = mil.serving
 - yes = mil.serving
-
-Not sure also: mil.serving
 
 ## Family of someone who serves or served in the military
 - no = mil.none
@@ -190,29 +185,21 @@ Not sure also: mil.serving
 - it’s complicated = rec.arrest
 - yes = rec.arrest
 
-Not sure also: rec.arrest
-
 ## A conviction
 - no = rec.none
 - yes, all sealed = rec.sealed
 - yes, some sealed = rec.sealed, rec.conviction
 - yes, none sealed = rec.conviction
 
-Not sure also: rec.sealed, rec.conviction
-
 ## A criminal case still open
 - no = rec.none
 - it’s complicated = rec.open
 - yes = rec.open
 
-Not sure also: rec.open
-
 ## Probation or parole
 - no = rec.none
 - it’s complicated = rec.parole
 - yes = rec.parole
-
-Not sure also: rec.parole
 
 # Safety
 
