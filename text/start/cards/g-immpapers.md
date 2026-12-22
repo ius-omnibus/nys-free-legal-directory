@@ -54,9 +54,9 @@ Points: imm=citizen,green,nopapers,ns,visa
 
 **Guides:** “Green Cards and Citizenship”; “Asylum, TPS and Work Permits”; “Immigrants’ Access to Benefits and Services”.
 
-### Criminal record
+### A criminal case or record
 
-Points: rec=arrest,sealed,conviction,parole,ns
+Points: rec=open,arrest,sealed,conviction,parole,ns
 
 **Along this lens:** Some convictions can lead to deportation, and a conviction a state later erased can still count for immigration. Talking with a lawyer before filing or traveling comes first.
 

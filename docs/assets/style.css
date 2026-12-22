@@ -60,12 +60,12 @@ footer.site p{margin:.4rem 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:1rem 0}
 .card{border:2px solid var(--rule);border-radius:8px;padding:1rem}
 .card h2{border:0;margin:0 0 .4rem;padding:0;font-size:1.2rem}
-/* Home page: the four cards sit in one row on a wide screen, two by two on a middle one, then one by one. */
+/* Home page: the six cards sit three by three on a wide screen, two by two on a middle one, then one by one. */
 main:has(>.cards.home){max-width:none}
 main:has(>.cards.home)>p,main:has(>.cards.home)>form{max-width:var(--max)}
 .cards.home{grid-template-columns:1fr}
 @media (min-width:34rem){.cards.home{grid-template-columns:1fr 1fr}}
-@media (min-width:62rem){.cards.home{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:62rem){.cards.home{grid-template-columns:repeat(3,1fr)}}
 /* Home page: each card is one large link, with its cover drawing above its name. */
 .card.pic{position:relative;padding:0;overflow:hidden;display:flex;flex-direction:column}
 .card.pic .art{background:#fff;border-bottom:2px solid var(--rule);aspect-ratio:4/3;padding:.6rem;min-height:0;overflow:hidden}
@@ -76,6 +76,14 @@ main:has(>.cards.home)>p,main:has(>.cards.home)>form{max-width:var(--max)}
 .card.pic:hover{border-color:var(--accent)}
 .card.pic h2 a:focus-visible{outline:none}
 .card.pic:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+/* Home page: the short numbers, black on white in the dark colours too, like the drawings beside them. */
+.card.urgent{--ink:#111;--paper:#fff;--rule:#666;--accent:#0b3d91;background:var(--paper);color:var(--ink)}
+/* As tall as two rows of the cards beside it, wherever there is a card beside it. */
+@media (min-width:34rem){.cards.home .card.urgent{grid-row:span 2}}
+.card.urgent ul{list-style:none;margin:0;padding:0;font-size:.95rem}
+.card.urgent li{padding:.3rem 0;border-top:1px solid #ccc;line-height:1.4}
+.card.urgent p{font-size:.9rem;margin:.5rem 0 0;padding-top:.4rem;border-top:1px solid #ccc}
+.card.urgent .number{font-weight:700;white-space:nowrap}
 .grid-list{columns:14rem;column-gap:2rem;padding-left:1.2rem}
 button{font:inherit;font-weight:700;padding:.5rem 1.1rem;border:0;border-radius:4px;background:var(--accent);color:var(--accent-ink);cursor:pointer;justify-self:start}
 #finder-results h2{font-size:1.2rem}
@@ -185,6 +193,9 @@ ul.tree>li li{font-weight:400}
   .picklist [role=option][aria-selected=true]{outline:3px solid Highlight;outline-offset:-3px}
   .chips button[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-5px}
   header.site nav a[aria-current=page]{border-bottom-color:CanvasText}
+  .slider .line::before,.slider .line label::before{forced-color-adjust:none;background:CanvasText!important}
+  .slider .line input:checked~.stop::before,.slider .knob{forced-color-adjust:none;border-color:Highlight!important;background:Highlight!important}
+  .slider .aside label:has(:checked){outline:3px solid Highlight;outline-offset:-3px}
 }
 /* Quick exit: always in reach at the bottom corner of the window. */
 .quick-exit{position:fixed;right:.75rem;bottom:.75rem;z-index:20;background:#b00020;color:#fff;font-weight:700;text-decoration:none;padding:.55rem 1rem;border:2px solid #fff;border-radius:6px;box-shadow:0 0 0 2px #b00020}
@@ -238,13 +249,67 @@ main:has(>.start-page)>p,.start-page>p,.start-page>section,#start-tools{max-widt
 .danger-list li{break-inside:avoid;margin:.3rem 0}
 .start-form{margin:1.25rem 0 0}
 .start-form label{font-weight:700;display:block;margin-bottom:.25rem}
-.start-form .row{display:flex;gap:.5rem;flex-wrap:wrap}
-.start-form input{font:inherit;padding:.5rem;flex:1 1 16rem;max-width:30rem;border:2px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink)}
+.start-form label{font-size:1.25rem}
+.start-form textarea{font:inherit;font-size:1.25rem;line-height:1.5;display:block;width:100%;padding:.7rem .9rem;margin-bottom:.6rem;border:2px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);resize:vertical}
+.start-form textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .start-form p{font-size:.92rem;margin:.4rem 0 0}
 .start-page fieldset{border:1px solid var(--rule);border-radius:4px;margin:.75rem 0;padding:.35rem .8rem .6rem;min-width:0}
 .start-page legend{font-weight:700;padding:0 .3rem}
-.start-page .points{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem}
-.start-page .points label{padding:.2rem 0}
+/* The sliders: a line with a stop for each choice and its words under it. The knob shows only at a stop; "not sure" and
+   "rather not say" are buttons beside the line, and choosing one takes the knob away. */
+.start-page .slider{border:0;border-top:1px solid var(--rule);border-radius:0;margin:0;padding:.9rem 0 1.1rem;display:grid;grid-template-columns:1fr auto;gap:.5rem 1rem;align-items:start}
+/* A floated legend takes its place in the grid like any other part. */
+.slider legend{float:left;grid-area:1/1;padding:.2rem 0}
+.slider .line{grid-area:2/1/3/3;position:relative;display:flex;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.slider .line::before{content:"";position:absolute;top:.8rem;left:calc(50%/var(--n));right:calc(50%/var(--n));height:.3rem;margin-top:-.15rem;border-radius:1rem;background:var(--rule)}
+.slider .line label{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:.92rem;line-height:1.3;padding:0 .3rem;cursor:pointer}
+.slider .stop{position:relative;width:1.6rem;height:1.6rem;margin-bottom:.25rem;flex:none}
+.slider .stop::before{content:"";position:absolute;inset:.35rem;border:.15rem solid var(--rule);border-radius:50%;background:var(--paper)}
+.slider label:hover .stop::before{border-color:var(--accent)}
+.start-page .slider input[type=radio]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.slider input:checked~span{font-weight:700}
+.slider .line input:checked~.stop::before{inset:.1rem;border-color:var(--accent);background:var(--accent)}
+.slider .line input:focus-visible~.stop{outline:3px solid var(--accent);outline-offset:3px;border-radius:50%}
+.slider .knob{display:none}
+.slider .n3{--n:3}.slider .n4{--n:4}.slider .n8{--n:8}
+.slider .line:has(label:nth-of-type(1) :checked){--i:0}
+.slider .line:has(label:nth-of-type(2) :checked){--i:1}
+.slider .line:has(label:nth-of-type(3) :checked){--i:2}
+.slider .line:has(label:nth-of-type(4) :checked){--i:3}
+.slider .line:has(label:nth-of-type(5) :checked){--i:4}
+.slider .line:has(label:nth-of-type(6) :checked){--i:5}
+.slider .line:has(label:nth-of-type(7) :checked){--i:6}
+.slider .line:has(label:nth-of-type(8) :checked){--i:7}
+.slider .line:has(:checked) .knob{display:block;position:absolute;z-index:1;top:0;left:calc((var(--i) + .5)*100%/var(--n));width:1.6rem;height:1.6rem;margin-left:-.8rem;border:.15rem solid var(--paper);border-radius:50%;background:var(--accent);box-shadow:0 0 0 .15rem var(--accent);cursor:grab;touch-action:none;transition:left .15s}
+.slider .aside{display:flex;flex-wrap:wrap;gap:.5rem;grid-area:1/2}
+.slider .aside label{position:relative;border:2px solid var(--rule);border-radius:2rem;padding:.2rem .9rem;font-size:.92rem;cursor:pointer}
+.slider .aside label:has(:checked){border-color:var(--accent);background:var(--band)}
+.slider .aside input:checked~span::before{content:"✓ " / ""}
+.slider .aside label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.slider .line:has(:checked) .knob{transition:none}}
+/* A phone: a line with four stops or more runs down the screen, with the words beside each stop. */
+@media (max-width:47.99rem){
+  .slider .line:not(.few){flex-direction:column}
+  /* Each row can grow with its words, so each draws its own piece of the line, and the stop chosen is itself the knob. */
+  .slider .line:not(.few)::before{display:none}
+  .slider .line:not(.few) label{flex:none;min-height:2.7rem;flex-direction:row;align-items:flex-start;text-align:left;line-height:1.25;gap:.7rem;padding:.55rem 0;font-size:1rem}
+  .slider .line:not(.few) label:not(:last-of-type)::before{content:"";position:absolute;top:1.35rem;left:.8rem;width:.3rem;height:100%;margin-left:-.15rem;background:var(--rule);pointer-events:none}
+  .slider .line:not(.few) label>span{padding-top:.17rem}
+  .slider .line:not(.few) input:checked~.stop{cursor:grab;touch-action:none}
+  .slider .line:not(.few) .stop{margin:0}
+  .slider .line:not(.few):has(:checked) .knob{display:none}
+  .slider legend{grid-area:1/1/2/3}
+  .slider .aside{grid-area:3/1/4/3}
+}
+.slider-group{border-top:1px solid var(--rule)}
+.slider-group>summary{font-weight:700;font-size:1.05rem;cursor:pointer;padding:.7rem 0}
+.slider-group .count{color:var(--accent)}
+.slider-group .slider:last-child{border-bottom:0}
+@media (max-width:22rem){.slider .few label{font-size:.78rem;padding:0 .1rem}}
+.start-page .situations{list-style:none;margin:0;padding:0}
+.start-page .situations li{margin:0;border-top:1px solid var(--rule)}
+.start-page .situations li:first-child{border-top:0}
+.start-page .situations label.check{margin:0;padding-top:.45rem;padding-bottom:.45rem}
 .start-page label.check{display:block;margin:.35rem 0;padding-left:1.7rem;text-indent:-1.7rem}
 .start-page label.check input{margin:0 .35rem 0 0}
 .start-page input[type=radio],.start-page input[type=checkbox]{width:1.1rem;height:1.1rem;vertical-align:-.15rem}

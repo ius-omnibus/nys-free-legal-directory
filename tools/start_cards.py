@@ -6,7 +6,7 @@ a particular group names in `needs` the situation it goes with and the points it
     needs: g-abuse: imm=green,nopapers,ns,visa            one lens
     needs: g-abuse: age=65+,ns + dis=daily,ns | g-x: …    two lenses together; "|" adds a second situation
 
-Lens and point codes are in text/start/lenses.md; "ns" is "not sure".
+Lens and point codes are in text/start/lenses.md, the sliders that choose them in text/start/sliders.md; "ns" is "not sure".
 """
 from __future__ import annotations
 
@@ -97,21 +97,51 @@ def lists(text: str) -> list:
 
 
 def lenses() -> dict:
-    """The rows of choices about the person: {code: {name, row, points, text, lists, extra}}."""
+    """The rows of choices about the person: {code: {name, points, text, lists, extra}}."""
     out = {}
     for part in re.split(r"^## ", (START / "lenses.md").read_text(encoding="utf-8"), flags=re.M)[1:]:
         head, _, body = part.partition("\n")
         code, name = head.split(": ", 1)
         first, *extra = re.split(r"^### ", body, flags=re.M)
-        row = re.search(r"^Row: (\w+)$", first, re.M)
         points = [p.split(" = ") for p in re.search(r"^Points: (.*)$", first, re.M).group(1).split("; ")]
-        text = [p for p in first.split("\n\n") if p.strip() and not re.match(r"\s*(Row: |Points: |\*\*)", p)]
-        out[code] = {"name": name.strip(), "row": row.group(1) if row else "", "points": points,
+        text = [p for p in first.split("\n\n") if p.strip() and not re.match(r"\s*(Points: |\*\*)", p)]
+        out[code] = {"name": name.strip(), "points": points,
                      "text": " ".join(" ".join(p.split()) for p in text),
                      "lists": lists(first),
                      # What a point adds: its words, and lines or guides of its own.
                      "extra": {point.strip(): {"text": " ".join(re.split(r"^\*\*", rest, maxsplit=1, flags=re.M)[0].split()), "lists": lists(rest)}
                                for point, _, rest in (e.partition("\n") for e in extra)}}
+    return out
+
+
+def sliders(ls: dict) -> list:
+    """The sliders about the person: [{heading, name, stops: [(words, ["lens.point", …])], buttons: [the same],
+    unsure: ["lens.ns", …]}].
+    Every point of lenses.md has to be on a stop, and every stop has to stand for a point there."""
+    out, seen, heading = [], set(), ""
+    # The first "# " line is the file's own title.
+    for mark, part in re.findall(r"^(##?) (.*?)(?=^##? |\Z)", (START / "sliders.md").read_text(encoding="utf-8"), flags=re.M | re.S)[1:]:
+        name, _, body = part.partition("\n")
+        if mark == "#":
+            heading = name.strip()
+            continue
+        read = lambda lines: [(words, points.split(", ")) for words, points in (b.rsplit(" = ", 1) for b in lines)]
+        stops, buttons = read(bullets(body)), read(re.findall(r"^Button: (.*)$", body, re.M))
+        used = {p for _, points in stops + buttons for p in points}
+        for p in sorted(used):
+            lens, _, point = p.partition(".")
+            if lens not in ls or point not in ["none", *dict(ls[lens]["points"])]:
+                raise SystemExit(f"sliders.md: {name}: no such point: {p}")
+        seen |= used
+        # "Not sure" can also stand for a point whose own words it should bring up.
+        also = re.search(r"^Not sure also: (.*)$", body, re.M)
+        also = also.group(1).split(", ") if also else []
+        if not set(also) <= used:
+            raise SystemExit(f"sliders.md: {name}: \"Not sure also\" names a point that is on no stop there")
+        out.append({"heading": heading, "name": name.strip(), "stops": stops, "buttons": buttons, "unsure": sorted({p.partition(".")[0] + ".ns" for p in used}) + also})
+    missing = {f"{code}.{p}" for code, L in ls.items() for p, _ in L["points"]} - seen
+    if missing:
+        raise SystemExit(f"sliders.md: on no slider: {', '.join(sorted(missing))}")
     return out
 
 

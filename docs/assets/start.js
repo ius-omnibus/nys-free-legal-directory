@@ -3,6 +3,7 @@
    hold every card already, so the page also works without this script. */
 (function(){
   var root = document.documentElement.getAttribute('data-root') || '';
+  var version = (document.currentScript.getAttribute('src').match(/\?.*/) || [''])[0];
   function $(id){ return document.getElementById(id); }
   function el(tag, attrs, text){ var e = document.createElement(tag); for(var k in attrs) e.setAttribute(k, attrs[k]); if(text != null) e.textContent = text; return e; }
 
@@ -39,7 +40,7 @@
     var files = ['start-rank.js', 'start-data.js', 'start-cards.js'];
     (function next(){
       if(!files.length){ rankIt = START_RANK(window.START_DATA); state = 2; waiting.splice(0).forEach(function(f){ f(); }); return; }
-      var s = el('script', {src:root + 'assets/' + files.shift()});
+      var s = el('script', {src:root + 'assets/' + files.shift() + version});
       s.onload = next;
       s.onerror = function(){
         state = 0; waiting = []; out.textContent = '';
@@ -49,11 +50,58 @@
     })();
   }
 
-  /* The points chosen: {imm: 'visa'}. "Rather not say" counts as nothing chosen. */
+  /* The points chosen, by lens: {mil: ['out', 'family']}. A slider can stand for points of two lenses, and two sliders
+     for one lens. "Rather not say" has no point. "named" keeps the words of the stops, for the headings. */
+  var named = {};
   function chosen(){
-    var o = {}; Array.prototype.forEach.call($('lens-form').querySelectorAll('input:checked'), function(i){ if(i.value !== 'skip') o[i.name] = i.value; }); return o;
+    var o = {}; named = {};
+    Array.prototype.forEach.call($('lens-form').querySelectorAll('input:checked'), function(i){
+      var name = i.closest('fieldset').querySelector('legend').textContent, words = i.parentNode.textContent;
+      i.value.split(' ').filter(Boolean).forEach(function(v){
+        var at = v.indexOf('.'), lens = v.slice(0, at), point = v.slice(at + 1);
+        (o[lens] = o[lens] || []).push(point);
+        if(says(point) && !(named[lens] || {})[name]) (named[lens] = named[lens] || {})[name] = words;
+      });
+    });
+    return o;
   }
-  function skipped(){ return !!$('lens-form').querySelector('input[value="skip"]:checked'); }
+  /* A point that says nothing needs to change: hearing, English is fine, no disability, no faith. */
+  function says(point){ return !/^(hearing|english|none|ok)$/.test(point); }
+
+  /* The sliders are radio buttons, so a click, a tap and the arrow keys need nothing here. This adds dragging: from
+     anywhere on a line that runs across, and from the stop chosen on one that runs down a phone's screen, where a finger
+     anywhere else scrolls the page. */
+  $('lens-form').addEventListener('pointerdown', function(e){
+    var line = e.target.closest('.line'); if(!line || e.button) return;
+    var down = getComputedStyle(line).flexDirection === 'column';
+    if(down && e.pointerType !== 'mouse' && !e.target.matches('input:checked ~ .stop')) return;
+    var stops = Array.prototype.map.call(line.querySelectorAll('.stop'), function(s){
+      var r = s.getBoundingClientRect(); return {at:down ? r.top + r.height / 2 : r.left + r.width / 2, input:s.parentNode.querySelector('input')};
+    });
+    var from = down ? e.clientY : e.clientX, moved = false;
+    function move(ev){
+      var at = down ? ev.clientY : ev.clientX;
+      if(!moved && Math.abs(at - from) < 6) return;
+      if(!moved){ moved = true; line.setPointerCapture(e.pointerId); }
+      stops.reduce(function(a, b){ return Math.abs(b.at - at) < Math.abs(a.at - at) ? b : a; }).input.checked = true;
+    }
+    function end(){
+      line.removeEventListener('pointermove', move); line.removeEventListener('pointerup', end); line.removeEventListener('pointercancel', end);
+      if(moved){ var i = line.querySelector('input:checked'); if(i) i.focus({preventScroll:true}); counts(); }
+    }
+    line.addEventListener('pointermove', move); line.addEventListener('pointerup', end); line.addEventListener('pointercancel', end);
+  });
+
+  /* Each heading over the sliders says how many choices are made under it, so a closed one still shows them. */
+  function counts(){
+    Array.prototype.forEach.call(document.querySelectorAll('.slider-group'), function(g){
+      var n = Array.prototype.filter.call(g.querySelectorAll('input:checked'), function(i){ return i.value; }).length;
+      g.querySelector('.count').textContent = n ? '(' + n + ' chosen)' : '';
+    });
+  }
+  $('lens-form').addEventListener('change', counts);
+  $('lens-form').addEventListener('reset', function(){ setTimeout(counts, 0); });
+  window.addEventListener('pageshow', counts);
 
   /* A card: a general one is copied from its row in the tables, one for a group comes from start-cards.js. */
   function cardOf(id){
@@ -73,31 +121,55 @@
     d.appendChild(el('p', {'class':'cell-title'}, 'Free legal help for this'));
     d.appendChild(box('help', c.help));
     (START_CARDS.notes[id] || []).forEach(function(n){
-      if(!Object.keys(n.on).some(function(l){ return picked[l] && n.on[l].indexOf(picked[l]) >= 0; })) return;
+      if(!Object.keys(n.on).some(function(l){ return (picked[l] || []).some(function(p){ return n.on[l].indexOf(p) >= 0; }); })) return;
       d.appendChild(el('p', {'class':'cell-title'}, n.name + ': what can change')); d.appendChild(box('note', n.html));
     });
     return d;
   }
-  /* What can change for the points chosen, whatever the situation. */
-  function lensBox(code, point){
-    var L = START_CARDS.lenses[code], html = L.text + (L.extra[point] || '');
-    var young = ['u13', '13-15', '16-17', '18-20', '21-24'].indexOf(point) >= 0, old = ['60-64', '65+'].indexOf(point) >= 0;
-    L.lists.forEach(function(x){
-      if(/under 25$/.test(x[0]) ? !(young || point === 'ns') : /60 and older$/.test(x[0]) ? !(old || point === 'ns') : false) return;
-      html += x[1];
+  /* A guide or a line that two choices share is listed once; a list left empty goes, with its heading. */
+  function once(note){
+    var seen = {};
+    Array.prototype.forEach.call(note.querySelectorAll('ul'), function(ul){
+      Array.prototype.slice.call(ul.children).forEach(function(li){ var t = li.textContent; if(seen[t]) li.remove(); seen[t] = 1; });
+      if(!ul.children.length){ ul.previousElementSibling.remove(); ul.remove(); }
     });
-    /* A point that says nothing needs to change: hearing, English is fine, no disability, no faith. */
-    if(/^(hearing|english|none|no|ok)$/.test(point) || !html) return null;
-    var d = el('details', {'class':'start-card lens'});
-    d.appendChild(el('summary', {}, L.name + ': ' + (L.points[point] || 'not sure')));
-    d.appendChild(box('note', html));
+  }
+  /* The choices that say the person may be in danger: their part opens by itself, and brings up the card for it. */
+  var URGENT = {mh:['now', ''], abuse:['now', 'g-abuse'], sex:['forced', 'g-forced']};
+  function urgent(code, points){ return !!URGENT[code] && points.indexOf(URGENT[code][0]) >= 0; }
+  /* What can change for the points chosen, whatever the situation. */
+  function lensBox(code, points){
+    var L = START_CARDS.lenses[code], html = L.text, lines = '', lists = '';
+    points = points.filter(function(p, i){ return says(p) && points.indexOf(p) === i && !(code === 'faith' && p === 'no'); });
+    points.forEach(function(p){ html += L.extra[p] || ''; });
+    function any(list){ return points.some(function(p){ return p === 'ns' || list.indexOf(p) >= 0; }); }
+    L.lists.forEach(function(x){
+      if(/under 25$/.test(x[0]) ? !any(['u13', '13-15', '16-17', '18-20', '21-24']) : /60 and older$/.test(x[0]) ? !any(['60-64', '65+']) : false) return;
+      if(L.linesFirst && !lines && !/^Guides/.test(x[0])) lines = x[1]; else lists += x[1];
+    });
+    html = lines + html + lists;
+    if(!points.length || !html) return null;
+    /* One slider: its name and the choice. Two sliders for one part: a short sentence each. A slider that brings
+       up two parts (gender, Two-Spirit) has the part's name first, where that differs. */
+    var d = el('details', {'class':'start-card lens'}), said = named[code] || {}, rows = Object.keys(said), note = box('note', html);
+    d.appendChild(el('summary', {}, rows.length > 1 ? rows.map(function(r){ return r + ': ' + said[r] + '.'; }).join(' ')
+      : (rows[0] !== L.name && Object.keys(named).filter(function(l){ return named[l][rows[0]]; }).length > 1 ? L.name + ' (' + rows[0] + ': ' + said[rows[0]] + ')' : rows[0] + ': ' + said[rows[0]])));
+    once(note); d.appendChild(note);
+    d.open = urgent(code, points);
     return d;
   }
 
-  function display(heading, ids, picked, max, said){
+  function display(heading, ids, picked, max, said, alone){
     out.textContent = '';
     var h = el('h2', {tabindex:'-1'}, heading); out.appendChild(h);
-    var first = ids.slice(0, max);
+    var first = ids.slice(0, max), codes = Object.keys(picked), lens = [];
+    /* "Hard right now" comes first of all when only choices were made, and first of the choices otherwise. */
+    codes.sort(function(a, b){ return urgent(b, picked[b]) - urgent(a, picked[a]) || (urgent(a, picked[a]) ? (b === 'mh') - (a === 'mh') : 0); });
+    codes.forEach(function(l){ var x = lensBox(l, picked[l]); if(x) lens.push(x); });
+    var sliders = {}, count;
+    codes.forEach(function(l){ for(var r in named[l]) sliders[r] = 1; });
+    count = lens.length && Object.keys(sliders).length;
+    if(alone && lens.length && urgent(codes[0], picked[codes[0]]) && codes[0] === 'mh') out.appendChild(lens.shift());
     first.forEach(function(id, i){ out.appendChild(render(id, i === 0 || max === Infinity && first.length < 3, picked)); });
     var hints = Object.keys(said || {}).filter(function(l){ return !picked[l] && START_CARDS.lenses[l]; });
     if(hints.length){
@@ -105,15 +177,14 @@
       hints.forEach(function(l, i){ if(i) p.appendChild(document.createTextNode(' · ')); p.appendChild(el('a', {href:'start-groups.html#lens-' + l, 'data-quiet':''}, START_CARDS.lenses[l].name)); });
       out.appendChild(p);
     }
-    var lens = Object.keys(picked).map(function(l){ return lensBox(l, picked[l]); }).filter(Boolean);
     if(lens.length){
       out.appendChild(el('p', {'class':'cell-title'}, 'About the choices made under “Anything about you”'));
       lens.forEach(function(x){ out.appendChild(x); });
     }
-    if(skipped()){ var s = el('p'); s.appendChild(el('a', {href:'start-groups.html'}, 'Cards written for particular groups')); s.appendChild(document.createTextNode(' lists them all.')); out.appendChild(s); }
     var none = el('p', {}, first.length ? 'If none of these is close: ' : '');
     none.appendChild(el('a', {href:'finder.html'}, 'the finder, by place and problem')); 
     if(first.indexOf('g-unsure') < 0){ none.appendChild(document.createTextNode(' · ')); none.appendChild(el('a', {href:'#g-unsure'}, cardOf('g-unsure').title)); }
+    none.appendChild(document.createTextNode(' · ')); none.appendChild(el('a', {href:'start-groups.html'}, 'cards written for particular groups'));
     none.appendChild(document.createTextNode(' · ')); none.appendChild(el('a', {href:'#all'}, 'all the situations, below'));
     out.appendChild(none);
     var acts = el('p', {'class':'adv-actions'}), print = el('button', {type:'button', 'class':'plain'}, first.length === 1 ? 'Print this card' : 'Print these cards'), clear = el('button', {type:'button', 'class':'plain'}, 'Clear these results');
@@ -123,7 +194,7 @@
     });
     clear.addEventListener('click', function(){ typed = ''; out.textContent = ''; $('start-form').reset(); $('pick-form').reset(); $('lens-form').reset(); $('happening').focus(); status.textContent = 'Cleared.'; });
     acts.appendChild(print); acts.appendChild(clear); out.appendChild(acts);
-    status.textContent = !first.length && lens.length ? 'What can change is shown for ' + (lens.length === 1 ? '1 choice.' : lens.length + ' choices.')
+    status.textContent = !first.length && count ? 'What can change is shown for ' + (count === 1 ? '1 choice.' : count + ' choices.')
       : first.length === 1 ? '1 card shown.' : first.length + ' cards shown.';
     h.scrollIntoView(); h.focus({preventScroll:true});
   }
@@ -149,11 +220,22 @@
     });
     return true;
   }
+  /* Enter shows the cards, as in a one-line box. Shift and Enter start a new line. */
+  $('happening').addEventListener('keydown', function(e){
+    if(e.key === 'Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); $('start-form').requestSubmit(); }
+  });
   $('start-form').addEventListener('submit', function(e){ e.preventDefault(); if(!search()) picks(); });
   $('pick-form').addEventListener('submit', function(e){ e.preventDefault(); if(!picks()) status.textContent = 'No situation is picked yet.'; });
   /* The choices alone, with no words and no situation, show what can change for them. */
   $('lens-form').addEventListener('submit', function(e){
     e.preventDefault(); if(search() || picks()) return;
-    ready(function(){ display('What can change with these choices', [], chosen(), SHOWN); });
+    var c = chosen(), ids = [];
+    if(!Object.keys(c).length){ status.textContent = 'Every line is at “rather not say”.'; return; }
+    ready(function(){
+      Object.keys(c).forEach(function(l){
+        if(urgent(l, c[l]) && URGENT[l][1]) rankIt.pick(URGENT[l][1], c).forEach(function(x){ if(ids.indexOf(x) < 0) ids.push(x); });
+      });
+      display('What can change with these choices', ids, c, Infinity, null, true);
+    });
   });
 })();

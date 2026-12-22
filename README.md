@@ -6,8 +6,8 @@ The site is at <https://ius-omnibus.github.io/nys-free-legal-directory/>. GitHub
 
 ## What the site has
 
-- **Where Do I Start?** (`start.html`, "Start Here" in the header): 41 situations in eight tables, each with possible next steps, rights, places, people to call, guides and free legal help, and a search and a list to pick from. A second page, `start-groups.html`, has 56 cards written for particular groups (by immigration status, age, disability and so on, alone or two together) and what can change for each group. The danger numbers are always at the top. Both pages work without JavaScript, except the search and the picker. These cards are on the site only, not in the files.
-- **Start here box:** four lines on the home page and every county page: 911, crisis lines, a free legal help program for that county, and 2-1-1.
+- **Where Do I Start?** (`start.html`, the same name in the header): 41 situations in eight tables, each with possible next steps, rights, places, people to call, guides and free legal help, and a search and a list to pick from. A second page, `start-groups.html`, has 56 cards written for particular groups (by immigration status, age, disability and so on, alone or two together) and what can change for each group. The danger numbers are always at the top. Both pages work without JavaScript, except the search and the picker. What a reader may say about themselves is on 27 sliders under seven headings (`text/start/sliders.md`), which all start at "rather not say"; they are radio buttons drawn as a line, so the keyboard and a screen reader read each stop's words. These cards are on the site only, not in the files.
+- **Urgent help:** the home page's first card, with 911, 988, 2-1-1 and the short numbers that take texts, each linked to its directory entry (the build stops if an entry no longer gives its number). Every county page starts with a box of four lines: 911, crisis lines, a free legal help program for that county, and 2-1-1.
 - **One section for every county:** 14 pages in `directory/every-county/`, one for each section of the county pages.
 - **Directory:** the User's Guide, Statewide, National Services Available in NYS, every area page and all 62 county pages, and the Index of Places.
 - **Basic Legal Concepts:** the 20 volumes, one page per guide with its notes, plus Common Forms and the Glossary.
@@ -17,7 +17,7 @@ The site is at <https://ius-omnibus.github.io/nys-free-legal-directory/>. GitHub
 - **Booklet on one page:** `booklet.html` joins the booklet's county, Statewide and National pages, cut down to the chosen sections, so that the whole booklet prints at once. It has two versions: with the guides in full after the directory pages (`g=1` among the choices), and with the guides as a list of links (directory only). Nation pages chosen in the finder come first, whole. It reads each directory page from a small file in `assets/parts/`, each guide from one in `assets/parts/guides/` and each Nation page from one in `assets/parts/nations/`, all written by the build.
 
 - **Files to download:** `downloads.html` lists every file of the edition as PDF, Word (.docx) and OpenDocument (.odt): the three resources whole, the User's Guide, Statewide, National Services, the 62 county files, the 20 volumes of Basic Legal Concepts, Common Forms and the Glossary. Each county page, Statewide, National Services, the User's Guide, each volume page, Common Forms, the Glossary and the contents page of each resource ends with its own files. The build copies them from `source/` to `docs/downloads/` under names without spaces.
-- **Home page and link preview:** the home page's four cards carry the three cover drawings and a drawing for the finder (`assets/finder-card.svg`). `assets/social-card.png` is the picture a shared link shows; its full address comes from `SITE["url"]` in `tools/sitekit.py`, which has to match where the site is published.
+- **Home page and link preview:** beside Urgent help, five cards carry the three cover drawings, one for Where Do I Start? (`assets/start-card.svg`) and one for the finder (`assets/finder-card.svg`). `assets/social-card.png` is the picture a shared link shows; its full address comes from `SITE["url"]` in `tools/sitekit.py`, which has to match where the site is published.
 
 - **Tab icon:** `assets/favicon.svg`, a drawing of scales made for this site, with PNG copies for browsers and phones that do not take an SVG icon.
 
@@ -45,7 +45,7 @@ Each page shows when its information was last checked: directory pages give the 
 - `text/concepts/`: Basic Legal Concepts, one Markdown file per guide, with its notes at the end. `volumes.json` gives the order. Notes are numbered from 1 in each volume, so a change to one volume leaves the other volumes' files as they are.
 - `text/glossary/`: the Glossary, one file per volume. `text/parts/`: the Word pieces the resource is put together from.
 - `text/directory/` and `text/native-nations/`: the changes made to the entries for each edition, and the Sections by Problem table. The entries themselves are in the Word files.
-- `text/start/`: the cards (one file each), what can change for each group (`lenses.md`), what each phone line's own page says about privacy and police (`reaching-out.md`), and the search's words and tests (`search/`, with a README).
+- `text/start/`: the cards (one file each), what can change for each group (`lenses.md`), the sliders and what each stop stands for (`sliders.md`), what each phone line's own page says about privacy and police (`reaching-out.md`), and the search's words and tests (`search/`, with a README).
 - `text/edition.json`: the edition's date.
 
 ## Building
@@ -81,9 +81,9 @@ The Word and PDF tools need LibreOffice. Each tool's opening lines say more.
 - `tools/convert.py`: Word to HTML (through pandoc) and text clean-up.
 - `tools/search_index.py`: the records the search reads.
 - `tools/check_links.py`: the link check.
-- `tools/sitekit.py`: page model and writing.
+- `tools/sitekit.py`: page model and writing. Pages name the styles and scripts with a version (`style.css?v=…`) that changes when any of them, or any data file they load, does, so that a browser does not show a new page with the old ones it kept.
 - `tools/downloads.py`: which page gets which of the edition's files, and the tables on the Files to download page.
-- `tools/start_page.py`, `tools/start_cards.py`: the Where Do I Start? pages, the lists for every county and the Start here boxes.
+- `tools/start_page.py`, `tools/start_cards.py`: the Where Do I Start? pages, the lists for every county and the Urgent help card and boxes.
 - `tools/check_start.js`: the tests of the Where Do I Start? search.
 - `tools/concepts_book.py`, `tools/directory_entries.py`, `tools/users_guide.py`, `tools/native_nations.py`, `tools/make_pdf.py`: the edition's Word and PDF files.
 - `tools/make_odt.py`: the OpenDocument files, made from the Word files and checked against them.

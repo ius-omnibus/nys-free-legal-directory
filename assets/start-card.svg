@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1250" width="1700" height="1250" role="img" aria-label="A signpost with a question mark, where several paths part">
+  <rect width="1700" height="1250" fill="#fff"/>
+  <!-- the paths, in grey behind -->
+  <g fill="none" stroke="#8a8a8a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M700 1180C730 1060 640 960 470 890S250 760 190 660"/>
+    <path d="M1000 1180C970 1060 1060 960 1230 890S1450 760 1510 660"/>
+    <path d="M800 1010C760 930 660 850 540 800S360 700 310 620"/>
+    <path d="M900 1010C940 930 1040 850 1160 800S1340 700 1390 620"/>
+  </g>
+  <!-- the signpost, in black in front -->
+  <g fill="#fff" stroke="#000" stroke-width="28" stroke-linejoin="round">
+    <path d="M820 330H880V1110H820Z"/>
+    <path d="M890 420H1290L1380 500L1290 580H890Z"/>
+    <path d="M810 620H410L320 700L410 780H810Z"/>
+    <circle cx="850" cy="210" r="140"/>
+  </g>
+  <path d="M770 1110H930" fill="none" stroke="#000" stroke-width="28" stroke-linecap="round"/>
+  <path d="M802 178a48 48 0 1 1 70 43c-16 9-22 20-22 40" fill="none" stroke="#000" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="850" cy="300" r="15"/>
+  <g fill="none" stroke="#8a8a8a" stroke-width="12" stroke-linecap="round">
+    <path d="M960 480H1240M960 525H1160"/>
+    <path d="M740 680H460M740 725H540"/>
+  </g>
+</svg>

@@ -64,7 +64,7 @@ Points: rec=arrest,sealed,conviction,parole,ns
 
 ### Disability, or pregnancy
 
-Points: dis=sometimes,ongoing,daily,ns | preg=pregnant,new,ns
+Points: dis=sometimes,ongoing,daily,ns | preg=pregnant,ended,new,ns
 
 **Along this lens:** Disability and pregnancy are protected from discrimination at work.
 

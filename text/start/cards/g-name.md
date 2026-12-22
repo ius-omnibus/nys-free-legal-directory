@@ -44,9 +44,9 @@ Points: imm=green,nopapers,ns,visa
 
 **Guides:** “Changing Your Name”; “Name Change Checklist”; “Green Cards and Citizenship”.
 
-### LGBTQ+ and Two-Spirit
+### Gender, and sex or gender on documents
 
-Points: lgbt=questioning,part,full,ns
+Points: gender=questioning,part,full,ns | docs=some,no,ns
 
 **Along this lens:** The court looks at the risk of violence or discrimination against a transgender person when it decides whether to seal. The record of a sex designation case is sealed when the person asks. Federal papers follow a different rule from New York’s.
 

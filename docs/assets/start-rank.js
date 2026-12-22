@@ -136,9 +136,11 @@
       }
       return found;
     }
-    /* The points chosen on the page count as plainly said. */
+    /* The points chosen on the page ({lens: [points]}) count as plainly said. */
     function join(found, chosen){
-      Object.keys(chosen || {}).forEach(function(lens){ (found[lens] = found[lens] || {})[chosen[lens]] = true; });
+      Object.keys(chosen || {}).forEach(function(lens){
+        chosen[lens].forEach(function(point){ (found[lens] = found[lens] || {})[point] = true; });
+      });
       return found;
     }
     /* Whether a group's card fits: null, or {n: how many lenses it joins, strong}. */
@@ -182,7 +184,7 @@
         if(!score) return;
         if(danger[sid] && (tagged ? (real || sign) : !calmPhrase && (real || (sign && sum > 0) || sum >= DANGER_FIT)))
           first.push({fit:tagged || sum >= DANGER_FIT, score:score, sid:sid});
-        else other.push({score:score + (danger[sid] && sum ? DANGER_WORDS_BONUS : 0), sid:sid});
+        else other.push({score:score + (danger[sid] && sum && !tagged ? DANGER_WORDS_BONUS : 0), sid:sid});
       });
       if(sign && !first.some(function(c){ return c.fit; })) first.push({fit:true, score:1, sid:'g-hurt'});
       var fitting = first.filter(function(c){ return c.fit; }).length;
@@ -205,9 +207,13 @@
       first.forEach(function(c){ add(c.sid); });
       hits.forEach(function(h){ if(!h.strong) add(h.card); });
       other.forEach(function(c){
-        (low[c.sid] || []).sort(function(a, b){ return b.n - a.n; }).forEach(function(h){ add(h.card); });
+        /* The closest card for a group, then the danger card itself, then any others for a group. */
+        (low[c.sid] || []).sort(function(a, b){ return b.n - a.n; }).forEach(function(h, i){ add(h.card); if(!i) add(c.sid); });
         add(c.sid);
       });
+      /* What the person said or chose about themselves never pushes the main danger card out of the cards shown. */
+      var top = first.length ? out.indexOf(first[0].sid) : -1;
+      if(top > 1) out.splice(1, 0, out.splice(top, 1)[0]);
       if(!out.length) out.push('g-unsure');
       return {cards:out.slice(0, limit || 6), said:said};
     }

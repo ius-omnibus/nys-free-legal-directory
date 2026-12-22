@@ -71,7 +71,7 @@ Points: place=nyc,town,rural,ns
 
 ### Disability
 
-Points: dis=daily,ns
+Points: dis=sometimes,ongoing,daily,ns
 
 **Along this lens:** Money from a lawsuit can count against SSI’s limit unless it goes into the right kind of trust.
 
