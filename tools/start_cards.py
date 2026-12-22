@@ -116,7 +116,7 @@ def lenses() -> dict:
 
 def sliders(ls: dict) -> list:
     """The sliders about the person: [{heading, name, stops: [(words, ["lens.point", …])], buttons: [the same],
-    unsure: ["lens.ns", …]}].
+    between: [the same, one for each two stops side by side], unsure: ["lens.ns", …], unsaid: "rather not say"}].
     Every point of lenses.md has to be on a stop, and every stop has to stand for a point there."""
     out, seen, heading = [], set(), ""
     # The first "# " line is the file's own title.
@@ -138,7 +138,11 @@ def sliders(ls: dict) -> list:
         also = also.group(1).split(", ") if also else []
         if not set(also) <= used:
             raise SystemExit(f"sliders.md: {name}: \"Not sure also\" names a point that is on no stop there")
-        out.append({"heading": heading, "name": name.strip(), "stops": stops, "buttons": buttons, "unsure": sorted({p.partition(".")[0] + ".ns" for p in used}) + also})
+        # Between two stops, the button stands for the points of both.
+        between = [(f"between “{a}” and “{b}”", list(dict.fromkeys(x + y))) for (a, x), (b, y) in zip(stops, stops[1:])]
+        unsaid = re.search(r"^Rather not say: (.*)$", body, re.M)
+        out.append({"heading": heading, "name": name.strip(), "stops": stops, "buttons": buttons, "between": between,
+                    "unsaid": unsaid.group(1) if unsaid else "rather not say", "unsure": sorted({p.partition(".")[0] + ".ns" for p in used}) + also})
     missing = {f"{code}.{p}" for code, L in ls.items() for p, _ in L["points"]} - seen
     if missing:
         raise SystemExit(f"sliders.md: on no slider: {', '.join(sorted(missing))}")
@@ -171,4 +175,7 @@ def search_data(cs: dict) -> dict:
 
 
 if __name__ == "__main__":
-    print(json.dumps(search_data(cards()), ensure_ascii=False))
+    # For tools/check_start.js: the search's data, and the points of every place a slider can stand at.
+    print(json.dumps({**search_data(cards()), "choices": [
+        [f"{s['name']}: {words}", points] for s in sliders(lenses())
+        for words, points in [*s["stops"], *s["between"], *s["buttons"], ("not sure", s["unsure"])]]}, ensure_ascii=False))

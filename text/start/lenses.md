@@ -154,7 +154,7 @@ State policy places a single trans or nonbinary adult in the shelter they choose
 
 ## docs: Sex or gender on documents
 
-Points: some = matches on some papers; no = doesn’t match, or X would fit
+Points: some = matches on some papers; no = doesn’t match me; want = would like an X; x = has an X
 
 A New York license, ID or birth certificate can show F, M or X. Federal papers follow a different rule. New passports show only M or F, for the sex at birth, and Social Security now changes the sex in its records only to match the sex at birth. A passport already issued, even with X, stays valid until it expires, is replaced, or is invalidated under federal rules. A replacement shows the sex at birth. Possible next steps are on the card “Changing a name or the sex on documents”.
 

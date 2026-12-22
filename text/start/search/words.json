@@ -348,7 +348,7 @@
   ["trans kid", "gender", "full"],
   ["gender marker", "docs", "no"],
   ["sex designation", "docs", "no"],
-  ["x on my license", "docs", "no"],
+  ["x on my license", "docs", "want"],
   ["no tengo papeles", "imm", "nopapers"],
   ["papeles", "imm", "nopapers"],
   ["migracion", "imm", "ns"],
