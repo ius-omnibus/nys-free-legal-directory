@@ -60,12 +60,18 @@ footer.site p{margin:.4rem 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:1rem 0}
 .card{border:2px solid var(--rule);border-radius:8px;padding:1rem}
 .card h2{border:0;margin:0 0 .4rem;padding:0;font-size:1.2rem}
-/* Home page: the six cards sit three by three on a wide screen, two by two on a middle one, then one by one. */
+/* Home page: urgent help goes across the top. Under it, Where Do I Start? and the finder side by side, then the three
+   books: a row of three on a wide screen, one under another on a middle one. On a phone, the cards go one by one. */
 main:has(>.cards.home){max-width:none}
 main:has(>.cards.home)>p,main:has(>.cards.home)>form{max-width:var(--max)}
 .cards.home{grid-template-columns:1fr}
 @media (min-width:34rem){.cards.home{grid-template-columns:1fr 1fr}}
-@media (min-width:62rem){.cards.home{grid-template-columns:repeat(3,1fr)}}
+.cards.home .urgent,.cards.home .books{grid-column:1/-1}
+.cards.home .books{display:grid;gap:1rem}
+@media (min-width:62rem){
+  .cards.home .books{grid-template-columns:repeat(3,1fr)}
+  .cards.home>.card.pic .art{aspect-ratio:2/1}
+}
 /* Home page: each card is one large link, with its cover drawing above its name. */
 .card.pic{position:relative;padding:0;overflow:hidden;display:flex;flex-direction:column}
 .card.pic .art{background:#fff;border-bottom:2px solid var(--rule);aspect-ratio:4/3;padding:.6rem;min-height:0;overflow:hidden}
@@ -73,15 +79,19 @@ main:has(>.cards.home)>p,main:has(>.cards.home)>form{max-width:var(--max)}
 .card.pic .words{padding:.8rem 1rem 1rem}
 .card.pic p{margin:0}
 .card.pic h2 a::after{content:"";position:absolute;inset:0}
+/* On a middle screen a book's drawing is beside its words. */
+@media (min-width:34rem) and (max-width:61.99rem){
+  .books .card.pic{flex-direction:row}
+  .books .card.pic .art{flex:0 0 34%;border-bottom:0;border-right:2px solid var(--rule);aspect-ratio:auto;max-height:12rem}
+  .books .card.pic .words{align-self:center}
+}
 .card.pic:hover{border-color:var(--accent)}
 .card.pic h2 a:focus-visible{outline:none}
 .card.pic:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 /* Home page: the short numbers, black on white in the dark colours too, like the drawings beside them. */
 .card.urgent{--ink:#111;--paper:#fff;--rule:#666;--accent:#0b3d91;background:var(--paper);color:var(--ink)}
-/* As tall as two rows of the cards beside it, wherever there is a card beside it. */
-@media (min-width:34rem){.cards.home .card.urgent{grid-row:span 2}}
-.card.urgent ul{list-style:none;margin:0;padding:0;font-size:.95rem}
-.card.urgent li{padding:.3rem 0;border-top:1px solid #ccc;line-height:1.4}
+.card.urgent ul{list-style:none;margin:0;padding:0;font-size:.95rem;columns:17rem 3;column-gap:2rem}
+.card.urgent li{break-inside:avoid;padding:.3rem 0;border-top:1px solid #ccc;line-height:1.4}
 .card.urgent p{font-size:.9rem;margin:.5rem 0 0;padding-top:.4rem;border-top:1px solid #ccc}
 .card.urgent .number{font-weight:700;white-space:nowrap}
 .grid-list{columns:14rem;column-gap:2rem;padding-left:1.2rem}
@@ -112,7 +122,7 @@ ol.results{list-style:none;padding:0}
 form.home-search{margin:1rem 0 1.5rem}
 form.home-search label{font-weight:700;display:block;margin-bottom:.25rem}
 form.home-search .row{display:flex;gap:.5rem;flex-wrap:wrap}
-form.home-search input{font:inherit;padding:.5rem;flex:1 1 16rem;max-width:30rem;border:2px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink)}
+form.home-search input{font:inherit;padding:.5rem;flex:1 1 16rem;min-width:0;max-width:30rem;border:2px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink)}
 main a{overflow-wrap:anywhere}
 .to-side{display:none;font-size:.92rem}
 @media (max-width:59.99rem){
