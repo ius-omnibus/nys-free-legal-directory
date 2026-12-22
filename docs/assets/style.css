@@ -79,7 +79,7 @@ main:has(>.cards.home)>p,main:has(>.cards.home)>form{max-width:var(--max)}
 /* Home page: the short numbers, black on white in the dark colours too, like the drawings beside them. */
 .card.urgent{--ink:#111;--paper:#fff;--rule:#666;--accent:#0b3d91;background:var(--paper);color:var(--ink)}
 /* As tall as two rows of the cards beside it, wherever there is a card beside it. */
-@media (min-width:44rem){.cards.home .card.urgent{grid-row:span 2}}
+@media (min-width:34rem){.cards.home .card.urgent{grid-row:span 2}}
 .card.urgent ul{list-style:none;margin:0;padding:0;font-size:.95rem}
 .card.urgent li{padding:.3rem 0;border-top:1px solid #ccc;line-height:1.4}
 .card.urgent p{font-size:.9rem;margin:.5rem 0 0;padding-top:.4rem;border-top:1px solid #ccc}
