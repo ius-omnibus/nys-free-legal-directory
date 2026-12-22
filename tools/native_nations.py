@@ -1,0 +1,292 @@
+"""Change Resources for Native Nations: its entries from a list, and its copy of a volume from the volume's text.
+
+    python3 tools/native_nations.py text/native-nations/2026-12-22.md     apply the list, then all of the below
+    python3 tools/native_nations.py                                       the copy, the edition date and page numbers
+
+The list is Markdown. Each change starts with a line "## action | ...":
+
+    ## add | page | heading | where        a new entry, written as in text/directory (tools/directory_entries.py)
+    ## see | page | heading | where        "See" lines, one to a line; several pages may be named, with commas
+    ## change | <reference number>         new text for the lines given; the other lines stay
+    ## words                               two lines: words now in the text, and the words to put there
+    ## first | heading                     a new first paragraph under a heading
+    ## next | words                        a new paragraph after the one that starts with those words
+
+page     a Nation, or For All Native Nations
+where    first, end, "after <reference number>", "before <words of a line>", or "new after <heading>" (the heading
+         is made there if the page doesn't have it)
+
+"p. {RES-0845}" gives an entry's page in this resource; "(Directory, p. 0)" is filled in from the Directory's
+Word file, which has to be finished first. The copy of "Native Nations and the Law" and its Notes is written
+again each time from text/concepts, so it always matches the volume. Applying a list twice does no harm.
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+import tempfile
+from pathlib import Path
+
+from lxml import etree
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import concepts_book as book  # noqa: E402
+from directory_entries import (ITALIC, NS, REPO, SRC, W, Doc, change, drop, entry, page_field, para,  # noqa: E402
+                               put_after, read_list, run, style, text, update_pages)
+from users_guide import DATE, replace  # noqa: E402
+
+FILE = REPO / "source" / "3 Resources for Native Nations" / "Resources for Native Nations.docx"
+ALL = "For All Native Nations"
+VOLUME = "Native Nations and the Law"
+COPY_FIRST_NUM = 3000  # list numbers of the copy, clear of the file's own
+
+
+def flat(e) -> str:
+    return text(e).replace("\u00a0", " ").strip()
+
+
+def page(doc: Doc, title: str) -> list:
+    out = doc.place(title)
+    if not out:
+        raise SystemExit(f"no page “{title}”")
+    return out
+
+
+def group(doc: Doc, title: str, heading: str) -> list:
+    """The paragraphs under a heading of a page, the heading included."""
+    out = []
+    for e in page(doc, title):
+        if e.tag != W + "p":
+            continue
+        if style(e).startswith("Heading"):
+            if out:
+                break
+            if flat(e) == heading:
+                out = [e]
+                level = style(e)
+        elif out:
+            out.append(e)
+    return out
+
+
+def mark(title: str) -> str:
+    return "NAT" if title == ALL else "n" + re.sub(r"\W", "", title)
+
+
+def make_heading(doc: Doc, title: str, heading: str, after: str) -> None:
+    prev = group(doc, title, after)
+    if not prev:
+        raise SystemExit(f"{title}: no heading “{after}”")
+    at = prev[-1]
+    while at.getnext() is not None and at.getnext().tag != W + "bookmarkStart":
+        at = at.getnext()
+    i, doc.next_id = doc.next_id, doc.next_id + 1
+    name = {"Public Safety": "nSafety", "Other Resources": "nOther"}[heading] + mark(title)
+    for x in (etree.fromstring(f'<w:bookmarkEnd {NS} w:id="{i}"/>'), para("Heading2", run(heading)),
+              etree.fromstring(f'<w:bookmarkStart {NS} w:id="{i}" w:name="{name}"/>')):
+        at.addnext(x)
+
+
+def place_for(doc: Doc, title: str, heading: str, where: str):
+    """The paragraph a new one goes after."""
+    if where.startswith("new after ") and not group(doc, title, heading):
+        make_heading(doc, title, heading, where[10:])
+    g = group(doc, title, heading)
+    if not g:
+        raise SystemExit(f"{title}: no heading “{heading}”")
+    if where == "first":
+        return g[0]
+    if where.startswith("after "):
+        ref = "e" + where[6:].replace("-", "")
+        at = next(e for e in g if any(b.get(W + "name").startswith(ref) for b in e.findall(W + "bookmarkStart")))
+        return at.getnext() if style(at) == "EntryTitle" else at
+    if where.startswith("before "):
+        return next(e for e in g if flat(e).startswith("See " + where[7:])).getprevious()
+    return [e for e in g if flat(e) and e.find(f"{W}pPr/{W}sectPr") is None][-1]
+
+
+def see_line(line: str, last: bool):
+    inner = run("See", ITALIC) + run(" ")
+    for i, part in enumerate(re.split(r"\{([A-Z]+-\d+)\}", line)):
+        inner += page_field("e" + part.replace("-", "") + "@") if i % 2 else run(part.replace("p. ", "p.\u00a0"))
+    return para("SeeLine" if last else "SeeLineKeep", inner)
+
+
+def without_pages(t: str) -> str:
+    return re.sub(r"p\. ?\S*", "p.", t.replace("\u00a0", " "))
+
+
+def apply(doc: Doc, path: Path) -> None:
+    raw = re.split(r"^## ", path.read_text(encoding="utf-8"), flags=re.M)[1:]
+    for block in raw:
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "one.md"
+            f.write_text("## " + block if block.startswith(("add", "change", "see")) else "", encoding="utf-8")
+            c = (read_list(f) or [None])[0]
+        head, _, body = block.partition("\n")
+        parts = [x.strip() for x in head.split("|")]
+        lines = [x for x in body.strip().split("\n") if x.strip()]
+        if parts[0] == "change":
+            copies = doc.find(parts[1])
+            if len(copies) != 1:
+                raise SystemExit(f"{parts[1]}: {len(copies)} copies")
+            change(copies[0], c)
+        elif parts[0] == "words":
+            old, new = lines
+            n = 0
+            for p in doc.body.iter(W + "p"):
+                whole = "".join(t.text or "" for t in p.iter(W + "t"))
+                n += new in whole or replace(p, old, new)
+            if n != 1:
+                raise SystemExit(f"{n} places have “{old[:60]}”")
+        elif parts[0] == "first":
+            h = next(e for e in doc.body.iter(W + "p") if style(e).startswith("Heading") and flat(e) == parts[1])
+            n = h.getnext()
+            if flat(n) != lines[0]:
+                n.find(f"{W}pPr/{W}pStyle").set(W + "val", "BodyText")
+                h.addnext(para("FirstParagraph", run(lines[0])))
+        elif parts[0] == "next":
+            p = next(e for e in doc.body.iter(W + "p") if flat(e).startswith(parts[1]))
+            if flat(p.getnext()) != lines[0]:
+                put_after(p, [para("BodyText", run(lines[0]))])
+        elif parts[0] == "add":
+            title, heading, where = c["places"][0], c["section"], c["where"]
+            for g in doc.find(c["ref"]):
+                for e in g:
+                    drop(e)
+            at = place_for(doc, title, heading, where)
+            put_after(at, entry(doc, c, mark(title), None))
+        elif parts[0] == "see":
+            for title in c["places"]:
+                have = {without_pages("See " + re.sub(r"\{\S+\}", "0", x)) for x in lines}
+                for e in group(doc, title, c["section"]):
+                    if style(e).startswith("SeeLine") and without_pages(text(e)) in have:
+                        drop(e)
+                at = place_for(doc, title, c["section"], c["where"])
+                nxt = at.getnext()
+                more = nxt is not None and nxt.tag == W + "p" and style(nxt).startswith("SeeLine")
+                put_after(at, [see_line(x, i == len(lines) - 1 and not more) for i, x in enumerate(lines)])
+        else:
+            raise SystemExit(f"an action this tool doesn't know: {parts[0]}")
+        print(head)
+    # A page number's bookmark ends in the name of the page the entry is on.
+    names = {b.get(W + "name") for b in doc.root.iter(W + "bookmarkStart")}
+    for i in doc.root.iter(W + "instrText"):
+        m = re.search(r"(e[A-Z]+\d+)@", i.text or "")
+        if m:
+            full = [n for n in names if re.fullmatch(m[1] + r"(NAT|n[A-Z]\w+)", n)]
+            if len(full) != 1:
+                raise SystemExit(f"{m[1]}: no entry to point to")
+            i.text = i.text.replace(m[0], full[0])
+
+
+def reprint(doc: Doc) -> None:
+    """The copy of the volume and its Notes, from the text of the volume."""
+    c = book.Concepts()
+    v = next(v for v in c.volumes if v["name"] == VOLUME)
+    w = book.Word()
+    w.marks = doc.next_id + 1000
+    blocks = book.read_md("\n".join(c.guide_md(g, 3) for g in v["books"]))
+    book.numbered_guides(w, blocks, 3, True)
+    guides, w.out = w.out, []
+    book.note_heads(w, book.read_md("\n".join(c.notes_md(g, 3) for g in v["books"] if g.notes)), 3)
+    notes = w.out
+    if w.links:
+        raise SystemExit("the copy has links the file can't carry")
+
+    def put(start: str, keep: int, new: list[str]) -> None:
+        """Replace what follows the first `keep` paragraphs after a bookmark, up to where the bookmark ends."""
+        s = next(e for e in doc.body if e.tag == W + "bookmarkStart" and e.get(W + "name") == start)
+        end = next(e for e in doc.body if e.tag == W + "bookmarkEnd" and e.get(W + "id") == s.get(W + "id"))
+        at, seen = s, 0
+        while seen < keep:
+            at = at.getnext()
+            seen += at.tag == W + "p"
+        while at.getnext() is not end:
+            doc.body.remove(at.getnext())
+        joined = etree.fromstring(f"<w:body {NS} xmlns:r='http://schemas.openxmlformats.org/officeDocument/2006/"
+                                  f"relationships'>{''.join(new)}</w:body>")
+        for x in reversed(list(joined)):
+            at.addnext(x)
+
+    put("rnnNNL", 2, guides)
+    put("rntTop", 3, notes)
+    abbreviations = next(e for e in doc.body if e.tag == W + "p" and flat(e).startswith("Abbreviations: "))
+    abbreviations.getparent().replace(abbreviations, para("BodyText", run(
+        book.ABBREVIATIONS.read_text(encoding="utf-8").strip().replace("*", ""))))
+    # List numbers: the copy's bullets, and one list for each numbered list.
+    shift = {str(i): COPY_FIRST_NUM + k for k, (i, _) in enumerate(w.nums)}
+    e = next(e for e in doc.body if e.tag == W + "bookmarkStart" and e.get(W + "name") == "rnnNNL")
+    while e is not None:
+        for n in e.iter(W + "numId"):
+            if n.get(W + "val") in shift:
+                n.set(W + "val", str(shift[n.get(W + "val")]))
+        e = e.getnext()
+    num = doc.z["word/numbering.xml"].decode("utf-8")
+    num = re.sub(r'<w:num w:numId="3\d{3}">.*?</w:num>', "", num, flags=re.S)
+    extra = "".join(
+        f'<w:num w:numId="{COPY_FIRST_NUM + k}"><w:abstractNumId w:val="{a}"/>'
+        + ('<w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride>' if a == book.DECIMAL else "")
+        + "</w:num>" for k, (_, a) in enumerate(w.nums))
+    doc.z["word/numbering.xml"] = num.replace("</w:numbering>", extra + "</w:numbering>").encode("utf-8")
+
+
+def directory_pages(doc: Doc) -> None:
+    """The page numbers that point into the Directory."""
+    d = Doc(SRC / "Directory.docx")
+    with tempfile.TemporaryDirectory() as t:
+        pages = book.mark_pages(book.to_pdf(SRC / "Directory.docx", Path(t), marks=True))
+    where, area, before = {}, None, None
+    for e in d.body:
+        if e.tag == W + "bookmarkStart":
+            before = e.get(W + "name")
+        elif e.tag == W + "p":
+            if style(e) == "Heading1":
+                area = flat(e)
+                where.setdefault((area, ""), pages.get(before))
+            for b in e.findall(W + "bookmarkStart"):
+                if b.get(W + "name") in pages and style(e).startswith("Entry"):
+                    where.setdefault((area, flat(e).split("\n")[0]), pages[b.get(W + "name")])
+
+    def page_of(area: str, name: str = "") -> int:
+        hits = [p for (a, n), p in where.items() if a == area and (n.startswith(name) if name else n == "")]
+        if not hits or hits[0] is None:
+            raise SystemExit(f"the Directory has no “{name}” under “{area}”")
+        return hits[0]
+
+    for e in doc.body.iter(W + "p"):
+        whole = "".join(t.text or "" for t in e.iter(W + "t")).replace("\u00a0", " ")
+        if style(e).startswith("SeeLine") and "Directory, p. " in whole:
+            m = re.match(r"See (.+), (.+?),? \(?Directory, p\. (\d+)", flat(e))
+            name = re.sub(r" \((?:Canton office|Legal Line).*$", "", m[1])
+            old, new = f"Directory, p.\u00a0{m[3]}", f"Directory, p.\u00a0{page_of(m[2], name)}"
+            if not replace(e, old, new):
+                raise SystemExit(f"could not set the page in: {flat(e)}")
+        elif whole.startswith("In the Directory, also see:"):
+            for name, n in re.findall(r"([A-Z][\w. ]+?)(?:, p\.| \(p\.) (\d+)", whole):
+                name = name.removeprefix("New York State (")
+                old = f"p.\u00a0{n}"
+                spot = next(s for s in (f"{name}, {old}", f"{name} ({old}", f"{name.replace('St. ', 'St.\u00a0')} ({old}")
+                            if s in "".join(t.text or "" for t in e.iter(W + "t")))
+                replace(e, spot, spot[:-len(n)] + str(page_of(name)))
+
+
+def main(args: list[str]) -> None:
+    doc = Doc(FILE)
+    if args:
+        apply(doc, Path(args[0]))
+    reprint(doc)
+    edition = json.loads((REPO / "text/edition.json").read_text())["edition"]
+    for p in doc.body.iter(W + "p"):
+        m = re.search(rf"(Edition |edition )({DATE})", "".join(t.text or "" for t in p.iter(W + "t")))
+        if m and m[2] != edition:
+            replace(p, m[0], m[1] + edition)
+    directory_pages(doc)
+    doc.save()
+    if update_pages(FILE):
+        raise SystemExit("page numbers did not settle")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

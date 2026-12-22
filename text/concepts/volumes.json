@@ -1,0 +1,380 @@
+[
+ {
+  "name": "Law, Courts and Cases",
+  "dir": "law-courts-and-cases",
+  "guides": [
+   "an-introduction-to-courts-in-new-york",
+   "how-laws-are-made-in-new-york",
+   "getting-help-from-a-free-legal-program",
+   "who-qualifies-for-free-legal-help",
+   "when-a-free-legal-program-says-no",
+   "if-you-get-court-papers",
+   "reading-a-court-paper",
+   "counting-the-days-to-a-deadline",
+   "representing-yourself-in-court",
+   "court-fees-and-fee-waivers",
+   "what-a-case-costs-besides-the-filing-fee",
+   "undoing-a-default-judgment",
+   "small-claims-court",
+   "town-and-village-courts",
+   "alternative-dispute-resolution",
+   "interpreters-and-access-in-court",
+   "virtual-appearances",
+   "going-to-court-from-far-away",
+   "courtroom-decorum",
+   "being-a-witness-or-getting-a-subpoena",
+   "appealing-a-court-decision",
+   "article-78-challenging-a-government-decision",
+   "other-relevant-guides"
+  ]
+ },
+ {
+  "name": "Criminal Cases",
+  "dir": "criminal-cases",
+  "guides": [
+   "if-you-are-stopped-searched-or-arrested",
+   "a-free-lawyer-in-a-criminal-case",
+   "bail-and-release",
+   "when-a-family-member-or-friend-is-arrested",
+   "working-with-an-assigned-lawyer",
+   "rights-in-jail-and-prison",
+   "how-a-criminal-case-moves",
+   "shorter-sentences-for-survivors-of-domestic-violence",
+   "facing-an-order-of-protection",
+   "not-a-citizen-and-charged-with-a-crime",
+   "disability-and-mental-health-in-a-criminal-case",
+   "alternatives-to-jail-and-treatment-courts",
+   "missed-court-dates",
+   "keeping-life-steady-while-a-case-is-open",
+   "traffic-tickets",
+   "a-suspended-drivers-license",
+   "sealing-a-record",
+   "getting-property-back-after-an-arrest",
+   "other-relevant-guides"
+  ]
+ },
+ {
+  "name": "Rights and the Law after Conviction",
+  "dir": "rights-and-the-law-after-conviction",
+  "guides": [
+   "first-steps-after-release",
+   "probation-and-parole",
+   "money-owed-after-a-conviction",
+   "getting-and-correcting-a-criminal-record",
+   "certificates-of-relief-and-good-conduct",
+   "jobs-licenses-and-housing-after-a-conviction",
+   "civic-rights-after-a-conviction",
+   "parents-in-jail-or-prison",
+   "sex-offense-registration",
+   "veterans-in-criminal-cases-and-after-prison",
+   "other-relevant-guides"
+  ]
+ },
+ {
+  "name": "Harmed by Crimes and Torts",
+  "dir": "harmed-by-crimes-and-torts",
+  "guides": [
+   "crimes-and-torts-two-kinds-of-wrongs",
+   "crime-victims",
+   "online-harassment-and-intimate-images",
+   "safety-planning",
+   "keeping-an-address-private",
+   "stalking",
+   "phone-and-online-safety",
+   "sexual-assault-survivors-rights",
+   "when-a-child-is-being-abused",
+   "when-someone-is-missing",
+   "police-misconduct",
+   "car-accidents-and-no-fault-insurance",
+   "personal-injury-basics",
+   "other-relevant-guides"
+  ]
+ },
+ {
+  "name": "Youth and the Law",
+  "dir": "youth-and-the-law",
+  "guides": [
+   "runaway-and-homeless-youth",
+   "juvenile-delinquency-and-raise-the-age",
+   "foster-care-and-aging-out-your-rights",
+   "pins-cases-persons-in-need-of-supervision",
+   "school-rights-special-education-and-discipline",
+   "working-under-18",
+   "when-someone-at-home-is-hurting-a-young-person",
+   "dating-abuse-and-orders-of-protection-for-teens",
+   "health-care-without-a-parent",
+   "school-without-a-stable-home",
+   "police-searches-and-phones-at-school",
+   "sexual-and-gender-based-harassment-at-school-and-college",
+   "other-relevant-guides"
+  ]
+ },
+ {
+  "name": "Family Law",
+  "dir": "family-law",
+  "guides": [
+   "a-free-lawyer-in-family-court",
+   "orders-of-protection",
+   "if-child-protective-services-investigates-you",
+   "child-support",
+   "custody-and-visitation",
+   "when-a-parent-or-relative-takes-a-child",
+   "paternity-and-parentage",
+   "spousal-support-maintenance",
+   "guardianship-of-a-child",
+   "raising-a-relatives-child-all-the-options",
+   "forming-families-adoption-fertility-and-surrogacy",
+   "uncontested-divorce",
+   "contested-divorce-and-dividing-property",
+   "going-to-family-court-with-children-and-a-job",
+   "early-intervention-for-young-children",
+   "other-relevant-guides"
+  ]
+ },
+ {
+  "name": "Housing",
+  "dir": "housing",
+  "guides": [
+   "only-a-court-can-evict-you",
+   "repairs-and-heat",
+   "security-deposits",
+   "ending-a-lease-early",
+   "rent-regulated-apartments",
+   "public-housing",
+   "losing-a-section-8-voucher",
+   "discrimination-in-housing",
+   "utility-shutoffs",
+   "homeless-shelters-and-the-right-to-shelter",
+   "being-unhoused-tickets-and-belongings-after-sweeps",
+   "shelter-outside-new-york-city",
+   "equal-treatment-in-shelters",
+   "manufactured-homes",
+   "buying-a-first-home",
+   "mortgage-foreclosure",
+   "property-tax-foreclosure",
+   "co-ops-and-community-land-trusts",
+   "owning-housing-together",
+   "land-and-boundary-disputes",
+   "other-relevant-guides"
+  ]
+ },
+ {
+  "name": "Contracts",
+  "dir": "contracts",
+  "guides": [
+   "how-to-read-a-contract",
+   "common-contract-clauses",
+   "contract-terms-a-court-will-not-enforce",
+   "cancelling-a-contract-protections-and-examples",
+   "lease-clauses",
+   "how-lawyers-charge-fees-and-fee-agreements"
+  ]
+ },
+ {
+  "name": "Money, Debt and Benefits",
+  "dir": "money-debt-and-benefits",
+  "guides": [
+   "being-sued-for-a-debt",
+   "frozen-bank-accounts",
+   "bank-accounts-and-banking-rights",
+   "wages-and-old-debts",
+   "bankruptcy-basics",
+   "credit-reports-and-credit-repair",
+   "student-loans",
+   "payday-loans-and-high-cost-lending",
+   "car-purchases-repossession-and-the-lemon-laws",
+   "tax-problems-and-tax-help",
+   "tax-credits-and-free-tax-filing",
+   "savings-accounts-with-tax-benefits",
+   "checking-a-financial-professional",
+   "life-insurance-and-annuities",
+   "applying-for-public-assistance-snap-and-medicaid",
+   "benefits-fair-hearings",
+   "id-records-and-mail-on-little-money",
+   "other-relevant-guides"
+  ]
+ },
+ {
+  "name": "Work and Employment",
+  "dir": "work-and-employment",
+  "guides": [
+   "unpaid-wages",
+   "paid-leave-and-time-off-work",
+   "pregnant-and-new-parents-at-work",
+   "retaliation-and-whistleblowers",
+   "domestic-workers-rights",
+   "farmworker-rights",
+   "fired-or-laid-off",
+   "discrimination-at-work",
+   "unemployment-insurance",
+   "workers-compensation",
+   "other-relevant-guides"
+  ]
+ },
+ {
+  "name": "Health",
+  "dir": "health",
+  "guides": [
+   "medical-bills-and-medical-debt",
+   "health-insurance-and-medicaid-coverage",
+   "medicare-appeals-and-help-paying",
+   "patients-rights",
+   "reproductive-health-care-abortion-and-contraception",
+   "hiv-and-your-rights",
+   "home-care-and-nursing-homes",
+   "other-relevant-guides"
+  ]
+ },
+ {
+  "name": "Scams and Financial Abuse",
+  "dir": "scams-and-financial-abuse",
+  "guides": [
+   "fraud-scams-and-identity-theft",
+   "investment-fraud",
+   "social-security-fraud-and-scams",
+   "financial-exploitation-of-adults",
+   "ransomware"
+  ]
+ },
+ {
+  "name": "Wills, Estates and Elder Law",
+  "dir": "wills-estates-and-elder-law",
+  "guides": [
+   "wills-health-care-proxies-and-powers-of-attorney",
+   "planning-for-children-in-a-will",
+   "trusts-the-basics",
+   "passing-property-without-probate",
+   "polyamorous-families-estates-and-planning",
+   "guardianship-of-an-adult-article-81",
+   "acting-for-someone-in-their-care",
+   "family-caregivers-rights",
+   "planning-ahead-for-a-family-member-with-a-disability",
+   "exploitation-and-abuse-of-older-adults",
+   "social-security-letters-retirement-survivors-and-overpayments",
+   "tax-breaks-and-bill-help-for-older-adults",
+   "deed-theft-and-reverse-mortgages",
+   "assisted-living-and-adult-homes",
+   "funerals-and-disposition-of-remains",
+   "probate-and-administration",
+   "settling-a-small-estate",
+   "when-someone-dies-owing-money",
+   "medicaid-estate-recovery",
+   "the-surviving-spouse-and-the-home",
+   "other-relevant-guides"
+  ]
+ },
+ {
+  "name": "Discrimination, Hate and Civil Rights",
+  "dir": "discrimination-hate-and-civil-rights",
+  "guides": [
+   "discrimination-in-stores-restaurants-and-public-places",
+   "hate-and-bias-incidents-including-those-that-are-not-crimes",
+   "religious-accommodation",
+   "when-the-government-takes-property-forfeiture-eminent-domain-and-licenses",
+   "other-relevant-guides"
+  ]
+ },
+ {
+  "name": "Disability",
+  "dir": "disability",
+  "guides": [
+   "disability-rights",
+   "asking-for-accommodations-and-communication-access",
+   "reaching-911-by-text-relay-or-interpreter",
+   "services-for-people-with-disabilities",
+   "living-at-home-with-support",
+   "paratransit-denials",
+   "ssi-and-ssdi",
+   "working-with-a-disability-and-keeping-benefits",
+   "supported-decision-making",
+   "a-child-with-a-disability-turns-18",
+   "voting-with-a-disability",
+   "parents-with-disabilities-in-family-cases",
+   "getting-help-with-mental-health",
+   "kendras-law-assisted-outpatient-treatment",
+   "planning-ahead-for-a-mental-health-crisis",
+   "a-formal-mental-health-disability-determination",
+   "other-relevant-guides"
+  ]
+ },
+ {
+  "name": "Veterans and Service Members",
+  "dir": "veterans-and-service-members",
+  "guides": [
+   "discharge-upgrades-and-military-records",
+   "emergency-suicide-care-for-veterans",
+   "new-york-veterans-benefits",
+   "va-claims-and-appeals",
+   "veterans-protecting-va-benefits-and-money",
+   "housing-help-for-veterans",
+   "rights-while-serving-debts-housing-and-jobs",
+   "survivors-and-families-of-veterans"
+  ]
+ },
+ {
+  "name": "Immigration",
+  "dir": "immigration",
+  "guides": [
+   "immigration-agencies",
+   "immigration-agents-at-your-door",
+   "if-someone-is-detained-by-immigration",
+   "new-york-law-on-immigration-enforcement",
+   "calling-for-help-police-hospitals-and-immigration-status",
+   "beware-of-notarios",
+   "moving-tell-uscis-and-the-court",
+   "asylum-tps-and-work-permits",
+   "humanitarian-relief-u-visas-t-visas-vawa-sijs",
+   "green-cards-and-citizenship",
+   "immigrants-access-to-benefits-and-services",
+   "other-relevant-guides"
+  ]
+ },
+ {
+  "name": "Native Nations and the Law",
+  "dir": "native-nations-and-the-law",
+  "guides": [
+   "native-nations-sovereignty-in-u-s-law",
+   "whose-law-applies-in-native-jurisdictions",
+   "missing-native-people-and-violence",
+   "membership-recognition-and-proof",
+   "living-away-from-nation-lands",
+   "recognition-by-other-governments",
+   "treaties-and-land-rights-in-new-york",
+   "wills-and-inheritance-on-nation-land",
+   "native-nations-across-borders",
+   "religious-and-cultural-practice",
+   "protecting-cultural-heritage-through-intellectual-property",
+   "other-relevant-guides"
+  ]
+ },
+ {
+  "name": "LGBTQ+ People and the Law",
+  "dir": "lgbtq-people-and-the-law",
+  "guides": [
+   "lgbtq-discrimination-protections",
+   "marriage-parentage-and-lgbtq-families",
+   "gender-affirming-care",
+   "changing-your-sex-designation",
+   "conversion-practices",
+   "intersex-people-and-the-law",
+   "other-relevant-guides"
+  ]
+ },
+ {
+  "name": "Other Legal Matters",
+  "dir": "other-legal-matters",
+  "guides": [
+   "changing-your-name",
+   "name-change-checklist",
+   "starting-a-small-business-or-nonprofit",
+   "intellectual-property",
+   "retirement-accounts-and-unclaimed-funds",
+   "firearm-licenses-in-new-york",
+   "protest-and-free-speech",
+   "making-your-voice-heard",
+   "language-access",
+   "sex-work-and-the-law",
+   "other-relevant-guides"
+  ]
+ }
+]

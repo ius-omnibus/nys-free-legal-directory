@@ -107,7 +107,7 @@
       e.preventDefault();
       var pick = active >= 0 ? options[active] : (placeIn.value.trim() && options.length ? options[0] : null);
       if(pick) choosePlace(D.places[+pick.getAttribute('data-i')]);
-    } else if(e.key === 'Escape'){ setActive(-1); }
+    } else if(e.key === 'Escape' && active >= 0){ e.preventDefault(); setActive(-1); } /* with nothing chosen in the list, Esc is Quick exit */
   });
   list.addEventListener('mousedown', function(e){ e.preventDefault(); });
   list.addEventListener('click', function(e){
@@ -275,8 +275,8 @@
   function query(){
     var q = new URLSearchParams();
     state.places.forEach(function(p){ q.append('place', p.name); q.append('pk', p.kind); q.append('pc', p.county); });
-    if(state.probs.length) q.set('p', state.probs.join(','));
-    if(state.topics.length) q.set('t', state.topics.join(','));
+    if(state.probs.length) q.set('p', state.probs.map(function(i){ return D.problems[i].key; }).join(','));
+    if(state.topics.length) q.set('t', state.topics.map(function(i){ return D.topics[i].key; }).join(','));
     var left = Object.keys(state.noGuides).map(stem);
     if(left.length) q.set('x', left.join(','));
     var off = D.kinds.filter(function(k){ return !state.kinds[k.digit]; });
@@ -296,7 +296,7 @@
     var place = counties.length > 0;
     var probs = state.probs.map(function(i){ return D.problems[i]; });
     var q = query(), qs = q.toString();
-    history.replaceState(null, '', location.pathname + (qs ? '#' + qs : ''));
+    STATE.set(qs);
     var nats = state.nations.map(function(i){ return NATIONS[i]; });
     /* wholes: the pages from Resources for Native Nations in the result, each whole. */
     var wholes = (nats.length || (state.all && allBox)) ? nats.concat([D.allNations]) : [], nation = wholes.length > 0;
@@ -356,6 +356,7 @@
       if(guides.length){ l1.appendChild(link('booklet.html#' + u2.toString(), pages ? 'Full printable booklet (with guides)' : 'Full printable booklet (guides only)')); printable.appendChild(l1); }
       if(pages){ l2.appendChild(link('booklet.html#' + u1.toString(), !guides.length ? 'Full printable booklet' : nation ? 'Full printable booklet (without guides)' : 'Full printable booklet (directory only)')); printable.appendChild(l2); }
     } else out.removeChild(printable);
+    out.appendChild(STATE.copier(function(){ return query().toString(); }, 'these choices'));
     say(resultStatus, 'Results updated: ' + count(pages, 'booklet page', 'booklet pages') + ' and ' + count(guides.length, 'guide.', 'guides.'), 900);
     if(!place) out.appendChild(el('p', {}, nation ? 'With a county chosen as well, that county’s page joins the booklet.' : 'With a place chosen as well, the booklet starts with that county’s page.'));
     if(!probs.length) out.appendChild(el('p', {}, place ? 'With a problem chosen as well, the booklet is cut down to the sections for that problem and lists its guides.' : 'With a problem chosen as well, the booklet adds the Statewide and National sections for that problem and lists its guides.'));
@@ -395,21 +396,17 @@
     counties.forEach(function(name){ var pw = el('p'); pw.appendChild(link(D.counties[name].href, 'The whole ' + name + ' page')); out.appendChild(pw); });
   }
 
-  /* ---- start, with any choices carried in the address ---- */
+  /* ---- start, with any choices handed over by another page or a copied link ---- */
   (function(){
-    var q = new URLSearchParams(location.hash.length > 1 ? location.hash.slice(1) : location.search), pks = q.getAll('pk'), pcs = q.getAll('pc');
+    var q = new URLSearchParams(STATE.get()), pks = q.getAll('pk'), pcs = q.getAll('pc');
     q.getAll('place').forEach(function(name, k){
       var n = norm(name), pk = pks[k], pc = pcs[k], hit = null;
       D.places.forEach(function(p){ if(!hit && norm(p.name) === n && (!pk || p.kind === pk) && (!pc || p.county === pc)) hit = p; });
       if(!hit) D.places.forEach(function(p){ if(!hit && (norm(p.name) === n || norm(p.name).indexOf(n + ' (') === 0 || norm(p.name + ' (' + p.county + ')') === n)) hit = p; });
       if(hit) choosePlace(hit, true); else placeIn.value = name;
     });
-    (q.get('p') || q.get('issue') || '').split(',').forEach(function(x){
-      if(/^\d+$/.test(x) && D.problems[+x] && state.probs.indexOf(+x) < 0) state.probs.push(+x);
-    });
-    (q.get('t') || '').split(',').forEach(function(x){
-      if(/^\d+$/.test(x) && D.topics[+x] && state.topics.indexOf(+x) < 0) state.topics.push(+x);
-    });
+    state.probs = STATE.rows(q.get('p') || q.get('issue'), D.problems, D.old.p);
+    state.topics = STATE.rows(q.get('t'), D.topics, D.old.t);
     var byStem = {};
     state.probs.forEach(function(i){ D.problems[i].guides.forEach(function(g){ byStem[stem(g.href)] = g.href; }); });
     (q.get('x') || '').split(',').forEach(function(x){ if(byStem[x]) state.noGuides[byStem[x]] = true; });

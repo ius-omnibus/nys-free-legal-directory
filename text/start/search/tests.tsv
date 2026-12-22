@@ -1,0 +1,315 @@
+phrase	first card	also shown
+someone is hurting me	g-hurt	
+I got jumped	g-hurt	
+he has a gun	g-hurt	
+my neighbor threatened to kill me	g-hurt	
+I was stabbed	g-hurt	
+im scared for my life	g-hurt	
+i got robbed and beaten up	g-hurt	
+need an ambulance	g-hurt	
+someone is in danger	g-hurt	
+bleding badly	g-hurt	
+I'm undocumented and someone is threatening to kill me	1a	g-hurt
+I have no papers and I got beaten up	1a	g-hurt
+I'm deaf and someone is hurting me	1b	g-hurt
+hard of hearing, I was attacked on the street	1b	
+I use a wheelchair and someone hurt me	1c	g-hurt
+I'm autistic and someone threatened me	1c	
+I have bipolar and I'm in danger	1d	
+schizophrenia, someone is hurting me	1d	
+I'm on parole and someone is threatening me	1e	g-hurt
+I have a felony record, I was stabbed	1e	
+I don't speak english and someone hurt me	1f	g-hurt
+no english, someone has a knife	1f	
+undocumented and on probation and somebody shot at me	d18	1a,1e
+I want to kill myself	g-crisis	
+thinking about suicide	g-crisis	
+suicidal	g-crisis	
+I want to die	g-crisis	
+i cant go on	g-crisis	
+my brother is hearing voices and scaring us	g-crisis	
+my son took an overdose	g-crisis	
+self harm	g-crisis	
+sucidal thoughts	g-crisis	
+I'm undocumented and I want to end my life	2a	g-crisis
+I'm trans and suicidal	2b	g-crisis
+gay and thinking about suicide	2b	
+I'm Native and I want to die	2c	g-crisis
+Mohawk, thinking of killing myself	2c	
+I live on the reservation and I'm suicidal	2c	
+I'm 15 and I want to kill myself	2d	g-crisis
+teenager thinking about suicide	2d	
+I'm a veteran and I want to die	2e	g-crisis
+active duty soldier suicidal	2e	
+I have PTSD and I want to end my life	2f	
+bipolar and suicidal	2f	
+I'm deaf and suicidal	2g	
+ASL user thinking about suicide	2g	
+only spanish, quiero morir suicide	2h	
+I'm 17 and gay and I want to kill myself	d16	2b,2d
+my husband hits me	g-abuse	
+my boyfriend beats me	g-abuse	
+domestic violence	g-abuse	
+my ex threatens me	g-abuse	
+abusive relationship	g-abuse	
+my wife hits me	g-abuse	
+my partner choked me	g-abuse	
+I'm afraid of my partner	g-abuse	
+domestic violance	g-abuse	
+my girlfriend is abusive and hits me	g-abuse	
+my husband hits me and I'm undocumented	03-01	g-abuse
+my husband abuses me and I have a green card	03-01	
+my boyfriend hits me, I'm a lesbian	03-02	
+abusive partner, I'm gay	03-02	
+I'm Native and my husband beats me	03-03	g-abuse
+Seneca woman, my partner choked me	03-03	
+my aide abuses me and I'm disabled	03-04	
+disabled and my partner hits me	03-04	
+I'm deaf and my husband hits me	03-05	
+I'm 14 and my boyfriend hits me	03-06	
+teen dating violence my boyfriend hits me	03-06	
+I'm 70 and my son hits me	03-07	
+I'm pregnant and my boyfriend hits me	03-08	g-abuse
+my partner beats me, I'm expecting	03-08	
+I'm on probation and my girlfriend hits me	03-09	
+rural area, my husband threatens to kill me	03-10	
+I live in a small town and my husband hits me	03-10	
+don't speak english my husband hits me	03-11	
+undocumented and gay, my boyfriend beats me	X-01	03-01,03-02
+I'm two-spirit and my partner hits me	X-02	
+I'm 80 and disabled and my son hits me	X-03	
+deaf and don't speak english, my husband hits me	X-04	
+I was raped	g-sexassault	
+sexual assault	g-sexassault	
+someone groped me	g-sexassault	
+I think I was drugged and raped	g-sexassault	
+where can I get a rape kit	g-sexassault	
+I was sexualy assaulted	g-sexassault	
+I'm undocumented and I was raped	04-01	g-sexassault
+trans woman sexually assaulted	04-02	
+I'm Native and I was raped	04-03	
+I'm 15 and I was raped	04-04	
+raped on campus	04-05	
+college student sexually assaulted	04-05	
+I'm a sex worker and I was raped	04-06	
+two spirit and raped	X-02	
+a child is being hurt	g-child	
+report child abuse	g-child	
+my dad hits me	g-child	
+my mom hits me with a belt	g-child	
+child abuse	g-child	
+child neglect next door	g-child	
+my stepdad hurts me	g-child	
+I'm 12 and my mom hits me	05-01	g-child
+undocumented and my kid's father abuses our child	05-02	
+nowhere to sleep tonight	g-sleep	
+I'm homeless	g-sleep	
+I need a shelter	g-sleep	
+sleeping in my car	g-sleep	
+got kicked out	g-sleep	
+I'm 17 and got kicked out	d01	g-sleep
+teen homeless	d01	
+gay and homeless	d02	
+trans and nowhere to sleep	d02	
+undocumented and homeless	d03	
+just got out of prison and homeless	d04	
+I'm on parole and have nowhere to sleep	d04	
+wheelchair user, homeless tonight	d05	
+bipolar and homeless	d05	
+homeless in a rural area	d06	
+I'm 16, gay, and my parents kicked me out	d15	d01,d02
+I'm 15 undocumented and homeless	d17	
+elder abuse	g-olderharm	
+my grandmother's caregiver is stealing her money	g-olderharm	
+nursing home abuse	g-olderharm	
+someone is taking my mother's money	g-olderharm	
+financial exploitation of my dad	g-olderharm	
+adult protective services	g-olderharm	
+my abuela's caregiver hits her	03-07	g-olderharm
+my 85 year old father is disabled and his aide hits him	X-03	
+they took my passport and won't let me leave	g-forced	
+my boss keeps my ID and I can't leave	g-forced	
+human trafficking	g-forced	
+I'm being trafficked	g-forced	
+my pimp won't let me leave	g-forced	
+forced to work for no pay	g-forced	
+undocumented, my boss took my passport	09-01	
+I'm 16 and being forced to work	09-02	
+undocumented and forced into sex work	X-05	
+hate crime	g-attacked	
+someone called me a slur and attacked me	g-attacked	
+a man yelled go back to your country and hit me	d10	g-attacked
+swastika on my door	d11	g-attacked
+I was attacked because I'm gay	d08	g-attacked
+homophobic attack	d08	
+attacked because I'm Native	d09	
+hate crime against me as an immigrant	d10	
+someone pulled off my hijab and hit me	d11	
+antisemitic attack	d11	
+my mosque was attacked	d11	
+my daughter is missing	g-missing	
+missing person	g-missing	
+my son hasn't come home in three days	g-missing	
+can't find my mother, she has dementia	g-missing	
+my sister is missing, she's Native	d13	g-missing
+MMIW my cousin disappeared	d13	
+my 15 year old is missing	d14	
+I got served with court papers	g-courtpapers	
+summons	g-courtpapers	
+I'm being sued	g-courtpapers	
+I have court next week	g-courtpapers	
+what is an order to show cause	g-courtpapers	
+subpena	g-courtpapers	
+my landlord is evicting me	g-landlord	
+eviction notice	g-landlord	
+behind on rent	g-landlord	
+the landlord changed the locks	g-landlord	
+housing court	g-landlord	
+no heat in my apartment	g-landlord	
+evicion	g-landlord	
+my SNAP was cut	g-benefits	
+medicaid stopped	g-benefits	
+food stamps denied	g-benefits	
+fair hearing	g-benefits	
+lost my benefits	g-benefits	
+public assistance case closed	g-benefits	
+debt collector is suing me	g-debt	g-courtpapers
+my bank account is frozen	g-debt	
+wage garnishment	g-debt	
+credit card lawsuit	g-debt	
+default judgment	g-debt	
+order of protection against me	g-oop	
+I was served with an order of protection	g-oop	
+restraining order against me	g-oop	
+my son was arrested	g-arrested	
+my husband is in jail	g-arrested	
+how do I post bail	g-arrested	
+where is he being held	g-arrested	
+arraignment tomorrow	g-charged	
+ICE at my door	g-immagents	
+my husband was detained by ICE	g-immagents	
+immigration raid at work	g-immagents	
+la migra took my father	g-immagents	
+I missed my court date	g-missedcourt	
+there's a warrant out for me	g-missedcourt	
+bench warrant	g-missedcourt	
+forgot my court date	g-missedcourt	
+just got out of prison	g-released	
+released from jail need an id	g-released	
+reentry help	g-released	
+power of attorney for my mother	g-will	g-relative
+my mother has dementia and can't pay her bills	g-relative	
+health care proxy	g-will	
+guardianship of my father	g-relative	
+raising my grandchild	g-kin	
+I'm raising my sister's kids	g-kin	
+kinship care	g-kin	
+reverse mortgage	g-older	
+property tax exemption for seniors	g-older	
+someone stole my house deed	g-older	
+on a fixed income and can't pay bills	g-older	
+I need a lawyer	g-unsure	
+help	g-unsure	
+I don't know what to do	g-unsure	
+legal advice	g-unsure	
+can't afford a lawyer	g-nomoney	
+legal aid said no	g-nomoney	
+pro bono	g-nomoney	
+so many problems at once	g-multiple	
+everything is going wrong	g-multiple	
+I'm deaf	g-deaf	
+I can't talk on the phone	g-deaf	
+relay service	g-deaf	
+I need an interpreter	g-interpreter	
+habla espanol	g-interpreter	
+I need a translator	g-interpreter	
+I can't read this letter	g-reading	
+what does this paper mean	g-reading	
+I need large print	g-accommodation	
+wheelchair access at court	g-accommodation	
+reasonable accommodation	g-accommodation	
+my son needs help with a traffic ticket	g-unsure	
+ice on the landlord's steps and I slipped	g-injury	
+my partner and I want to write wills	g-will	
+Indian restaurant owner owes me wages	g-wages	
+my kid's school suspended him	g-unsure	
+ICE on my steps, I slipped and broke my arm	g-injury	
+I'm a vet and my landlord is evicting me	g-landlord	
+my wife hit me	g-abuse	
+Indian and my husband beats me	g-abuse	03-03
+I'm Indian and my husband beats me	g-abuse	03-03
+I'm American Indian and my husband beats me	03-03	g-abuse
+xyzzy	g-unsure	
+	g-unsure	
+my job never paid me for the last two weeks	g-wages	
+they pay me cash and its under minimum wage	g-wages	
+restaurant owner keeps part of our tips	g-wages	
+my boss took my passport and wont pay me	g-forced	
+they fired me after I asked for time off for surgery	g-fired	
+company laid off half of us with no notice	g-fired	
+he fired a gun at my house	g-hurt	
+he won't let go of my arm	g-hurt	
+a truck rear ended me and my neck hurts	g-hurt	g-injury
+the neighbors dog bit my son	g-injury	
+slipped on ice outside the supermarket and broke my wrist	g-injury	
+my boyfriend hit me	g-abuse	
+the contractor took the money and never came back	g-business	
+the gym keeps charging me after I canceled	g-business	
+the Indian restaurant overcharged my card	g-business	
+I want to write a will so my kids get the house	g-will	
+who decides for me in the hospital if I can't talk	g-will	
+my landlord will evict me next month	g-landlord	
+I want to change my last name back after my divorce	g-name	
+how do I get an X on my drivers license	g-name	
+we both want a divorce and agree on everything	g-divorce	
+I want a divorce but I'm scared of him and he controls the money	g-abuse	
+I got divorce papers served on me	g-courtpapers	
+how do I renew my work permit	g-immpapers	
+I want to apply for citizenship but I can't pay the fee	g-immpapers	
+a notario took my money and never filed anything	g-immpapers	
+I have an ICE check-in next week	g-immagents	
+I was arrested	g-charged	
+I got arrested last night	g-charged	
+I was charged with a crime	g-charged	
+I am accused of something I did not do	g-charged	
+falsely accused	g-charged	
+got an appearance ticket	g-charged	
+DWI	g-charged	
+talk to my public defender	g-charged	
+my husband was arrested	g-arrested	
+someone I love was arrested	g-arrested	
+my son was charged with a crime	g-arrested	
+abortion	g-pregnant	
+i need an abortion	g-pregnant	
+birth control	g-pregnant	
+transgender	g-name	
+trans	g-name	
+lesbian	g-unfair	
+gay	g-unfair	
+sexually harassed at work	g-unfair	
+race discrimination	g-unfair	
+discrimination	g-unfair	
+boss says my locs are unprofessional	g-unfair	
+racism	g-unfair	
+stalking	g-stalked	
+hes stalking me	g-stalked	
+my ex keeps following me	g-stalked	g-abuse
+custody of my kids	g-courtpapers	
+child support is too high	g-courtpapers	
+foreclosure papers	g-courtpapers	
+want to expunge my record	g-released	
+ex offender	g-released	
+returning citizen	g-released	
+rap sheet	g-released	
+i want to disappear	g-crisis	
+elder care	g-relative	
+respite care	g-relative	
+caring for my husband	g-relative	
+taking care of my mom	g-relative	
+my ex took my daughter to another state	g-missing	
+I ran away	g-sleep	
+I want to run away	g-sleep	
+my son ran away	g-missing	
+soldier wants to kill himself	2e	g-crisis
+im a marine and want to die	2e	g-crisis
+cps took my kids	g-child	

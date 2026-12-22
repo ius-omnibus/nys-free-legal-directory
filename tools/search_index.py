@@ -37,7 +37,7 @@ def records(pages, repeated=frozenset()) -> dict:
         recs.append([pi, anchor, title, heading, text, kind, start, section])
 
     for page in pages:
-        if page.part not in KINDS or page.path.endswith(("places.html", "/index.html")):
+        if page.part not in KINDS or page.path.endswith(("/places.html", "/index.html")):
             continue
         pi = len(page_list)
         page_list.append([page.path, page.title])
@@ -101,4 +101,9 @@ def records(pages, repeated=frozenset()) -> dict:
                 continue
             buf.append(_text(n))
         flush()
+    # A page with nothing in the search can't be found from the search box, so that stops the build.
+    found = {page_list[r[0]][0] for r in recs}
+    missing = [path for path, _ in page_list if path not in found]
+    if missing:
+        raise SystemExit(f"no search record for {len(missing)} pages: {', '.join(missing[:10])}")
     return {"pages": page_list, "recs": recs}
