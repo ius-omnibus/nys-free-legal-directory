@@ -3,6 +3,7 @@
    of lines does all the matching. */
 (function(){
   var root=document.documentElement.getAttribute('data-root')||'';
+  var version=(document.currentScript.getAttribute('src').match(/\?.*/) || [''])[0];
   var form=document.getElementById('search'); if(!form) return;
   var qIn=document.getElementById('q'), scopeIn=document.getElementById('scope');
   var adv=document.getElementById('adv'), wholeIn=document.getElementById('whole'), fieldIn=document.getElementById('field');
@@ -18,7 +19,7 @@
     waiting.push(then);
     if(loading) return;
     loading=true; say('Loading the search…');
-    var s=document.createElement('script'); s.src=root+'assets/search-data.js';
+    var s=document.createElement('script'); s.src=root+'assets/search-data.js'+version;
     s.onload=function(){ D=window.SEARCH_DATA; loading=false; var w=waiting; waiting=[]; w.forEach(function(f){f();}); };
     s.onerror=function(){ loading=false; waiting=[]; say('The search could not be loaded. Reloading the page may help.'); };
     document.head.appendChild(s);

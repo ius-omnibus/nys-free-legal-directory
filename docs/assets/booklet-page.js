@@ -7,6 +7,7 @@
   var status = document.getElementById('booklet-status');
   if(!D || !top || !body) return;
   var root = document.documentElement.getAttribute('data-root') || '';
+  var version = (document.currentScript.getAttribute('src').match(/\?.*/) || [''])[0];
   var q = new URLSearchParams(STATE.get());
   function el(tag, attrs, text){ var e = document.createElement(tag); for(var k in attrs) e.setAttribute(k, attrs[k]); if(text != null) e.textContent = text; return e; }
   function say(text){ status.textContent = text; }
@@ -56,7 +57,7 @@
   say('Loading the booklet…');
   function load(){
     if(next >= files.length){ render(); return; }
-    var s = el('script', {src:root + files[next++]});
+    var s = el('script', {src:root + files[next++] + version});
     s.onload = load; s.onerror = load;
     document.head.appendChild(s);
   }

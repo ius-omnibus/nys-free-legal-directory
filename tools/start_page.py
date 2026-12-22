@@ -19,6 +19,7 @@ from sitekit import OUT, Page
 
 START, GROUPS_PAGE, EVERY = "start.html", "start-groups.html", "directory/every-county"
 RNN, FINDER = "native-nations/index.html", "finder.html"
+BY_TEXT = "concepts/reaching-911-by-text-relay-or-interpreter.html"
 
 TEXT = {
     "title": "Where Do I Start?",
@@ -36,26 +37,37 @@ TEXT = {
                   "to several groups at once, and a card can fit in part.",
     "no_voice": "If a voice call isn’t possible: 911 takes texts in New York City and some other counties. “Reaching 911 "
                 "by Text, Relay or Interpreter” lists them.",
+    "enter": "Enter shows the cards. Shift and Enter together start a new line.",
     "private": "The words typed and the choices made here stay on this page. They are not sent anywhere, not kept, "
                "and not put in the address.",
-    "about": "Laws, services and safe ways to get help can differ with these. Nothing has to be chosen: every line "
-             "starts at “rather not say”, and any of them can be left there.",
+    "about": "This part can be skipped, and one or two lines are enough. "
+             "The lines are under seven headings. Laws, services and safe ways to get help can "
+             "differ with these. Every line starts at “rather not say”, and any of them can be left there. “It’s "
+             "complicated” brings up as much help as “yes”. The choices stay on this page: they are not sent, not kept, "
+             "and not put in the address.",
     "columns": ["If this is you", "Potential next steps: a few of many options", "Free legal help for this"],
     "reach": "What its own page says about privacy, police and reports",
 }
 
-# The home page's "Urgent help" card: the words, the directory entry they lead to, how to reach it, and its short number.
-# The build stops if the entry no longer gives that number.
-URGENT = [("In danger right now", "", "", "911"),
-          ("Suicide or mental health crisis", r"^988 Suicide", "call or text", "988"),
-          ("Veterans in crisis", r"^Veterans Crisis Line", "988, then 1, or text", "838255"),
-          ("Any crisis, by text", r"^Crisis Text Line", "text HOME to", "741741"),
-          ("Abuse by a partner", r"^National Domestic Violence Hotline", "text START to", "88788"),
-          ("Dating abuse, for young people", r"^love is respect", "text LOVEIS to", "22522"),
-          ("Sexual assault", r"^RAINN", "text HOPE to", "64673"),
-          ("Trafficking or forced work", r"^National Human Trafficking Hotline", "text", "233733"),
-          ("LGBTQ+ young people", r"^The Trevor Project", "text START to", "678-678"),
-          ("Food, housing or bills", r"^211 New York", "", "2-1-1")]
+# The home page's "Urgent help" card: the words, the directory entry they lead to, and how to reach it. A number after
+# "text" opens a message, any other a call. The build stops if the entry no longer gives one of the numbers.
+URGENT = [("In danger right now", "", "911"),
+          ("Abuse at home, or sexual assault", r"^New York State Domestic and Sexual Violence Hotline", "call (800) 942-6906 or text (844) 997-2121"),
+          ("Suicide or mental health crisis", r"^988 Suicide", "call 988 or text 988"),
+          ("Veterans or service members in crisis", r"^Veterans Crisis Line", "call 988, then press 1, or text 838255"),
+          ("Any crisis, by text", r"^Crisis Text Line", "text HOME to 741741"),
+          ("Abuse by a partner", r"^National Domestic Violence Hotline", "call (800) 799-7233, or text START to 88788"),
+          ("Abuse by a partner, for Deaf, DeafBlind and hard of hearing people", r"^National Deaf Domestic Violence Hotline", "videophone (855) 812-1001"),
+          ("Dating abuse, for young people", r"^love is respect", "call (866) 331-9474, or text LOVEIS to 22522"),
+          ("Sexual assault", r"^RAINN", "call (800) 656-4673, or text HOPE to 64673"),
+          ("Abuse or sexual violence, for Native people", r"^StrongHearts", "call or text (844) 762-8483"),
+          ("Trafficking or forced work", r"^National Human Trafficking Hotline", "call (888) 373-7888, or text 233733"),
+          ("LGBTQ+ young people in crisis", r"^The Trevor Project", "text START to 678-678"),
+          ("Food, housing or bills", r"^211 New York", "2-1-1, or text a ZIP code to 898-211")]
+URGENT_NUMBER = re.compile(r"((?<!call or )text (?:[A-Z]+ to |a ZIP code to )?)?(\(\d{3}\) \d{3}-\d{4}|\d{3}-\d{3}|2-1-1|\d{5,6}|911|988)")
+# Phones keep calls and texts; said under the card.
+URGENT_AFTER = ("Calls and texts can stay on a phone, and texts can show on other devices linked to it. If someone checks this "
+                "phone, one they can’t get to is safer.")
 
 # The order of the general cards under each heading.
 ORDER = ["g-hurt", "g-crisis", "g-abuse", "g-sexassault", "g-child", "g-olderharm", "g-forced", "g-attacked", "g-stalked", "g-missing", "g-sleep",
@@ -65,6 +77,9 @@ ORDER = ["g-hurt", "g-crisis", "g-abuse", "g-sexassault", "g-child", "g-olderhar
          "g-kin", "g-divorce", "g-relative", "g-older", "g-will",
          "g-unfair", "g-pregnant", "g-name", "g-immpapers", "g-unsure", "g-multiple", "g-nomoney",
          "g-interpreter", "g-deaf", "g-accommodation", "g-reading"]
+
+# The parts about the person that put their phone lines before anything else.
+LINES_FIRST = ("mh", "abuse", "sex")
 
 # Words in a card that name a place or a line, and where they lead. The first rule that matches a line is used.
 PLACES = [
@@ -300,10 +315,13 @@ class Builder:
         L = self.lenses[code]
         labels = dict(L["points"])
         h = f'<p>{self.words(L["text"])}</p>' if L["text"] else ""
+        lists = [x for _, x in self.lens_lists(L["lists"])]
+        if code in LINES_FIRST:
+            h = lists.pop(0) + h
         for point, more in L["extra"].items():
             h += f'<p id="lens-{code}-{point}"><strong>{esc(labels[point][0].upper() + labels[point][1:])}.</strong> {self.words(more["text"])}</p>'
             h += "".join(x for _, x in self.lens_lists(more["lists"]))
-        return h + "".join(x for _, x in self.lens_lists(L["lists"]))
+        return h + "".join(lists)
 
     def note(self, n: dict) -> str:
         """A general card's note for a group, from its Markdown."""
@@ -328,16 +346,18 @@ class Builder:
     def lens_form(self) -> str:
         """The sliders. Each is a set of radio buttons drawn as a line with stops: unlike a browser's own slider, it can
         stand at no stop at all, and a screen reader hears each stop's words. start.js adds dragging."""
-        out = []
+        out = OrderedDict()
         for i, s in enumerate(sc.sliders(self.lenses)):
             def radio(points, words, mark="", on=""):
                 return f'<label><input type="radio" name="about-{i}" value="{" ".join(points)}"{on}>{mark}<span>{esc(words)}</span></label>'
             n = len(s["stops"])
             stops = "".join(radio(points, words, '<i class="stop"></i>') for words, points in s["stops"])
-            out.append(f'<fieldset class="slider"><legend>{esc(s["name"])}</legend>'
+            buttons = "".join(radio(points, words) for words, points in s["buttons"])
+            out.setdefault(s["heading"], []).append(f'<fieldset class="slider"><legend>{esc(s["name"])}</legend>'
                        f'<div class="line n{n}{" few" if n < 4 else ""}">{stops}<i class="knob"></i></div>'
-                       f'<div class="aside">{radio(s["unsure"], "not sure")}{radio([], "rather not say", on=" checked")}</div></fieldset>')
-        return "".join(out)
+                       f'<div class="aside">{buttons}{radio(s["unsure"], "not sure")}{radio([], "rather not say", on=" checked")}</div></fieldset>')
+        # Closed until opened; start.js says on a heading how many choices are made under it.
+        return "".join(f'<details class="slider-group"><summary>{esc(h)} <span class="count"></span></summary>{"".join(fs)}</details>' for h, fs in out.items())
 
     # ---- pages
     def start(self) -> str:
@@ -366,7 +386,7 @@ class Builder:
 {"".join(f"<p>{esc(t)}</p>" for t in TEXT["top"])}
 <section class="danger-box" aria-labelledby="danger-now">
 <h2 id="danger-now">In danger right now</h2>
-<p><a class="big" href="tel:911">911</a> Police, fire or ambulance. &nbsp; <a class="big" href="tel:988">988</a> Suicide and crisis line, call or text.</p>
+<p><a class="big" href="tel:911">911</a> Police, fire or ambulance. &nbsp; <a class="big" href="tel:988">988</a> Suicide or mental health crisis: call 988 or <a href="sms:988">text 988</a>.</p>
 <p>{self.words(TEXT["no_voice"])}</p>
 <ul class="danger-list">{danger}</ul>
 </section>
@@ -375,7 +395,7 @@ class Builder:
   <label for="happening">What is happening, in a few words</label>
   <textarea id="happening" rows="3" autocomplete="off" enterkeyhint="search" aria-describedby="happening-how"></textarea>
   <button type="submit">Show cards</button>
-  <p id="happening-how">{esc(TEXT["private"])}</p>
+  <p id="happening-how">{esc(TEXT["enter"])} {esc(TEXT["private"])}</p>
 </form>
 <details class="adv" id="about-you"><summary>Anything about you that might change what helps? (optional)</summary>
   <p>{esc(TEXT["about"])}</p>
@@ -434,7 +454,7 @@ class Builder:
                          "text": f'<p>{self.words(L["text"])}</p>' if L["text"] else "",
                          "extra": {k: (f'<p>{self.words(x["text"])}</p>' if x["text"] else "") + "".join(h for _, h in self.lens_lists(x["lists"]))
                                    for k, x in L["extra"].items()},
-                         "lists": self.lens_lists(L["lists"])} for code, L in self.lenses.items()}
+                         "lists": self.lens_lists(L["lists"]), "linesFirst": code in LINES_FIRST} for code, L in self.lenses.items()}
         notes = {c["id"]: [{"name": n["name"], "on": n["on"], "html": self.note(n)} for n in c["notes"]] for c in self.cards.values() if c["notes"]}
         js("start-cards.js", "START_CARDS", {"cards": cards, "lenses": lenses, "notes": notes})
 
@@ -460,17 +480,30 @@ class Builder:
     # ---- the home page's first card
     def urgent(self) -> str:
         items = ""
-        for words, entry, how, number in URGENT:
+        if BY_TEXT not in self.site.pages:
+            raise SystemExit(f"start_page.py: no page {BY_TEXT}")
+        for words, entry, how in URGENT:
             name = esc(words)
             if entry:
                 e = self.entries.named(entry)
-                if e is None or number not in e["text"]:
-                    raise SystemExit(f"start_page.py: no directory entry gives {number} for {words!r}")
+                if e is None:
+                    raise SystemExit(f"start_page.py: no directory entry for {words!r}")
+                for m in URGENT_NUMBER.finditer(how):
+                    # The word to send has to be right too: "START to 88788".
+                    said = " ".join(re.findall(r"[A-Z]{3,} to", m[1] or "")[:1] + [m[2]]) if "ZIP" not in (m[1] or "") else m[2]
+                    if said not in e["text"]:
+                        raise SystemExit(f"start_page.py: the directory entry for {words!r} does not give {said}")
                 name = f'<a href="{e["href"]}">{name}</a>'
-            how = how.replace("988,", '<a href="tel:988">988</a>,')
-            kind = "sms" if re.search(r"(^|or )text( \w+ to)?$", how) and number != "988" else "tel"
-            items += f'<li>{name}: {how + " " if how else ""}<a class="number" href="{kind}:{number.replace("-", "")}">{number}</a></li>'
-        return f'<section class="card urgent" aria-labelledby="urgent-help"><h2 id="urgent-help">Urgent help</h2><ul>{items}</ul></section>\n'
+
+            def number(m):
+                digits = re.sub(r"\D", "", m[2])
+                return f'{m[1] or ""}<a class="number" href="{"sms" if m[1] else "tel"}:{digits}">{m[2]}</a>'
+            items += f"<li>{name}: {URGENT_NUMBER.sub(number, how)}"
+            if not entry:
+                items += f' (<a href="{BY_TEXT}">911 by text or relay</a>)'
+            items += "</li>"
+        return (f'<section class="card urgent" aria-labelledby="urgent-help"><h2 id="urgent-help">Urgent help</h2><ul>{items}</ul>'
+                f"<p>{URGENT_AFTER}</p></section>\n")
 
     # ---- the box on the county pages
     def box(self, here: str, county: dict) -> str:

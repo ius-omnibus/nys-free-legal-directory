@@ -29,9 +29,9 @@ The New Americans Hotline gives free immigration legal help whatever a person’
 
 ## dis: Disability
 
-Points: none = no disability; sometimes = sometimes; ongoing = ongoing; daily = needs daily help from others
+Points: none = no disability; sometimes = it comes and goes; ongoing = ongoing; daily = with daily help from someone
 
-Offices, courts, shelters and police must make reasonable changes so a person with a disability can use them; the guides below say how to ask.
+Disability here includes autism, ADHD, learning disabilities, long-term illness, and conditions that affect sight, speech, movement or thinking. Offices, courts, shelters and police must make reasonable changes so a person with a disability can use them. Large print, Braille, a reader, or someone trained to understand unclear speech can be asked for; the guides below say how.
 
 **Lines that may fit**
 - Disability Rights New York (800) 993-8982, also for abuse or neglect in some settings
@@ -39,6 +39,7 @@ Offices, courts, shelters and police must make reasonable changes so a person wi
 
 **Guides**
 - “Asking for Accommodations and Communication Access”
+- “Reaching 911 by Text, Relay or Interpreter”
 - “Disability Rights”
 - “Living at Home with Support”
 
@@ -96,7 +97,7 @@ Planning ahead for a crisis, and the rights of a person in a psychiatric hospita
 
 Points: ancestry = Native ancestry; notcitizen = Native, not a Nation citizen; citizen = a Nation citizen
 
-Whose law applies, and which police and courts act, can turn on where something happened (on or off Nation land) and on who is involved. Each Nation’s page in Resources for Native Nations names its own offices and courts.
+Whose law applies, and which police and courts act, can turn on where something happened (on or off Nation land) and on who is involved. Each Nation’s page in Resources for Native Nations names its own offices and courts. Each Nation decides who its citizens or members are, and some state and federal rights use a different test, such as ancestry.
 
 **Lines that may fit**
 - StrongHearts Native Helpline (844) 762-8483, call or text, 24 hours, for domestic and sexual violence
@@ -106,6 +107,7 @@ Whose law applies, and which police and courts act, can turn on where something 
 
 **Guides**
 - “Whose Law Applies in Native Jurisdictions”
+- “Membership, Recognition and Proof”
 - “Living Away from Nation Lands”
 - “Missing Native People and Violence”
 - “Religious and Cultural Practice”
@@ -122,7 +124,7 @@ On Nation land, the Nation’s own police or public safety office may answer (so
 
 ## lgbt: LGBTQ+ and Two-Spirit
 
-Points: questioning = questioning; part = fits me in part; full = fits me fully
+Points: questioning = questioning; part = fits me in part; full = fits me fully; twospirit = Two-Spirit, or a Nation’s own word
 
 New York law bars discrimination for sexual orientation, gender identity and expression in housing, shelters, health care and public places.
 
@@ -135,8 +137,9 @@ New York law bars discrimination for sexual orientation, gender identity and exp
 - “LGBTQ+ Discrimination Protections”
 - “Equal Treatment in Shelters”
 - “Conversion Practices”
+- “Intersex People and the Law”
 
-## gender: Gender, including Two-Spirit
+## gender: Gender
 
 Points: questioning = questioning; part = in part, or it changes; full = trans, nonbinary, another gender, or none
 
@@ -153,7 +156,7 @@ State policy places a single trans or nonbinary adult in the shelter they choose
 
 Points: some = matches on some papers; no = doesn’t match, or X would fit
 
-A New York license, ID or birth certificate can show F, M or X. Federal papers follow a different rule: passports and Social Security records now go by the sex at birth, and new passports don’t show X. Possible next steps are on the card “Changing a name or the sex on documents”.
+A New York license, ID or birth certificate can show F, M or X. Federal papers follow a different rule. New passports show only M or F, for the sex at birth, and Social Security now changes the sex in its records only to match the sex at birth. A passport already issued, even with X, stays valid until it expires, is replaced, or is invalidated under federal rules. A replacement shows the sex at birth. Possible next steps are on the card “Changing a name or the sex on documents”.
 
 **Lines that may fit**
 - Transgender Law Center Legal Information Helpdesk (510) 587-9696, for ID changes
@@ -165,7 +168,7 @@ A New York license, ID or birth certificate can show F, M or X. Federal papers f
 
 ## mil: Military service
 
-Points: family = family of someone who served; out = served, now out; reserve = Reserve or National Guard; serving = serving now
+Points: family = family of someone who serves or served; out = served, now out; reserve = Reserve or National Guard; serving = serving now
 
 Veterans, and some former service members, can get free emergency suicide care at a VA hospital or any other hospital, enrolled in VA care or not. A dishonorable discharge is excluded, and other less-than-honorable discharges are covered only on conditions. Anyone, including a person serving now, can go to any emergency room in a crisis.
 
@@ -182,9 +185,13 @@ The Veterans Crisis Line also takes calls from family and friends.
 
 **Guides**
 - “Survivors and Families of Veterans”
+- “Rights While Serving: Debts, Housing and Jobs”
 
 ### out
+A less than honorable discharge doesn’t always rule out VA health care or benefits: VA can look at the record and decide. A discharge can sometimes be upgraded.
+
 **Guides**
+- “Discharge Upgrades and Military Records”
 - “Housing Help for Veterans”
 - “VA Claims and Appeals”
 - “Veterans: Protecting VA Benefits and Money”
@@ -194,9 +201,10 @@ The Veterans Crisis Line also takes calls from family and friends.
 - “Rights While Serving: Debts, Housing and Jobs”
 
 ### reserve
-The Veterans Crisis Line is also for members of the National Guard and Reserve.
+The Veterans Crisis Line is also for members of the National Guard and Reserve. VA disability benefits can cover active duty, active duty for training and inactive duty training. VA health care is different: it takes a call to active duty by a federal order, and duty for training alone doesn’t count.
 
 **Guides**
+- “VA Claims and Appeals”
 - “Rights While Serving: Debts, Housing and Jobs”
 
 ## age: Age
@@ -267,16 +275,22 @@ New York City has its own lines, such as NYC 988 and the Anti-Violence Project, 
 ### rural
 Shelter, courts and transport can be far away. The guides on shelter outside the city and on going to court from far away say what the law requires.
 
-## rec: Criminal record
+## rec: A criminal case or record
 
-Points: open = a case that is still open; arrest = an arrest, no conviction; sealed = a sealed record; conviction = a conviction; parole = on probation or parole
+Points: open = a case that is still open; arrest = an arrest, no conviction; sealed = a record, all sealed; conviction = a conviction, not all sealed; parole = on probation or parole
 
 **Guides**
 - “Getting and Correcting a Criminal Record”
 - “Sealing a Record”
 
 ### open
+After an adjournment in contemplation of dismissal (ACD), a case is put off, usually for six months, and then dismissed unless the court restores it. A missed court date can lead to a warrant. The cards “You were arrested, or charged with a crime” and “A missed court date, or a warrant” have possible next steps.
+
+**Lines that may fit**
+- The public defender or assigned lawyer office in the county where the case is
+
 **Guides**
+- “How a Criminal Case Moves”
 - “Working with an Assigned Lawyer”
 - “Keeping Life Steady While a Case Is Open”
 - “Missed Court Dates”
@@ -284,14 +298,20 @@ Points: open = a case that is still open; arrest = an arrest, no conviction; sea
 ### arrest
 An arrest is not a conviction. The guide on sealing says when a record is sealed after a case ends in the person’s favor.
 
+**Guides**
+- “First Steps after Release”
+
 ### sealed
 The guide on sealing says who can still see a sealed record, and when.
 
 ### conviction
 **Guides**
+- “Jobs, Licenses and Housing after a Conviction”
+- “Certificates of Relief and Good Conduct”
+- “Civic Rights after a Conviction”
 - “First Steps after Release”
-- “Sex Offense Registration”
 - “Shorter Sentences for Survivors of Domestic Violence”
+- “Sex Offense Registration”
 
 ### parole
 On parole, any contact with police is reported to the parole officer, even as a victim; calling the police for help is still a right. On probation, the written conditions say whether contact with police has to be reported. No line was found that promises a call won’t lead to a violation.
@@ -299,8 +319,8 @@ On parole, any contact with police is reported to the parole officer, even as a 
 **Guides**
 - “Probation and Parole”
 - “First Steps after Release”
-- “Sex Offense Registration”
 - “Shorter Sentences for Survivors of Domestic Violence”
+- “Sex Offense Registration”
 
 ## abuse: Abuse
 
@@ -317,7 +337,7 @@ Points: past = in the past; now = now, or still afraid
 
 ## preg: Pregnancy and parenting
 
-Points: pregnant = pregnant; new = a new parent
+Points: pregnant = pregnant; ended = a pregnancy that ended; new = a new parent
 
 Pregnant workers and new parents have rights at work; the guide below has them.
 
@@ -326,6 +346,12 @@ Pregnant workers and new parents have rights at work; the guide below has them.
 
 **Guides**
 - “Pregnant and New Parents at Work”
+
+### ended
+The federal law on changes at work for pregnancy also covers miscarriage. New York law bars an employer from punishing a worker for reproductive health decisions, and that includes abortion.
+
+**Guides**
+- “Reproductive Health Care, Abortion and Contraception”
 
 ## farm: Farm work
 
@@ -342,14 +368,15 @@ Farmworkers have a weekly day of rest and overtime under New York law, with limi
 
 ## sex: Trading sex
 
-Points: past = in the past; choice = sometimes, by choice; forced = now, and not by choice
+Points: past = in the past; choice = now, or by choice; forced = from need, pressure or force
+
+**Lines that may fit**
+- If someone else is controlling the work: National Human Trafficking Hotline (888) 373-7888, text 233733, 24 hours
+- NYS Domestic and Sexual Violence Hotline (800) 942-6906, text (844) 997-2121, 24 hours
 
 **Guides**
 - “Sex Work and the Law”
 - “Humanitarian Relief: U Visas, T Visas, VAWA, SIJS”
-
-### forced
-The National Human Trafficking Hotline is (888) 373-7888, or text 233733, 24 hours.
 
 ## faith: Faith and religion
 

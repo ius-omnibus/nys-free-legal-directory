@@ -1322,6 +1322,7 @@ def build(src: Path) -> None:
     img_dir.mkdir(parents=True, exist_ok=True)
     for srcp, name in images.items():
         shutil.copy(srcp, img_dir / name)
+    site.stamp()
     # Report links that did not resolve.
     if missing:
         print(f"{len(missing)} links did not resolve; first 20:", file=sys.stderr)

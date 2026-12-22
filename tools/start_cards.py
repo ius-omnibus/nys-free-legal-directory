@@ -115,19 +115,30 @@ def lenses() -> dict:
 
 
 def sliders(ls: dict) -> list:
-    """The sliders about the person: [{name, stops: [(words, ["lens.point", …])], unsure: ["lens.ns", …]}].
+    """The sliders about the person: [{heading, name, stops: [(words, ["lens.point", …])], buttons: [the same],
+    unsure: ["lens.ns", …]}].
     Every point of lenses.md has to be on a stop, and every stop has to stand for a point there."""
-    out, seen = [], set()
-    for part in re.split(r"^## ", (START / "sliders.md").read_text(encoding="utf-8"), flags=re.M)[1:]:
+    out, seen, heading = [], set(), ""
+    # The first "# " line is the file's own title.
+    for mark, part in re.findall(r"^(##?) (.*?)(?=^##? |\Z)", (START / "sliders.md").read_text(encoding="utf-8"), flags=re.M | re.S)[1:]:
         name, _, body = part.partition("\n")
-        stops = [(words, points.split(", ")) for words, points in (b.rsplit(" = ", 1) for b in bullets(body))]
-        used = {p for _, points in stops for p in points}
+        if mark == "#":
+            heading = name.strip()
+            continue
+        read = lambda lines: [(words, points.split(", ")) for words, points in (b.rsplit(" = ", 1) for b in lines)]
+        stops, buttons = read(bullets(body)), read(re.findall(r"^Button: (.*)$", body, re.M))
+        used = {p for _, points in stops + buttons for p in points}
         for p in sorted(used):
             lens, _, point = p.partition(".")
             if lens not in ls or point not in ["none", *dict(ls[lens]["points"])]:
                 raise SystemExit(f"sliders.md: {name}: no such point: {p}")
         seen |= used
-        out.append({"name": name.strip(), "stops": stops, "unsure": sorted({p.partition(".")[0] + ".ns" for p in used})})
+        # "Not sure" can also stand for a point whose own words it should bring up.
+        also = re.search(r"^Not sure also: (.*)$", body, re.M)
+        also = also.group(1).split(", ") if also else []
+        if not set(also) <= used:
+            raise SystemExit(f"sliders.md: {name}: \"Not sure also\" names a point that is on no stop there")
+        out.append({"heading": heading, "name": name.strip(), "stops": stops, "buttons": buttons, "unsure": sorted({p.partition(".")[0] + ".ns" for p in used}) + also})
     missing = {f"{code}.{p}" for code, L in ls.items() for p, _ in L["points"]} - seen
     if missing:
         raise SystemExit(f"sliders.md: on no slider: {', '.join(sorted(missing))}")

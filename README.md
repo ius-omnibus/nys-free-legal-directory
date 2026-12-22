@@ -6,7 +6,7 @@ The site is at <https://ius-omnibus.github.io/nys-free-legal-directory/>. GitHub
 
 ## What the site has
 
-- **Where Do I Start?** (`start.html`, the same name in the header): 41 situations in eight tables, each with possible next steps, rights, places, people to call, guides and free legal help, and a search and a list to pick from. A second page, `start-groups.html`, has 56 cards written for particular groups (by immigration status, age, disability and so on, alone or two together) and what can change for each group. The danger numbers are always at the top. Both pages work without JavaScript, except the search and the picker. What a reader may say about themselves is on sliders, one for each thing (`text/start/sliders.md`), which all start at "rather not say"; they are radio buttons drawn as a line, so the keyboard and a screen reader read each stop's words. These cards are on the site only, not in the files.
+- **Where Do I Start?** (`start.html`, the same name in the header): 41 situations in eight tables, each with possible next steps, rights, places, people to call, guides and free legal help, and a search and a list to pick from. A second page, `start-groups.html`, has 56 cards written for particular groups (by immigration status, age, disability and so on, alone or two together) and what can change for each group. The danger numbers are always at the top. Both pages work without JavaScript, except the search and the picker. What a reader may say about themselves is on 27 sliders under seven headings (`text/start/sliders.md`), which all start at "rather not say"; they are radio buttons drawn as a line, so the keyboard and a screen reader read each stop's words. These cards are on the site only, not in the files.
 - **Urgent help:** the home page's first card, with 911, 988, 2-1-1 and the short numbers that take texts, each linked to its directory entry (the build stops if an entry no longer gives its number). Every county page starts with a box of four lines: 911, crisis lines, a free legal help program for that county, and 2-1-1.
 - **One section for every county:** 14 pages in `directory/every-county/`, one for each section of the county pages.
 - **Directory:** the User's Guide, Statewide, National Services Available in NYS, every area page and all 62 county pages, and the Index of Places.
@@ -81,7 +81,7 @@ The Word and PDF tools need LibreOffice. Each tool's opening lines say more.
 - `tools/convert.py`: Word to HTML (through pandoc) and text clean-up.
 - `tools/search_index.py`: the records the search reads.
 - `tools/check_links.py`: the link check.
-- `tools/sitekit.py`: page model and writing. Pages name the styles and scripts with a version (`style.css?v=…`) that changes when any of them does, so that a browser does not show a new page with the old ones it kept.
+- `tools/sitekit.py`: page model and writing. Pages name the styles and scripts with a version (`style.css?v=…`) that changes when any of them, or any data file they load, does, so that a browser does not show a new page with the old ones it kept.
 - `tools/downloads.py`: which page gets which of the edition's files, and the tables on the Files to download page.
 - `tools/start_page.py`, `tools/start_cards.py`: the Where Do I Start? pages, the lists for every county and the Urgent help card and boxes.
 - `tools/check_start.js`: the tests of the Where Do I Start? search.

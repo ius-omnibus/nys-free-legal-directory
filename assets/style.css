@@ -78,8 +78,11 @@ main:has(>.cards.home)>p,main:has(>.cards.home)>form{max-width:var(--max)}
 .card.pic:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 /* Home page: the short numbers, black on white in the dark colours too, like the drawings beside them. */
 .card.urgent{--ink:#111;--paper:#fff;--rule:#666;--accent:#0b3d91;background:var(--paper);color:var(--ink)}
+/* As tall as two rows of the cards beside it, wherever there is a card beside it. */
+@media (min-width:44rem){.cards.home .card.urgent{grid-row:span 2}}
 .card.urgent ul{list-style:none;margin:0;padding:0;font-size:.95rem}
 .card.urgent li{padding:.3rem 0;border-top:1px solid #ccc;line-height:1.4}
+.card.urgent p{font-size:.9rem;margin:.5rem 0 0;padding-top:.4rem;border-top:1px solid #ccc}
 .card.urgent .number{font-weight:700;white-space:nowrap}
 .grid-list{columns:14rem;column-gap:2rem;padding-left:1.2rem}
 button{font:inherit;font-weight:700;padding:.5rem 1.1rem;border:0;border-radius:4px;background:var(--accent);color:var(--accent-ink);cursor:pointer;justify-self:start}
@@ -190,6 +193,9 @@ ul.tree>li li{font-weight:400}
   .picklist [role=option][aria-selected=true]{outline:3px solid Highlight;outline-offset:-3px}
   .chips button[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-5px}
   header.site nav a[aria-current=page]{border-bottom-color:CanvasText}
+  .slider .line::before,.slider .line label::before{forced-color-adjust:none;background:CanvasText!important}
+  .slider .line input:checked~.stop::before,.slider .knob{forced-color-adjust:none;border-color:Highlight!important;background:Highlight!important}
+  .slider .aside label:has(:checked){outline:3px solid Highlight;outline-offset:-3px}
 }
 /* Quick exit: always in reach at the bottom corner of the window. */
 .quick-exit{position:fixed;right:.75rem;bottom:.75rem;z-index:20;background:#b00020;color:#fff;font-weight:700;text-decoration:none;padding:.55rem 1rem;border:2px solid #fff;border-radius:6px;box-shadow:0 0 0 2px #b00020}
@@ -260,7 +266,7 @@ main:has(>.start-page)>p,.start-page>p,.start-page>section,#start-tools{max-widt
 .slider .stop{position:relative;width:1.6rem;height:1.6rem;margin-bottom:.25rem;flex:none}
 .slider .stop::before{content:"";position:absolute;inset:.35rem;border:.15rem solid var(--rule);border-radius:50%;background:var(--paper)}
 .slider label:hover .stop::before{border-color:var(--accent)}
-.start-page .slider input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.start-page .slider input[type=radio]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .slider input:checked~span{font-weight:700}
 .slider .line input:checked~.stop::before{inset:.1rem;border-color:var(--accent);background:var(--accent)}
 .slider .line input:focus-visible~.stop{outline:3px solid var(--accent);outline-offset:3px;border-radius:50%}
@@ -274,7 +280,7 @@ main:has(>.start-page)>p,.start-page>p,.start-page>section,#start-tools{max-widt
 .slider .line:has(label:nth-of-type(6) :checked){--i:5}
 .slider .line:has(label:nth-of-type(7) :checked){--i:6}
 .slider .line:has(label:nth-of-type(8) :checked){--i:7}
-.slider .line:has(:checked) .knob{display:block;position:absolute;z-index:1;top:0;left:calc((var(--i) + .5)*100%/var(--n));width:1.6rem;height:1.6rem;margin-left:-.8rem;border:.15rem solid var(--paper);border-radius:50%;background:var(--accent);box-shadow:0 0 0 .15rem var(--accent);cursor:grab;touch-action:none;transition:left .15s,top .15s}
+.slider .line:has(:checked) .knob{display:block;position:absolute;z-index:1;top:0;left:calc((var(--i) + .5)*100%/var(--n));width:1.6rem;height:1.6rem;margin-left:-.8rem;border:.15rem solid var(--paper);border-radius:50%;background:var(--accent);box-shadow:0 0 0 .15rem var(--accent);cursor:grab;touch-action:none;transition:left .15s}
 .slider .aside{display:flex;flex-wrap:wrap;gap:.5rem;grid-area:1/2}
 .slider .aside label{position:relative;border:2px solid var(--rule);border-radius:2rem;padding:.2rem .9rem;font-size:.92rem;cursor:pointer}
 .slider .aside label:has(:checked){border-color:var(--accent);background:var(--band)}
@@ -284,13 +290,21 @@ main:has(>.start-page)>p,.start-page>p,.start-page>section,#start-tools{max-widt
 /* A phone: a line with four stops or more runs down the screen, with the words beside each stop. */
 @media (max-width:47.99rem){
   .slider .line:not(.few){flex-direction:column}
-  .slider .line:not(.few)::before{top:1.35rem;bottom:1.35rem;left:.8rem;right:auto;width:.3rem;height:auto;margin:0 0 0 -.15rem}
-  .slider .line:not(.few) label{flex:0 0 2.7rem;flex-direction:row;text-align:left;line-height:1.25;gap:.7rem;padding:0;font-size:1rem}
+  /* Each row can grow with its words, so each draws its own piece of the line, and the stop chosen is itself the knob. */
+  .slider .line:not(.few)::before{display:none}
+  .slider .line:not(.few) label{flex:none;min-height:2.7rem;flex-direction:row;align-items:flex-start;text-align:left;line-height:1.25;gap:.7rem;padding:.55rem 0;font-size:1rem}
+  .slider .line:not(.few) label:not(:last-of-type)::before{content:"";position:absolute;top:1.35rem;left:.8rem;width:.3rem;height:100%;margin-left:-.15rem;background:var(--rule);pointer-events:none}
+  .slider .line:not(.few) label>span{padding-top:.17rem}
+  .slider .line:not(.few) input:checked~.stop{cursor:grab;touch-action:none}
   .slider .line:not(.few) .stop{margin:0}
-  .slider .line:not(.few):has(:checked) .knob{left:.8rem;top:calc(.55rem + var(--i)*2.7rem)}
+  .slider .line:not(.few):has(:checked) .knob{display:none}
   .slider legend{grid-area:1/1/2/3}
   .slider .aside{grid-area:3/1/4/3}
 }
+.slider-group{border-top:1px solid var(--rule)}
+.slider-group>summary{font-weight:700;font-size:1.05rem;cursor:pointer;padding:.7rem 0}
+.slider-group .count{color:var(--accent)}
+.slider-group .slider:last-child{border-bottom:0}
 @media (max-width:22rem){.slider .few label{font-size:.78rem;padding:0 .1rem}}
 .start-page .situations{list-style:none;margin:0;padding:0}
 .start-page .situations li{margin:0;border-top:1px solid var(--rule)}

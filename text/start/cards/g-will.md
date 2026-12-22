@@ -37,7 +37,7 @@ group: If you’re caring for family, or getting older
 
 ### Native identity, and Nation land
 
-Points: nat=citizen,ns | natland=on,off,ns
+Points: nat=notcitizen,citizen,ns | natland=on,off,ns
 
 **Along this lens:** A Native Nation can make its own rules of inheritance for its members, and its own law sets what makes a will valid there. The Seneca Nation’s Surrogate’s Court and the Saint Regis Mohawk Tribal Court handle estates.
 
@@ -70,7 +70,7 @@ Points: mil=serving,reserve,family,ns
 
 ### Disability
 
-Points: dis=daily,ns
+Points: dis=sometimes,ongoing,daily,ns
 
 **Along this lens:** Money left outright to someone who gets SSI can count against its limit. A supplemental needs trust in a will is meant to add to benefits, not replace them.
 

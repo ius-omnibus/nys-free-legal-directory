@@ -313,3 +313,13 @@ my son ran away	g-missing
 soldier wants to kill himself	2e	g-crisis
 im a marine and want to die	2e	g-crisis
 cps took my kids	g-child	
+anxiety	g-crisis	
+I feel overwhelmed	g-crisis	
+I need therapy	g-crisis	
+I feel hopeless	g-crisis	
+homeless	g-sleep	
+stressed about rent	g-landlord	g-crisis
+my case was adjourned in contemplation of dismissal	g-charged	
+I was indicted	g-charged	
+I have an open criminal case	g-charged	
+I have low vision and need large print	g-accommodation	

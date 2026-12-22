@@ -6,6 +6,7 @@
   var want = s.split(',').filter(function(x){ return /^\d\.\d$/.test(x); });
   var main = document.getElementById('main'); if(!main || !want.length) return;
   var root = document.documentElement.getAttribute('data-root') || '';
+  var version = (document.currentScript.getAttribute('src').match(/\?.*/) || [''])[0];
   var state = '#' + q.toString();
   function el(tag, attrs, text){ var e = document.createElement(tag); for(var k in attrs) e.setAttribute(k, attrs[k]); if(text != null) e.textContent = text; return e; }
   function listOf(a){ return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
@@ -71,7 +72,7 @@
   after.parentNode.insertBefore(bar, after.nextSibling);
 
   /* The rest of the booklet needs the finder's data: the problems, their guides, the other pages. */
-  var sc = el('script', {src:root + 'assets/finder-data.js'});
+  var sc = el('script', {src:root + 'assets/finder-data.js' + version});
   sc.onload = function(){
     var D = window.FINDER_DATA; if(!D) return;
     var probs = STATE.rows(q.get('p'), D.problems, D.old.p).map(function(i){ return D.problems[i]; });
