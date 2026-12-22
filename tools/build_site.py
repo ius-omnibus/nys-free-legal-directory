@@ -1727,16 +1727,17 @@ of New York State, with plain-language guides to the law. Edition {html.escape(S
 <script src="assets/home-search.js"></script>
 <div class="cards home">
 {card("start.html", "assets/start-card.svg", "Where Do I Start?",
-      f"A few words about what is happening, or a list of {len(start_page.ORDER)} situations, lead to possible next steps, "
-      "rights, places to go and people to call.")}{card("finder.html", "assets/finder-card.svg", "Find pages by place and problem",
+      "Type or select what’s happening, and get some possible next steps, rights, places to go and people to call.")}{card("finder.html", "assets/finder-card.svg", "Find pages by place and problem",
       "A county, city, town or village, and a kind of problem, lead to the county page, the sections to look in "
-      "and the guides on that problem.")}{card("directory/index.html", covers.get("directory", ""), "Directory",
+      "and the guides on that problem.")} <div class="books">
+{card("directory/index.html", covers.get("directory", ""), "Directory",
       "Statewide and national programs, then each area and each of the 62 counties, in fourteen sections from "
       "courts to crisis hotlines.")}{card("concepts/index.html", covers.get("concepts", ""), "Basic Legal Concepts",
       f"Short explanations of common legal problems, in {len(b["volumes"])} volumes, with the source for each point, a Glossary "
       "and Common Forms.")}{card("native-nations/index.html", covers.get("native", ""), "Resources for Native Nations",
       "Legal help and government programs for all Native nations, and a section for each Nation in and around "
-      "New York.")}</div>
+      "New York.")} </div>
+</div>
 <p>{html.escape(SITE_TEXT["downloads_home"])} <a href="downloads.html">Files to download</a>.</p>
 """
 
