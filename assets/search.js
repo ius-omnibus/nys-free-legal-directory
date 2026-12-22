@@ -221,14 +221,14 @@
     }
     page(); out.appendChild(more); more.addEventListener('click',page);
     say((n===0?'No results':n===1?'1 result':n+' results')+(places.length?' and '+(places.length===1?'1 county page':Math.min(places.length,8)+' county pages'):'')+' for '+shownQ+'.',true);
-    /* The words are kept after the # in the address, which is not sent to the server. */
+    /* The words are kept with this page in the tab's history, not in the address (state.js). */
     var u=new URLSearchParams(); u.set('q',qIn.value.trim()); if(scope)u.set('in',scope); if(whole)u.set('w','1'); if(field)u.set('f',field);
-    history.replaceState(null,'',location.pathname+'#'+u.toString());
+    STATE.set(u.toString());
+    out.appendChild(STATE.copier(u.toString(),'this search'));
   }
   var below=false;
   function start(){ if(qIn.value.trim()) withData(function(){ run(); if(below){ below=false; if(out.firstChild) out.scrollIntoView(); } }); else { below=false; run(); } }
-  var old=location.search.length>1&&location.hash.length<2;
-  var qs=new URLSearchParams(old?location.search.slice(1):location.hash.slice(1));
+  var qs=new URLSearchParams(STATE.get());
   if(qs.get('in'))scopeIn.value=qs.get('in');
   if(wholeIn&&qs.get('w')==='1')wholeIn.checked=true;
   if(fieldIn&&(qs.get('f')==='name'||qs.get('f')==='text'))fieldIn.value=qs.get('f');
@@ -255,7 +255,6 @@
     document.getElementById('a-clear').addEventListener('click',function(){ BOXES.forEach(function(k){ advIn[k].value=''; }); advIn.all.focus(); });
   }
   if(qs.get('q')){qIn.value=qs.get('q');start();}
-  else if(old){history.replaceState(null,'',location.pathname);}
   form.addEventListener('submit',function(e){
     e.preventDefault();
     /* Enter in one of the Advanced boxes writes the line first, as its button does. */

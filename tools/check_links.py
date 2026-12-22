@@ -32,7 +32,7 @@ def main() -> int:
         target = (f.parent / unquote(u.path)).resolve() if u.path else f
         if not target.exists():
             bad.append((f, url, "no such file"))
-        elif u.fragment and target.suffix == ".html" and unquote(u.fragment) not in ids.get(target, set()):
+        elif u.fragment and "=" not in u.fragment and target.suffix == ".html" and unquote(u.fragment) not in ids.get(target, set()):
             bad.append((f, url, "no such anchor"))
         elif not url:
             bad.append((f, url, "empty link"))

@@ -107,7 +107,7 @@
       e.preventDefault();
       var pick = active >= 0 ? options[active] : (placeIn.value.trim() && options.length ? options[0] : null);
       if(pick) choosePlace(D.places[+pick.getAttribute('data-i')]);
-    } else if(e.key === 'Escape'){ setActive(-1); }
+    } else if(e.key === 'Escape' && active >= 0){ e.preventDefault(); setActive(-1); } /* with nothing chosen in the list, Esc is Quick exit */
   });
   list.addEventListener('mousedown', function(e){ e.preventDefault(); });
   list.addEventListener('click', function(e){
@@ -296,7 +296,7 @@
     var place = counties.length > 0;
     var probs = state.probs.map(function(i){ return D.problems[i]; });
     var q = query(), qs = q.toString();
-    history.replaceState(null, '', location.pathname + (qs ? '#' + qs : ''));
+    STATE.set(qs);
     var nats = state.nations.map(function(i){ return NATIONS[i]; });
     /* wholes: the pages from Resources for Native Nations in the result, each whole. */
     var wholes = (nats.length || (state.all && allBox)) ? nats.concat([D.allNations]) : [], nation = wholes.length > 0;
@@ -356,6 +356,7 @@
       if(guides.length){ l1.appendChild(link('booklet.html#' + u2.toString(), pages ? 'Full printable booklet (with guides)' : 'Full printable booklet (guides only)')); printable.appendChild(l1); }
       if(pages){ l2.appendChild(link('booklet.html#' + u1.toString(), !guides.length ? 'Full printable booklet' : nation ? 'Full printable booklet (without guides)' : 'Full printable booklet (directory only)')); printable.appendChild(l2); }
     } else out.removeChild(printable);
+    out.appendChild(STATE.copier(function(){ return query().toString(); }, 'these choices'));
     say(resultStatus, 'Results updated: ' + count(pages, 'booklet page', 'booklet pages') + ' and ' + count(guides.length, 'guide.', 'guides.'), 900);
     if(!place) out.appendChild(el('p', {}, nation ? 'With a county chosen as well, that county’s page joins the booklet.' : 'With a place chosen as well, the booklet starts with that county’s page.'));
     if(!probs.length) out.appendChild(el('p', {}, place ? 'With a problem chosen as well, the booklet is cut down to the sections for that problem and lists its guides.' : 'With a problem chosen as well, the booklet adds the Statewide and National sections for that problem and lists its guides.'));
@@ -395,9 +396,9 @@
     counties.forEach(function(name){ var pw = el('p'); pw.appendChild(link(D.counties[name].href, 'The whole ' + name + ' page')); out.appendChild(pw); });
   }
 
-  /* ---- start, with any choices carried in the address ---- */
+  /* ---- start, with any choices handed over by another page or a copied link ---- */
   (function(){
-    var q = new URLSearchParams(location.hash.length > 1 ? location.hash.slice(1) : location.search), pks = q.getAll('pk'), pcs = q.getAll('pc');
+    var q = new URLSearchParams(STATE.get()), pks = q.getAll('pk'), pcs = q.getAll('pc');
     q.getAll('place').forEach(function(name, k){
       var n = norm(name), pk = pks[k], pc = pcs[k], hit = null;
       D.places.forEach(function(p){ if(!hit && norm(p.name) === n && (!pk || p.kind === pk) && (!pc || p.county === pc)) hit = p; });

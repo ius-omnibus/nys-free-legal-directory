@@ -25,6 +25,7 @@ SITE = {
     # Where the Quick exit button goes: a plain page with no tie to legal help.
     "exit": "https://www.weather.gov/",
     "nav": [
+        {"label": "Start Here", "href": "start.html", "part": "start"},
         {"label": "Finder", "href": "finder.html", "part": "finder"},
         {"label": "Search", "href": "search.html", "part": "search"},
         {"label": "Directory", "href": "directory/index.html", "part": "directory"},

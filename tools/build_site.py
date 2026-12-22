@@ -24,6 +24,7 @@ from convert import (autolink, checked_dates, docx_to_soup, fmt_date, html_of,  
 from search_index import records as search_records  # noqa: E402
 from sitekit import OUT, REPO, SITE, Page, Site, slugify  # noqa: E402
 from downloads import Downloads, table as files_table  # noqa: E402
+import start_page  # noqa: E402
 
 SITE_TEXT = {
     # The short form is in every page's footer; the full note is on the About page.
@@ -58,12 +59,14 @@ SITE_TEXT = {
     # Privacy and safety note on the About page (wording approved December 15, 2026).
     "privacy": [
         "This site asks for no name and no account, sets no cookies and does not track readers. What a reader "
-        "types in the search or chooses in the finder stays in the reader’s own browser and is not sent to the site.",
+        "types in the search or chooses in the finder or on the Where Do I Start? page stays in the reader’s own browser "
+        "and is not sent to the site. The page’s address does not show the choices, so the browser’s list of pages does "
+        "not hold them. A link made with a “Copy a link” button does hold them, for whoever has the link.",
         "The site is hosted on GitHub Pages. GitHub records the internet (IP) address of each visitor for security "
         "purposes, as it does for every site it hosts. A link to another organization opens that organization’s "
         "own website, which has its own privacy practices.",
         "A browser keeps its own list of the pages opened on a phone or computer. The Quick exit button on every "
-        "page leaves this site at once and opens a weather page. It does not remove the pages from that list. "
+        "page, or the Esc key, leaves this site at once and opens a weather page. It does not remove the pages from that list. "
         "A private or incognito window keeps no list once it is closed.",
     ],
     "booklet_intro": "This page joins the booklet into one, so that it prints at once: the directory pages, cut "
@@ -83,34 +86,13 @@ SITE_TEXT = {
     "downloads_odt": "The PDF and Word files are the edition’s own. The OpenDocument files were made from the Word "
                      "files and have the same text. A page break can fall in a different place in them, and the page "
                      "numbers they refer to follow the page breaks.",
-    "downloads_site_text": "The files hold the edition as it was built. A few paragraphs on this site were written "
-                           "for the site and are not in the files: the note about artificial intelligence (AI) at "
-                           "the foot of each page, which applies to the files as well, the opening paragraph of "
-                           "Resources for Native Nations and of “Native Nations’ Sovereignty in U.S. Law”, and "
-                           "the About page.",
+    "downloads_site_text": "The files hold the edition as it was built. The cards on the Where Do I Start? page "
+                           "and the About page are on this site only and are not in the files.",
     "downloads_counties": "A county file holds every program for that county written out, as its page on this site "
                           "does. In the whole Directory, a program that serves several counties appears once, under its area.",
     "finder_kinds": "The directory sorts its sections into four kinds of help, and Basic Legal Concepts holds "
                     "the guides. All five are included unless a box is unchecked.",
-    # Opening paragraphs written for the site (not in the Word files of build 1211c).
-    "rnn_opening": "This collection was made for Native people in and around New York, for their "
-                   "Nations, and for the lawyers and advocates who work alongside them. Several systems "
-                   "of law meet here: each Nation\u2019s own law, the law of the United States and the law "
-                   "of New York State. Finding help often means moving among all of them, and this "
-                   "collection is offered as a short first guide to that. Each Nation speaks for itself, "
-                   "and the collection tries to listen first. Where it sets systems of law side by side, "
-                   "the aim is only to show how they connect.",
-    "sovereignty_opening": "Native nations were governing themselves long before the United States or "
-                           "New York existed, and each nation has its own law and its own understanding "
-                           "of its sovereignty. This guide tells one part of that story: how U.S. and New "
-                           "York law have come to see Native nations. It is offered as a short introduction "
-                           "for anyone who lives or works where these systems of law meet. Each nation\u2019s "
-                           "own account is its own to give, and this guide is meant to sit beside those "
-                           "accounts as one more aid to finding the way.",
 }
-# Guide page that carries SITE_TEXT["sovereignty_opening"] above its summary.
-SOVEREIGNTY_GUIDE = "native-nations-sovereignty-in-u-s-law.html"
-OPENING_MARK = "<!--opening-->"
 
 DIR, BLC, RNN = "directory", "concepts", "native-nations"
 
@@ -532,7 +514,7 @@ PAGE_REF_COMMA = re.compile(
     r"([A-Z][\w’'.&– ]*?(?: \([^()<]*\))?), p\. <a href=\"#([\w-]+)\">\d+</a>")
 PAGE_REF_UNDER = re.compile(r"under ([^,<>]+?), p\. <a href=\"#([\w-]+)\">\d+</a>")
 PAGE_REF_LEFT = re.compile(r"(,? )?\(?p\. <a href=\"#([\w-]+)\">\d+</a>\)?")
-BLC_REF = re.compile(r"<em>([^<]+?)</em> \(p\. \d+\)")
+BLC_REF = re.compile(r"<em>([^<]+?)</em>( \(Volume \d+\))")
 QUOTED_TITLE = re.compile(r"“([^”<]{4,90}?)(,?)”")
 
 
@@ -636,7 +618,7 @@ def fix_page_refs(h: str, here: str, resolver, guide_paths: dict, missing: list)
         p = guide_paths.get(norm_title(m.group(1)))
         if not p:
             return m.group(0)
-        return f'<a href="{rel(here, p)}"><em>{m.group(1)}</em></a>'
+        return f'<a href="{rel(here, p)}"><em>{m.group(1)}</em></a>{m.group(2) or ""}'
 
     h = BLC_REF.sub(blc, h)
     # Any other internal link to the old book anchors.
@@ -783,20 +765,20 @@ def blc_book(docx: Path, media: Path) -> dict:
                 continue
             guides.append({"title": ghead.get_text(" ").strip(), "body": gbody})
         volumes.append({"num": num, "name": name, "intro": vintro, "guides": guides})
-    # Notes, by guide title, in order.
+    # Notes, by volume number and guide title. Each volume's notes are numbered from 1.
     notes = {}
     forms_notes = []
     for nhead, nbody in split_by(parts["Notes"], "h2"):
         if nhead is None:
             continue
-        is_forms = nhead.get_text(" ").strip() == "Common Forms"
+        m = re.match(r"Notes to Volume (\d+):", nhead.get_text(" ").strip())
         for ghead, gbody in split_by(nbody, "h3"):
             if ghead is None:
                 continue
-            if is_forms:
-                forms_notes.append(gbody)
+            if m:
+                notes.setdefault((int(m.group(1)), ghead.get_text(" ").strip()), []).append(gbody)
             else:
-                notes.setdefault(ghead.get_text(" ").strip(), []).append(gbody)
+                forms_notes.append(gbody)
     return {"soup": soup, "front": groups[0][1], "intro": intro, "volumes": volumes,
             "notes": notes, "forms_notes": forms_notes, "forms": parts["Common Forms"],
             "glossary": parts["Glossary"], "notes_intro": split_by(parts["Notes"], "h2")[0][1]}
@@ -805,8 +787,9 @@ def blc_book(docx: Path, media: Path) -> dict:
 NOTE_P_RE = re.compile(r"^\s*(\d+)\\?\.\s")
 
 
-def render_notes(note_bodies, soup) -> tuple[str, str, set]:
-    """Return (accessed line, notes HTML, set of note numbers)."""
+def render_notes(note_bodies, soup, vol) -> tuple[str, str, set]:
+    """Return (accessed line, notes HTML, set of note numbers). `vol` is the volume's number, or "f" for
+    Common Forms: it goes into each note's id, since every volume's notes are numbered from 1."""
     accessed, items, nums = "", [], set()
     for body in note_bodies:
         for n in body:
@@ -822,19 +805,28 @@ def render_notes(note_bodies, soup) -> tuple[str, str, set]:
                 nums.add(num)
                 inner = n.decode_contents()
                 inner = re.sub(r"^\s*\d+\\?\.\s*", "", inner, count=1)
-                items.append(f'<li id="n-{num}" value="{num}">{inner} <a href="#r-{num}" class="back" aria-label="Back to the text of note {num}">↩</a></li>')
+                items.append(f'<li id="n-{vol}-{num}" value="{num}">{inner} <a href="#r-{vol}-{num}" class="back" aria-label="Back to the text of note {num}">↩</a></li>')
             elif n.name == "ol":
                 start = int(n.get("start", 1))
                 for i, li in enumerate(n.find_all("li", recursive=False)):
                     num = start + i
                     nums.add(num)
-                    items.append(f'<li id="n-{num}" value="{num}">{li.decode_contents()}</li>')
+                    items.append(f'<li id="n-{vol}-{num}" value="{num}">{li.decode_contents()}</li>')
             else:
                 items.append(f"<li class='plain'>{n.decode_contents() if n.name == 'p' else str(n)}</li>")
     return accessed, "<ol>\n" + "\n".join(items) + "\n</ol>", nums
 
 
-def link_note_refs(h: str, nums: set) -> str:
+def link_supra(h: str, here: str, vol, note_pages: dict) -> str:
+    """Link "supra note 4" and "supra Volume 2, note 4" in a note to the note it names."""
+    def sub(m):
+        key = (int(m.group(3)) if m.group(3) else vol, int(m.group(4)))
+        page = note_pages.get(key)
+        return f'{m.group(1)}<a href="{rel(here, f"{page}#n-{key[0]}-{key[1]}")}">{m.group(2)}</a>' if page else m.group(0)
+    return re.sub(r"(supra(?:</em>)? )((?:Volume (\d+), )?note (\d+))", sub, h)
+
+
+def link_note_refs(h: str, nums: set, vol) -> str:
     seen = set()
 
     def sub(m):
@@ -842,9 +834,9 @@ def link_note_refs(h: str, nums: set) -> str:
         if n not in nums:
             return m.group(0)
         if n in seen:  # a note cited twice: only the first place gets the id the note links back to
-            return f'<sup><a href="#n-{n}" aria-label="Note {n}">{n}</a></sup>'
+            return f'<sup><a href="#n-{vol}-{n}" aria-label="Note {n}">{n}</a></sup>'
         seen.add(n)
-        return f'<sup><a href="#n-{n}" id="r-{n}" aria-label="Note {n}">{n}</a></sup>'
+        return f'<sup><a href="#n-{vol}-{n}" id="r-{vol}-{n}" aria-label="Note {n}">{n}</a></sup>'
     return re.sub(r"<sup>(\d+)</sup>", sub, h)
 
 
@@ -935,7 +927,7 @@ def build(src: Path) -> None:
     # ---- Resources for Native Nations
     rgroups = split_by(top_nodes(r_soup), "h1")
     nn_pages = []
-    vol17 = vol_paths.get(17)
+    nnl_volume = next((v for v in b["volumes"] if v["name"] == "Native Nations and the Law"), None)
     for head, body in rgroups:
         if head is None:
             continue
@@ -943,7 +935,7 @@ def build(src: Path) -> None:
         if t in ("Resources for Native Nations", "Notes"):
             continue
         if t == "Native Nations and the Law":
-            continue  # the same text as Basic Legal Concepts, Volume 17; a contents page stands for the copy
+            continue  # the same text as that volume of Basic Legal Concepts; a contents page stands for the copy
         path = f"{RNN}/index.html" if t == "Introduction" else f"{RNN}/{slugify(t)}.html"
         nn_pages.append((t, path, body))
     # ---- names of pages, for "Name (p. 12)" references in the text
@@ -1008,7 +1000,7 @@ def build(src: Path) -> None:
             if isinstance(n, Tag):
                 autolink(n, soup)
         h = html_of(body)
-        h = re.sub(r"<p><em>See also</em>", '<p class="see-also"><em>See also</em>', h)
+        h = re.sub(r"<p><em>(See(?: also)?)</em>", r'<p class="see-also"><em>\1</em>', h)
         h = re.sub(r"<p>(From the NYS Free Legal Help)", r'<p class="page-note">\1', h)
         h = re.sub(r"<p>((?:Courts and Court Help|Free Lawyers and Legal Funds|Legal Information|Other Help, not legal help) \([^)<]*\))</p>",
                    r'<p class="group-label">\1</p>', h)
@@ -1083,6 +1075,13 @@ def build(src: Path) -> None:
                   downloads=dl.block("the whole Directory", "The whole Directory as a file", dl_whole[0][1])))
 
     # ---- Basic Legal Concepts pages
+    note_pages = {}  # (volume number, or "f" for Common Forms, note number) -> the page the note is on
+    for v in b["volumes"]:
+        for g in v["guides"]:
+            for num in render_notes(b["notes"].get((v["num"], g["title"]), []), b["soup"], v["num"])[2]:
+                note_pages[(v["num"], num)] = g["path"]
+    for num in render_notes(b["forms_notes"], b["soup"], "f")[2]:
+        note_pages[("f", num)] = f"{BLC}/common-forms.html"
     blc_index_items = []
     blc_side = {"label": "Basic Legal Concepts",
                 "links": [{"href": vol_paths[v["num"]], "label": f"Volume {v['num']}: {v['name']}"} for v in b["volumes"]]
@@ -1109,23 +1108,22 @@ def build(src: Path) -> None:
         blc_index_items.append(f'<li><a href="volume-{v["num"]:02d}.html">Volume {v["num"]}: '
                                f'{html.escape(v["name"])}</a> ({own} {"guide" if own == 1 else "guides"})</li>')
         for g in v["guides"]:
-            nb = b["notes"].get(g["title"], [])
-            accessed, notes_html, nums = render_notes(nb, b["soup"])
+            nb = b["notes"].get((v["num"], g["title"]), [])
+            accessed, notes_html, nums = render_notes(nb, b["soup"], v["num"])
             for n in g["body"]:
                 if isinstance(n, Tag):
                     if n.name in ("h4", "h5") and n.has_attr("id"):
                         del n["id"]
                     autolink(n, b["soup"])
             h = subheadings(html_of(g["body"]), "h2")
-            h = link_note_refs(h, nums)
+            h = link_note_refs(h, nums, v["num"])
             h = link_quoted_titles(h, g["path"], guide_paths)
             h = link_section_refs(h, g["path"])
             h = keep_images(h, g["path"])
-            if g["path"].endswith("/" + SOVEREIGNTY_GUIDE):
-                h = f'<p class="opening">{html.escape(SITE_TEXT["sovereignty_opening"])}</p>' + h
             notes_soup = BeautifulSoup(notes_html, "lxml")
             autolink(notes_soup, notes_soup)
             notes_html = "".join(str(x) for x in (notes_soup.body or notes_soup).children)
+            notes_html = link_supra(notes_html, g["path"], v["num"], note_pages)
             if nums:
                 h += ('<section class="notes" aria-labelledby="notes-h"><h2 id="notes-h">Notes</h2>'
                       + (f"<p><em>{html.escape(accessed)}</em></p>" if accessed else "") + notes_html + "</section>")
@@ -1146,11 +1144,12 @@ def build(src: Path) -> None:
         h = html_of(body_nodes)
         if key == "forms":
             h = subheadings(h, "h3")
-            accessed, notes_html, nums = render_notes(b["forms_notes"], b["soup"])
-            h = link_note_refs(h, nums)
+            accessed, notes_html, nums = render_notes(b["forms_notes"], b["soup"], "f")
+            h = link_note_refs(h, nums, "f")
             notes_soup = BeautifulSoup(notes_html, "lxml")
             autolink(notes_soup, notes_soup)
             notes_html = "".join(str(x) for x in (notes_soup.body or notes_soup).children)
+            notes_html = link_supra(notes_html, path, "f", note_pages)
             if nums:
                 h += ('<section class="notes" aria-labelledby="notes-h"><h2 id="notes-h">Notes</h2>'
                       + (f"<p><em>{html.escape(accessed)}</em></p>" if accessed else "") + notes_html + "</section>")
@@ -1177,11 +1176,11 @@ def build(src: Path) -> None:
 
     nn_side = {"label": "Resources for Native Nations",
                "links": [{"href": p, "label": "Introduction" if t == "Introduction" else t} for t, p, _ in nn_pages]
-                        + ([{"href": f"{RNN}/native-nations-and-the-law.html", "label": "Native Nations and the Law"}] if vol17 else [])}
+                        + ([{"href": f"{RNN}/native-nations-and-the-law.html", "label": "Native Nations and the Law"}] if nnl_volume else [])}
     compact = lambda x: re.sub(r"[^A-Za-z0-9]", "", x)
     rnn_anchor = {"aNAT": f"{RNN}/for-all-native-nations.html", "fmNationMaps": f"{RNN}/index.html#nation-maps"}
     nnl_path = f"{RNN}/native-nations-and-the-law.html"
-    if vol17:
+    if nnl_volume:
         rnn_anchor["rnnNNL"] = nnl_path
     for v in b["volumes"]:
         for g in v["guides"]:
@@ -1193,7 +1192,9 @@ def build(src: Path) -> None:
                 rnn_anchor.setdefault("pn" + compact(n.get_text(" ")), f"{path}#{slugify(n.get_text(' '))}")
         for ref in ENTRY_REF_RE.findall(text_of(body)):
             for r_ in ref.split("; "):
-                rnn_anchor.setdefault("e" + r_.replace("-", "") + "NAT", f"{path}#e{r_.replace('-', '')}")
+                eid = "e" + r_.replace("-", "")
+                rnn_anchor.setdefault(eid + "NAT", f"{path}#{eid}")
+                rnn_anchor.setdefault(eid + "n" + compact(t), f"{path}#{eid}")
 
     def rnn_resolver(a_id):
         return rnn_anchor.get(a_id)
@@ -1207,14 +1208,12 @@ def build(src: Path) -> None:
                 autolink(n, r_soup)
         h = html_of(body)
         if t == "Introduction":
-            h = cover(rgroups[0][1]) + OPENING_MARK + h
+            h = cover(rgroups[0][1]) + h
         h = fix_page_refs(h, path, rnn_resolver, guide_paths, missing)
         h = link_quoted_titles(h, path, guide_paths)
         h = link_named_refs(h, path, name_map)
         h = link_guide_mentions(h, path, guide_paths)
         h = keep_images(h, path)
-        if t == "Introduction":
-            h = h.replace(OPENING_MARK, f'<p>{html.escape(SITE_TEXT["rnn_opening"])}</p>', 1)
         files = []
         if t == "Introduction":
             files = dl.files("3 Resources for Native Nations", "Resources for Native Nations", "native-nations")
@@ -1226,13 +1225,12 @@ def build(src: Path) -> None:
                       downloads=dl.block("the whole of Resources for Native Nations",
                                          "The whole of Resources for Native Nations as a file", files)))
 
-    if vol17:
-        v17 = next(v for v in b["volumes"] if v["num"] == 17)
-        glist = "".join(f'<li><a href="{rel(nnl_path, g["path"])}">{html.escape(g["title"])}</a></li>' for g in v17["guides"])
+    if nnl_volume:
+        glist = "".join(f'<li><a href="{rel(nnl_path, g["path"])}">{html.escape(g["title"])}</a></li>' for g in nnl_volume["guides"])
         site.add(Page(path=nnl_path, title="Native Nations and the Law", part="native", side=nn_side,
                       crumbs=[{"label": "Resources for Native Nations", "href": f"{RNN}/index.html"}],
-                      body=html_of(v17["intro"]) + f'<p>{SITE_TEXT["nnl_copy"]} '
-                           f'<a href="{rel(nnl_path, vol17)}">Volume 17: {html.escape(v17["name"])}</a>.</p><ul>{glist}</ul>',
+                      body=html_of(nnl_volume["intro"]) + f'<p>{SITE_TEXT["nnl_copy"]} '
+                           f'<a href="{rel(nnl_path, vol_paths[nnl_volume["num"]])}">Volume {nnl_volume["num"]}: {html.escape(nnl_volume["name"])}</a>.</p><ul>{glist}</ul>',
                       checked=edition_line))
 
     # ---- Finder, home, about
@@ -1263,7 +1261,11 @@ def build(src: Path) -> None:
         if page.part in ("directory", "concepts", "native"):
             page.body = link_phones(page.body)
     search_data = search_records(site.pages.values(), repeated)
+    # The Where Do I Start? pages, the lists by section for every county and the "Start here" boxes. They come after the
+    # search's records are made: what they hold is in the guides and entries already.
+    start = start_page.add_pages(site, finder_data, guide_paths, link_quoted_titles, link_phones, dir_side, edition_line)
     site.write()
+    start.data()
     print(f"downloads: {dl.copy(OUT)} files")
     import json as _json2
     (OUT / "assets" / "search-data.js").write_text(
@@ -1298,7 +1300,7 @@ def build(src: Path) -> None:
     guide_paths_used = sorted({g["href"] for p in finder_data["problems"] for g in p["guides"]})
     note_ids: dict[str, int] = {}
     for path in guide_paths_used:
-        for i in set(re.findall(r'\bid="([nr]-\d+)"', site.pages[path].body)):
+        for i in set(re.findall(r'\bid="([nr]-(?:\d+|f)-\d+)"', site.pages[path].body)):
             note_ids[i] = note_ids.get(i, 0) + 1
     unique_notes = all(v == 1 for v in note_ids.values())
     (parts_dir / "guides").mkdir(parents=True, exist_ok=True)
@@ -1369,7 +1371,7 @@ def booklet_part(page, known: set, problems: list) -> dict:
                 if m:
                     sections.append(cur)
                 continue
-            if "group-label" in cls or "page-note" in cls:
+            if "group-label" in cls or "page-note" in cls or "start-box" in cls:
                 continue
             if cur is None and n.name == "p" and n.get_text().lstrip().startswith("On this page:"):
                 continue
@@ -1386,7 +1388,7 @@ def booklet_whole(page, known: set, problems: list) -> dict:
             "html": booklet_fragment(list(soup.contents), page, known, problems)}
 
 
-NOTE_ID = re.compile(r"[nr]-\d+")
+NOTE_ID = re.compile(r"[nr]-(?:\d+|f)-\d+")
 
 
 def booklet_guide(page, known: set, problems: list, unique_notes: bool) -> dict:
@@ -1699,7 +1701,7 @@ of New York State, with plain-language guides to the law. Edition {html.escape(S
       "and the guides on that problem.")}{card("directory/index.html", covers.get("directory", ""), "Directory",
       "Statewide and national programs, then each area and each of the 62 counties, in fourteen sections from "
       "courts to crisis hotlines.")}{card("concepts/index.html", covers.get("concepts", ""), "Basic Legal Concepts",
-      "Short explanations of common legal problems, in 19 volumes, with the source for each point, a Glossary "
+      f"Short explanations of common legal problems, in {len(b["volumes"])} volumes, with the source for each point, a Glossary "
       "and Common Forms.")}{card("native-nations/index.html", covers.get("native", ""), "Resources for Native Nations",
       "Legal help and government programs for all Native nations, and a section for each Nation in and around "
       "New York.")}</div>
