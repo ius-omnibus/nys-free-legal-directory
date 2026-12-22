@@ -43,12 +43,12 @@ TEXT = {
     "about": ["These lines are about you, not about what happened. Some laws, programs and safe ways to get help are "
               "different for a veteran, a teenager or someone who is Deaf, for example. What you choose adds the parts "
               "that fit you: what can change, people to call and guides to read.",
-              ["Start with two or three that feel important, or that affect your daily life.",
+              ["Two or three lines can be enough to start: the ones that feel important, or that affect your daily life.",
                "Each one adds its own part. More choices bring more detail, and more to read.",
-               "Open a heading, then tap or drag along a line. Between two choices, you get the help for both.",
+               "Each heading opens to show its lines. A tap or a drag moves the button along a line, and between two choices, you get the help for both.",
                "“It’s complicated” brings as much help as “yes”. “Not sure” brings everything for that line.",
-               "Skip anything you like. A line left alone adds nothing."],
-              "Then press Show cards. Your choices stay on this page: they are not sent, not kept, and not put in the "
+               "Any line can be skipped. A line left alone adds nothing."],
+              "The “Show cards” button brings up the parts for your choices. Your choices stay on this page: they are not sent, not kept, and not put in the "
               "address."],
     "columns": ["If this is you", "Potential next steps: a few of many options", "Free legal help for this"],
     "reach": "What its own page says about privacy, police and reports",
