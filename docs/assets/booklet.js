@@ -1,13 +1,12 @@
 /* Booklet view: a directory page cut down to the sections the finder chose.
-   The choices ride after the # in the address (#s=2.1,1.2&p=30), which is not sent to the server. */
+   The choices (s=2.1,1.2&p=30) come from the finder and are not in the address (state.js). */
 (function(){
-  var q = new URLSearchParams(location.hash.length > 1 ? location.hash.slice(1) : location.search), s = q.get('s');
+  var q = new URLSearchParams(window.STATE ? STATE.get() : ''), s = q.get('s');
   if(!s) return;
   var want = s.split(',').filter(function(x){ return /^\d\.\d$/.test(x); });
   var main = document.getElementById('main'); if(!main || !want.length) return;
   var root = document.documentElement.getAttribute('data-root') || '';
   var state = '#' + q.toString();
-  if(location.search) history.replaceState(null, '', location.pathname + state);
   function el(tag, attrs, text){ var e = document.createElement(tag); for(var k in attrs) e.setAttribute(k, attrs[k]); if(text != null) e.textContent = text; return e; }
   function listOf(a){ return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
 

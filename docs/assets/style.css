@@ -227,3 +227,77 @@ ul.booklet-one li{margin:.3rem 0}
   /* A printed page shows where each outside link leads, unless the link's words are the address already. */
   main a[href^="http"]:not(.url)::after{content:" (" attr(href) ")";font-size:.9em;font-weight:400}
 }
+/* ---- Where Do I Start? ---- */
+main:has(>.start-page){max-width:none}
+main:has(>.start-page)>p,.start-page>p,.start-page>section,#start-tools{max-width:var(--max)}
+.danger-box{border:3px solid #b00020;border-radius:8px;padding:.25rem 1rem .75rem;margin:1.25rem 0}
+.danger-box h2{border:0;margin:.4rem 0 .2rem;padding:0;font-size:1.25rem}
+.danger-box p{margin:.3rem 0}
+.danger-box .big{font-size:1.4rem;font-weight:700}
+.danger-list{columns:19rem;column-gap:2rem;padding-left:1.2rem;margin:.4rem 0 0}
+.danger-list li{break-inside:avoid;margin:.3rem 0}
+.start-form{margin:1.25rem 0 0}
+.start-form label{font-weight:700;display:block;margin-bottom:.25rem}
+.start-form .row{display:flex;gap:.5rem;flex-wrap:wrap}
+.start-form input{font:inherit;padding:.5rem;flex:1 1 16rem;max-width:30rem;border:2px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink)}
+.start-form p{font-size:.92rem;margin:.4rem 0 0}
+.start-page fieldset{border:1px solid var(--rule);border-radius:4px;margin:.75rem 0;padding:.35rem .8rem .6rem;min-width:0}
+.start-page legend{font-weight:700;padding:0 .3rem}
+.start-page .points{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem}
+.start-page .points label{padding:.2rem 0}
+.start-page label.check{display:block;margin:.35rem 0;padding-left:1.7rem;text-indent:-1.7rem}
+.start-page label.check input{margin:0 .35rem 0 0}
+.start-page input[type=radio],.start-page input[type=checkbox]{width:1.1rem;height:1.1rem;vertical-align:-.15rem}
+button.plain{font-weight:600;border:2px solid var(--accent);background:var(--paper);color:var(--ink);padding:.4rem 1rem}
+#start-results h2{font-size:1.25rem}
+#start-results h2:focus,.start-page tr:focus{outline:none}
+.start-group,.start-card{border:2px solid var(--rule);border-radius:8px;margin:.75rem 0;padding:0 1rem}
+.start-group>summary,.start-card>summary{font-weight:700;font-size:1.08rem;cursor:pointer;padding:.65rem 0}
+.start-page summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.start-group[open],.start-card[open]{padding-bottom:.75rem}
+.start-card{border-color:var(--accent)}
+.start-card.lens{border-style:dashed}
+.start-group .count{font-weight:400;font-size:.92rem;color:var(--muted)}
+.start-page h3{margin-top:1.75rem}
+.start-page .part{font-weight:700;margin:.8rem 0 .15rem}
+.start-page .part:first-child{margin-top:0}
+.start-page ul{margin:.15rem 0 .4rem;padding-left:1.2rem}
+.start-page li{margin:.25rem 0}
+.cell-title,.cell-label{font-weight:700;border-top:1px solid var(--rule);padding-top:.5rem;margin:.9rem 0 .4rem;color:var(--muted)}
+.more summary,.reach summary{cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:.15em;padding:.15rem 0}
+.reach{font-size:.92rem}
+.reach p{margin:.15rem 0 .4rem;border-left:3px solid var(--rule);padding-left:.6rem}
+table.start{font-size:.95rem;table-layout:fixed}
+table.start th{overflow-wrap:break-word}
+table.start thead th{background:var(--band)}
+table.start thead th:nth-child(1){width:24%}
+table.start thead th:nth-child(3){width:24%}
+table.start tbody th{font-weight:400}
+table.start tr.here>*{background:var(--mark)}
+.for-groups{font-size:.92rem}
+.start-page a[href^="tel:"],.start-page a[href^="sms:"]{white-space:nowrap}
+/* A wide screen gives the steps two columns; a phone stacks the three parts of each card, each with its label. */
+.start-page .cell-label{display:none}
+@media (min-width:62rem){table.start .steps{columns:2;column-gap:1.5rem}table.start .steps ul,table.start .steps li{break-inside:avoid}table.start .steps .part{break-after:avoid}}
+@media (max-width:47.99rem){
+  .start-group{padding:0 .6rem}
+  table.start,table.start tbody,table.start tr,table.start th,table.start td{display:block;width:auto}
+  table.start thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table.start tr{border:2px solid var(--rule);border-radius:8px;margin:.9rem 0;padding:.6rem .8rem}
+  table.start tbody th,table.start td{border:0;padding:0}
+  .start-page .cell-label{display:block}
+  .card-title{font-size:1.1rem}
+}
+.start-box{border:2px solid var(--accent);border-radius:8px;padding:.4rem 1rem .6rem;margin:0 0 1.5rem;max-width:var(--max)}
+.start-box h2{border:0;margin:.2rem 0;padding:0;font-size:1.15rem}
+.start-box ul{list-style:none;padding:0;margin:0}
+.start-box li{margin:.2rem 0}
+.copy-link{display:inline-flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0}
+.copy-link input{font:inherit;padding:.3rem;width:min(24rem,100%)}
+@media print{
+  .quick-exit,.start-form,#about-you,#picker,.start-box,.copy-link,.adv-actions{display:none}
+  .start-page tr,.start-card{break-inside:avoid-page}
+  /* "Print these cards" prints the results alone. */
+  .print-cards .start-page>*:not(#start-tools),.print-cards #start-tools>*:not(#start-results){display:none}
+  .print-cards .checked{display:none}
+}

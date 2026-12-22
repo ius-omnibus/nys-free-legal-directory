@@ -1,17 +1,13 @@
 /* The whole booklet on one page: any Nation pages chosen, whole, then the county, Statewide and National
-   pages cut down to the sections the finder chose, joined so that they print in one piece. With g=1 in the address the guides are
+   pages cut down to the sections the finder chose, joined so that they print in one piece. With g=1 among the choices the guides are
    printed in full after them; without it they are a list of links.
-   The choices ride after the # in the address, which is not sent to the server. */
+   The choices come from the finder and are not in the address (state.js). */
 (function(){
   var D = window.FINDER_DATA, top = document.getElementById('booklet-top'), body = document.getElementById('booklet-body');
   var status = document.getElementById('booklet-status');
   if(!D || !top || !body) return;
   var root = document.documentElement.getAttribute('data-root') || '';
-  var q = new URLSearchParams(location.hash.length > 1 ? location.hash.slice(1) : location.search.slice(1));
-  var state = '#' + q.toString();
-  if(location.search) history.replaceState(null, '', location.pathname + state);
-  /* Other choices typed or pasted into the address make another booklet. */
-  window.addEventListener('hashchange', function(){ location.reload(); });
+  var q = new URLSearchParams(STATE.get());
   function el(tag, attrs, text){ var e = document.createElement(tag); for(var k in attrs) e.setAttribute(k, attrs[k]); if(text != null) e.textContent = text; return e; }
   function say(text){ status.textContent = text; }
   function listOf(a){ return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
@@ -77,6 +73,7 @@
     if(guides.length && (pages.length || wholes.length || !full)) acts.appendChild(el('a', {href:version(!full)}, !full ? 'The booklet with the guides in full' : wholes.length ? 'The booklet without the guides' : 'The booklet without the guides (directory only)'));
     acts.appendChild(el('a', {href:finderLink}, 'Change the choices in the finder'));
     top.appendChild(acts);
+    acts.appendChild(STATE.copier(q.toString(), 'this booklet'));
     var nav = el('nav', {'aria-label':'Parts of the booklet', 'class':'booklet-contents'}), ol = el('ol');
     nav.appendChild(el('h2', {}, 'Parts of the booklet')); nav.appendChild(ol); top.appendChild(nav);
 
