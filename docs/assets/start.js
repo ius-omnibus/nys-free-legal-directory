@@ -68,29 +68,68 @@
   /* A point that says nothing needs to change: hearing, English is fine, no disability, no faith. */
   function says(point){ return !/^(hearing|english|none|ok)$/.test(point); }
 
-  /* The sliders are radio buttons, so a click, a tap and the arrow keys need nothing here. This adds dragging: from
-     anywhere on a line that runs across, and from the stop chosen on one that runs down a phone's screen, where a finger
-     anywhere else scrolls the page. */
+  /* The sliders are radio buttons, one for each stop and one for between each two, so the arrow keys and a screen reader
+     need nothing here. This lets the knob rest wherever it is let go: close to a stop it means that stop, and anywhere
+     else both stops beside it. It is dragged from anywhere on a line that runs across, and by the knob on one that runs
+     down a phone's screen, where a finger anywhere else scrolls the page. A press on the track puts the knob there, and
+     a press on a stop's words puts it at the stop. */
+  var CLOSE = .2;
+  function stopsOf(line){ return Array.prototype.filter.call(line.children, function(l){ return !l.classList.contains('between'); }); }
+  function runsDown(line){ return getComputedStyle(line).flexDirection === 'column'; }
+  /* Draws the knob at a place on the line: 0 is the first stop, 1.5 halfway from the second to the third. */
+  function draw(line, at){
+    var stops = stopsOf(line), i = Math.min(Math.floor(at), stops.length - 1), mid = line.querySelector('.between input:checked');
+    stops.forEach(function(s, k){ s.classList.toggle('at', at >= 0 && k === i); });
+    line.style.setProperty('--f', at >= 0 ? at - i : 0);
+    line.parentNode.querySelector('.where').textContent = mid ? mid.parentNode.textContent.replace(/^b/, 'B') + '.' : '';
+  }
+  /* The knob where the radio button chosen stands. */
+  function sync(line){
+    var i = line.querySelector('input:checked');
+    draw(line, i ? Array.prototype.indexOf.call(line.children, i.parentNode) / 2 : -1);
+  }
+  function syncAll(){ Array.prototype.forEach.call(document.querySelectorAll('.slider .line'), sync); }
+  function spots(line, down){
+    return stopsOf(line).map(function(s){ var r = s.querySelector('.stop').getBoundingClientRect(); return down ? r.top + r.height / 2 : r.left + r.width / 2; });
+  }
+  /* The knob to a point on the screen, and the radio button for that place chosen. */
+  function rest(line, down, xy){
+    var c = spots(line, down), i = 0, last = c.length - 1;
+    while(i < last - 1 && xy > c[i + 1]) i++;
+    var at = i + Math.max(0, Math.min(1, (xy - c[i]) / (c[i + 1] - c[i]))), near = Math.round(at);
+    var input = line.children[Math.abs(at - near) <= CLOSE ? near * 2 : i * 2 + 1].querySelector('input');
+    input.checked = true; draw(line, at);
+    return input;
+  }
+  var dragged = false, onKnob = false;
   $('lens-form').addEventListener('pointerdown', function(e){
+    dragged = onKnob = false;
     var line = e.target.closest('.line'); if(!line || e.button) return;
-    var down = getComputedStyle(line).flexDirection === 'column';
-    if(down && e.pointerType !== 'mouse' && !e.target.matches('input:checked ~ .stop')) return;
-    var stops = Array.prototype.map.call(line.querySelectorAll('.stop'), function(s){
-      var r = s.getBoundingClientRect(); return {at:down ? r.top + r.height / 2 : r.left + r.width / 2, input:s.parentNode.querySelector('input')};
-    });
-    var from = down ? e.clientY : e.clientX, moved = false;
+    var down = runsDown(line), from = down ? e.clientY : e.clientX, off = 0;
+    onKnob = e.target.classList.contains('knob');
+    if(down && e.pointerType !== 'mouse' && !onKnob) return;
+    if(onKnob){ var r = e.target.getBoundingClientRect(); off = from - (down ? r.top + r.height / 2 : r.left + r.width / 2); }
     function move(ev){
-      var at = down ? ev.clientY : ev.clientX;
-      if(!moved && Math.abs(at - from) < 6) return;
-      if(!moved){ moved = true; line.setPointerCapture(e.pointerId); }
-      stops.reduce(function(a, b){ return Math.abs(b.at - at) < Math.abs(a.at - at) ? b : a; }).input.checked = true;
+      var xy = down ? ev.clientY : ev.clientX;
+      if(!dragged && Math.abs(xy - from) < 6) return;
+      if(!dragged){ dragged = true; line.setPointerCapture(e.pointerId); }
+      rest(line, down, xy - off);
     }
-    function end(){
+    function end(ev){
+      if(dragged && ev.type === 'pointerup') move(ev);
       line.removeEventListener('pointermove', move); line.removeEventListener('pointerup', end); line.removeEventListener('pointercancel', end);
-      if(moved){ var i = line.querySelector('input:checked'); if(i) i.focus({preventScroll:true}); counts(); }
+      if(dragged){ var i = line.querySelector('input:checked'); if(i) i.focus({preventScroll:true}); counts(); }
     }
     line.addEventListener('pointermove', move); line.addEventListener('pointerup', end); line.addEventListener('pointercancel', end);
   });
+  $('lens-form').addEventListener('click', function(e){
+    var line = e.target.closest('.line'); if(!line || !e.detail || e.target.tagName === 'INPUT') return;
+    if(dragged || onKnob){ e.preventDefault(); dragged = onKnob = false; return; }
+    var down = runsDown(line), r = line.querySelector('.stop').getBoundingClientRect();
+    if(down ? e.clientX > r.right + 4 : e.clientY > r.bottom + 2) return;
+    e.preventDefault(); rest(line, down, down ? e.clientY : e.clientX).focus({preventScroll:true}); counts();
+  });
+  $('lens-form').addEventListener('change', function(e){ sync(e.target.closest('.slider').querySelector('.line')); });
 
   /* Each heading over the sliders says how many choices are made under it, so a closed one still shows them. */
   function counts(){
@@ -100,8 +139,8 @@
     });
   }
   $('lens-form').addEventListener('change', counts);
-  $('lens-form').addEventListener('reset', function(){ setTimeout(counts, 0); });
-  window.addEventListener('pageshow', counts);
+  $('lens-form').addEventListener('reset', function(){ setTimeout(function(){ syncAll(); counts(); }, 0); });
+  window.addEventListener('pageshow', function(e){ if(!e.persisted) syncAll(); counts(); });
 
   /* A card: a general one is copied from its row in the tables, one for a group comes from start-cards.js. */
   function cardOf(id){

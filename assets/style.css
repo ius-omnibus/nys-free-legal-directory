@@ -204,7 +204,7 @@ ul.tree>li li{font-weight:400}
   .chips button[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-5px}
   header.site nav a[aria-current=page]{border-bottom-color:CanvasText}
   .slider .line::before,.slider .line label::before{forced-color-adjust:none;background:CanvasText!important}
-  .slider .line input:checked~.stop::before,.slider .knob{forced-color-adjust:none;border-color:Highlight!important;background:Highlight!important}
+  .slider .knob{forced-color-adjust:none;border-color:Highlight!important;background:Highlight!important}
   .slider .aside label:has(:checked){outline:3px solid Highlight;outline-offset:-3px}
 }
 /* Quick exit: always in reach at the bottom corner of the window. */
@@ -265,8 +265,8 @@ main:has(>.start-page)>p,.start-page>p,.start-page>section,#start-tools{max-widt
 .start-form p{font-size:.92rem;margin:.4rem 0 0}
 .start-page fieldset{border:1px solid var(--rule);border-radius:4px;margin:.75rem 0;padding:.35rem .8rem .6rem;min-width:0}
 .start-page legend{font-weight:700;padding:0 .3rem}
-/* The sliders: a line with a stop for each choice and its words under it. The knob shows only at a stop; "not sure" and
-   "rather not say" are buttons beside the line, and choosing one takes the knob away. */
+/* The sliders: a line with a stop for each choice and its words under it. The knob rests anywhere on the line; "not sure"
+   and "rather not say" are buttons beside the line, and choosing one takes the knob away. */
 .start-page .slider{border:0;border-top:1px solid var(--rule);border-radius:0;margin:0;padding:.9rem 0 1.1rem;display:grid;grid-template-columns:1fr auto;gap:.5rem 1rem;align-items:start}
 /* A floated legend takes its place in the grid like any other part. */
 .slider legend{float:left;grid-area:1/1;padding:.2rem 0}
@@ -277,39 +277,40 @@ main:has(>.start-page)>p,.start-page>p,.start-page>section,#start-tools{max-widt
 .slider .stop::before{content:"";position:absolute;inset:.35rem;border:.15rem solid var(--rule);border-radius:50%;background:var(--paper)}
 .slider label:hover .stop::before{border-color:var(--accent)}
 .start-page .slider input[type=radio]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+/* A press on a line lands on its words or its track: start.js reads where. */
+.start-page .slider .line input[type=radio]{pointer-events:none}
 .slider input:checked~span{font-weight:700}
-.slider .line input:checked~.stop::before{inset:.1rem;border-color:var(--accent);background:var(--accent)}
-.slider .line input:focus-visible~.stop{outline:3px solid var(--accent);outline-offset:3px;border-radius:50%}
-.slider .knob{display:none}
 .slider .n3{--n:3}.slider .n4{--n:4}.slider .n8{--n:8}
-.slider .line:has(label:nth-of-type(1) :checked){--i:0}
-.slider .line:has(label:nth-of-type(2) :checked){--i:1}
-.slider .line:has(label:nth-of-type(3) :checked){--i:2}
-.slider .line:has(label:nth-of-type(4) :checked){--i:3}
-.slider .line:has(label:nth-of-type(5) :checked){--i:4}
-.slider .line:has(label:nth-of-type(6) :checked){--i:5}
-.slider .line:has(label:nth-of-type(7) :checked){--i:6}
-.slider .line:has(label:nth-of-type(8) :checked){--i:7}
-.slider .line:has(:checked) .knob{display:block;position:absolute;z-index:1;top:0;left:calc((var(--i) + .5)*100%/var(--n));width:1.6rem;height:1.6rem;margin-left:-.8rem;border:.15rem solid var(--paper);border-radius:50%;background:var(--accent);box-shadow:0 0 0 .15rem var(--accent);cursor:grab;touch-action:none;transition:left .15s}
+/* The knob belongs to the stop before it (start.js marks that stop and gives --f, how far it is towards the next one). */
+.slider .knob{display:none;position:absolute;z-index:1;top:0;left:calc(50% + var(--f,0)*100%);width:1.6rem;height:1.6rem;margin-left:-.8rem;border:.15rem solid var(--paper);border-radius:50%;background:var(--accent);box-shadow:0 0 0 .15rem var(--accent);cursor:grab;touch-action:none}
+.slider .at .knob{display:block}
+.slider .line:has(input:focus-visible) .knob{outline:3px solid var(--accent);outline-offset:4px}
+/* Between two stops: no width of its own, so it stands halfway. Its words show under the line. */
+.slider .line .between{flex:none;width:0;padding:0;pointer-events:none}
+.start-page .slider .line .between input{left:-.8rem;width:1.6rem;height:1.6rem}
+.slider .between span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.slider .line label:has(+.between :checked)>span,.slider .between:has(:checked)+label>span{font-weight:700}
+.slider .where{grid-area:3/1/4/3;margin:0;font-size:.92rem;color:var(--muted)}
+.slider .where:empty{display:none}
 .slider .aside{display:flex;flex-wrap:wrap;gap:.5rem;grid-area:1/2}
 .slider .aside label{position:relative;border:2px solid var(--rule);border-radius:2rem;padding:.2rem .9rem;font-size:.92rem;cursor:pointer}
 .slider .aside label:has(:checked){border-color:var(--accent);background:var(--band)}
 .slider .aside input:checked~span::before{content:"✓ " / ""}
 .slider .aside label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.slider .line:has(:checked) .knob{transition:none}}
 /* A phone: a line with four stops or more runs down the screen, with the words beside each stop. */
 @media (max-width:47.99rem){
   .slider .line:not(.few){flex-direction:column}
-  /* Each row can grow with its words, so each draws its own piece of the line, and the stop chosen is itself the knob. */
+  /* Each row can grow with its words, so each draws its own piece of the line. */
   .slider .line:not(.few)::before{display:none}
   .slider .line:not(.few) label{flex:none;min-height:2.7rem;flex-direction:row;align-items:flex-start;text-align:left;line-height:1.25;gap:.7rem;padding:.55rem 0;font-size:1rem}
-  .slider .line:not(.few) label:not(:last-of-type)::before{content:"";position:absolute;top:1.35rem;left:.8rem;width:.3rem;height:100%;margin-left:-.15rem;background:var(--rule);pointer-events:none}
+  .slider .line:not(.few) label:not(:last-of-type,.between)::before{content:"";position:absolute;top:1.35rem;left:.8rem;width:.3rem;height:100%;margin-left:-.15rem;background:var(--rule);pointer-events:none}
   .slider .line:not(.few) label>span{padding-top:.17rem}
-  .slider .line:not(.few) input:checked~.stop{cursor:grab;touch-action:none}
+  .slider .line:not(.few) .between{width:auto;min-height:0;height:0;padding:0}
+  .start-page .slider .line:not(.few) .between input{left:0;top:-.8rem}
   .slider .line:not(.few) .stop{margin:0}
-  .slider .line:not(.few):has(:checked) .knob{display:none}
+  .slider .line:not(.few) .knob{left:.8rem;top:calc(.55rem + var(--f,0)*100%)}
   .slider legend{grid-area:1/1/2/3}
-  .slider .aside{grid-area:3/1/4/3}
+  .slider .aside{grid-area:4/1/5/3}
 }
 .slider-group{border-top:1px solid var(--rule)}
 .slider-group>summary{font-weight:700;font-size:1.05rem;cursor:pointer;padding:.7rem 0}

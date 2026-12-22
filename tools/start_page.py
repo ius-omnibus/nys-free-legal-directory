@@ -42,7 +42,8 @@ TEXT = {
                "and not put in the address.",
     "about": "This part can be skipped, and one or two lines are enough. "
              "The lines are under seven headings. Laws, services and safe ways to get help can "
-             "differ with these. Every line starts at “rather not say”, and any of them can be left there. “It’s "
+             "differ with these. Every line starts at “rather not say”, and any of them can be left there. The "
+             "button can rest anywhere on a line, and between two choices it brings up the help for both. “It’s "
              "complicated” brings up as much help as “yes”. The choices stay on this page: they are not sent, not kept, "
              "and not put in the address.",
     "columns": ["If this is you", "Potential next steps: a few of many options", "Free legal help for this"],
@@ -345,17 +346,20 @@ class Builder:
 
     def lens_form(self) -> str:
         """The sliders. Each is a set of radio buttons drawn as a line with stops: unlike a browser's own slider, it can
-        stand at no stop at all, and a screen reader hears each stop's words. start.js adds dragging."""
+        stand at no stop at all, and a screen reader hears each stop's words. Between two stops is a radio button too, so
+        the arrow keys and a screen reader reach it. start.js lets the button rest anywhere on the line."""
         out = OrderedDict()
         for i, s in enumerate(sc.sliders(self.lenses)):
             def radio(points, words, mark="", on=""):
                 return f'<label><input type="radio" name="about-{i}" value="{" ".join(points)}"{on}>{mark}<span>{esc(words)}</span></label>'
             n = len(s["stops"])
-            stops = "".join(radio(points, words, '<i class="stop"></i>') for words, points in s["stops"])
+            stops = [radio(points, words, '<i class="stop"></i><i class="knob"></i>') for words, points in s["stops"]]
+            between = [radio(points, words).replace("<label>", '<label class="between">') for words, points in s["between"]] + [""]
+            line = "".join(a + b for a, b in zip(stops, between))
             buttons = "".join(radio(points, words) for words, points in s["buttons"])
             out.setdefault(s["heading"], []).append(f'<fieldset class="slider"><legend>{esc(s["name"])}</legend>'
-                       f'<div class="line n{n}{" few" if n < 4 else ""}">{stops}<i class="knob"></i></div>'
-                       f'<div class="aside">{buttons}{radio(s["unsure"], "not sure")}{radio([], "rather not say", on=" checked")}</div></fieldset>')
+                       f'<div class="line n{n}{" few" if n < 4 else ""}">{line}</div><p class="where" aria-hidden="true"></p>'
+                       f'<div class="aside">{buttons}{radio(s["unsure"], "not sure")}{radio([], s["unsaid"], on=" checked")}</div></fieldset>')
         # Closed until opened; start.js says on a heading how many choices are made under it.
         return "".join(f'<details class="slider-group"><summary>{esc(h)} <span class="count"></span></summary>{"".join(fs)}</details>' for h, fs in out.items())
 

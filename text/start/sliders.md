@@ -3,9 +3,13 @@
 One `##` part is one slider under "Anything about you that might change what helps?", in the page's order. A line that
 starts with `#` is a heading of the page, closed until it is opened. Each line of a slider is a stop: the words shown,
 then the points in lenses.md it stands for (a lens and a point; more than one, with commas). `none` is a point that
-brings nothing up. The page adds two buttons to each slider: "not sure" (the point ns of every lens the slider names,
-which brings up every card for them) and "rather not say" (nothing at all). "Button:" adds one more button beside them.
-"Not sure also:" names points of the slider that "not sure" stands for too. All start at "rather not say".
+brings nothing up. The slider's button can rest anywhere on the line: between two stops, it stands for the points of
+both. The page adds two buttons to each slider: "not sure" (the point ns of every lens the slider names, which brings up
+every card for them) and "rather not say" (nothing at all). "Button:" adds one more button beside them. "Not sure also:"
+names points of the slider that "not sure" stands for too. "Rather not say:" gives that button other words, for a line
+that may not apply to someone and has no stop that says so. All start at "rather not say".
+
+Things that can be true together (served in the past, and in the Reserve now) are on lines of their own.
 
 # Place, age and language
 
@@ -60,11 +64,26 @@ which brings up every card for them) and "rather not say" (nothing at all). "But
 - some hearing and sight loss = hear.deafblind
 - yes = hear.deafblind
 
-## Pregnancy and parenting
-- neither = preg.none
-- pregnant = preg.pregnant
-- a pregnancy that ended = preg.ended
-- a new parent = preg.new
+## Pregnant
+- no = preg.none
+- it’s complicated = preg.pregnant
+- yes = preg.pregnant
+
+Not sure also: preg.pregnant
+
+## A pregnancy that ended
+- no = preg.none
+- it’s complicated = preg.ended
+- yes = preg.ended
+
+Not sure also: preg.ended
+
+## A new parent
+- no = preg.none
+- it’s complicated = preg.new
+- yes = preg.new
+
+Not sure also: preg.new
 
 # Immigration, Native identity and faith
 
@@ -120,15 +139,39 @@ Button: questioning = lgbt.questioning, gender.questioning
 ## Sex or gender on documents
 - matches me = docs.none
 - matches on some papers = docs.some
-- doesn’t match, or X would fit = docs.no
+- doesn’t match me = docs.no
+
+Rather not say: doesn’t apply, or rather not say
+
+## An X on documents
+- no = docs.none
+- would like one = docs.want
+- have one = docs.x
+
+Rather not say: doesn’t apply, or rather not say
 
 # Military service and farm work
 
-## Military service
-- never served = mil.none
-- served, now out = mil.out
-- Reserve or National Guard = mil.reserve
-- serving now = mil.serving
+## Served in the past
+- no = mil.none
+- it’s complicated = mil.out
+- yes = mil.out
+
+Not sure also: mil.out
+
+## Reserve or National Guard
+- no = mil.none
+- it’s complicated = mil.reserve
+- yes = mil.reserve
+
+Not sure also: mil.reserve
+
+## On active duty
+- no = mil.none
+- it’s complicated = mil.serving
+- yes = mil.serving
+
+Not sure also: mil.serving
 
 ## Family of someone who serves or served in the military
 - no = mil.none
@@ -142,11 +185,20 @@ Button: questioning = lgbt.questioning, gender.questioning
 
 # Courts and police
 
-## Criminal record
-- no record = rec.none
-- an arrest, no conviction = rec.arrest
-- a record, all sealed = rec.sealed
-- a conviction, not all sealed = rec.conviction
+## An arrest with no conviction
+- no = rec.none
+- it’s complicated = rec.arrest
+- yes = rec.arrest
+
+Not sure also: rec.arrest
+
+## A conviction
+- no = rec.none
+- yes, all sealed = rec.sealed
+- yes, some sealed = rec.sealed, rec.conviction
+- yes, none sealed = rec.conviction
+
+Not sure also: rec.sealed, rec.conviction
 
 ## A criminal case still open
 - no = rec.none
@@ -174,7 +226,9 @@ Not sure also: rec.parole
 - in the past = sex.past
 - now = sex.choice
 
-## Trading sex: whose choice
+## If you have traded sex: whose choice
 - my own = sex.choice
 - need, or it’s complicated = sex.forced
 - someone makes or made me = sex.forced
+
+Rather not say: doesn’t apply, or rather not say
