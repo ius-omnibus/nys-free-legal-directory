@@ -1,0 +1,635 @@
+{
+ "Adult": [],
+ "Answer": [],
+ "Bill": [],
+ "Certify (unemployment)": [],
+ "Exemption (bankruptcy)": [],
+ "Rule (regulation)": [],
+ "Stay": [],
+ "Violation": [],
+ "Agent to control disposition": [
+  "(?<!\\w)(?:[Aa]gents? (?:to control|for|named to control) (?:the )?disposition)(?!\\w)",
+  "(?<!\\w)(?:[Cc]ontrol (?:the )?disposition)(?!\\w)"
+ ],
+ "Aging out": [
+  "(?<!\\w)(?:[Aa]g(?:ing|es?|ed) out)(?!\\w)"
+ ],
+ "At-will employment": [
+  "(?<!\\w)(?:[Aa]t[- ]will)(?!\\w)",
+  "(?<!\\w)(?:[Ee]mployment at will)(?!\\w)"
+ ],
+ "Attorney for the Child": [
+  "(?<!\\w)(?:[Aa]ttorneys? for (?:the|a|each) [Cc]hild(?:ren)?)(?!\\w)"
+ ],
+ "Bankruptcy trustee": [
+  "(?<!\\w)(?:[Tt]rustee(?= .{0,80}bankrupt))(?!\\w)",
+  "(?<!\\w)(?:[Bb]ankruptcy trustees?)(?!\\w)",
+  "(?<!\\w)(?:Chapter (?:7|13) trustee)(?!\\w)"
+ ],
+ "Best interests of the child": [
+  "(?<!\\w)(?:[Bb]est interests?)(?!\\w)"
+ ],
+ "Character of discharge": [
+  "(?<!\\w)(?:[Cc]haracter of (?:the |a |your )?(?:discharge|service))(?!\\w)"
+ ],
+ "Confidential HIV-related information": [
+  "(?<!\\w)(?:HIV[- ]related information)(?!\\w)",
+  "(?<!\\w)(?:[Cc]onfidential HIV)(?!\\w)"
+ ],
+ "Donor (egg, sperm or embryo)": [
+  "(?<!\\w)(?:[Dd]onors?(?=.{0,80}(?:sperm|egg|embryo|parent)))(?!\\w)",
+  "(?<!\\w)(?:donor (?:sperm|eggs?))(?!\\w)"
+ ],
+ "Emancipation": [
+  "(?<!\\w)(?:[Ee]mancipat(?:ion|ed))(?!\\w)"
+ ],
+ "Exhausting administrative remedies": [
+  "(?<!\\w)(?:[Ee]xhaust(?:ing|ed|ion)?(?: of)?(?: all| its| the)? (?:administrative|remedies))(?!\\w)"
+ ],
+ "Expungement": [
+  "(?<!\\w)(?:[Ee]xpung(?:e|es|ed|ing|ement))(?!\\w)"
+ ],
+ "Guardianship for adults (Mental Hygiene Law Article 81)": [
+  "(?<!\\w)(?:Article 81)(?!\\w)"
+ ],
+ "Informal admission": [
+  "(?<!\\w)(?:[Ii]nformal(?:ly)?(?: admi\\w+|,))(?!\\w)"
+ ],
+ "Involuntary admission": [
+  "(?<!\\w)(?:[Ii]nvoluntar(?:y|ily) (?:admi\\w+|commit\\w*|hospital\\w*))(?!\\w)"
+ ],
+ "Lifetime (living) trust": [
+  "(?<!\\w)(?:(?:[Ll]ifetime|[Ll]iving|[Rr]evocable) trusts?)(?!\\w)"
+ ],
+ "Limited English proficiency (LEP)": [
+  "(?<!\\w)(?:[Ll]imited English)(?!\\w)",
+  "(?<!\\w)(?:LEP)(?!\\w)"
+ ],
+ "Limited scope representation (“unbundled” help)": [
+  "(?<!\\w)(?:[Ll]imited[- ]scope)(?!\\w)",
+  "(?<!\\w)(?:[Uu]nbundled)(?!\\w)"
+ ],
+ "Look-back period": [
+  "(?<!\\w)(?:[Ll]ook(?:s|ed)?[- ]back)(?!\\w)"
+ ],
+ "Marked limitation / Extreme limitation": [
+  "(?<!\\w)(?:(?:[Mm]arked|[Ee]xtreme) limitations?)(?!\\w)",
+  "(?<!\\w)(?:“marked” limitations?)(?!\\w)",
+  "(?<!\\w)(?:“?marked”? limitations?)(?!\\w)"
+ ],
+ "Medicaid estate recovery": [
+  "(?<!\\w)(?:[Ee]state recovery)(?!\\w)",
+  "(?<!\\w)(?:[Mm]edicaid (?:claim|recover\\w*))(?!\\w)"
+ ],
+ "Message of necessity": [
+  "(?<!\\w)(?:[Mm]essages? of necessity)(?!\\w)",
+  "(?<!\\w)(?:“message of necessity)(?!\\w)"
+ ],
+ "Non-driver ID": [
+  "(?<!\\w)(?:[Nn]on[- ]?driver (?:ID|identification|photo))(?!\\w)"
+ ],
+ "Nonpayment case": [
+  "(?<!\\w)(?:[Nn]on-?payment (?:cases?|proceedings?|petitions?|evictions?))(?!\\w)",
+  "(?<!\\w)(?:[Nn]onpayment)(?!\\w)"
+ ],
+ "Pendency (“stay put”)": [
+  "(?<!\\w)(?:[Pp]endency(?! of))(?!\\w)",
+  "(?<!\\w)(?:[Ss]tay[- ]put)(?!\\w)"
+ ],
+ "Perfecting an appeal": [
+  "(?<!\\w)(?:[Pp]erfect(?:ing|ed)?(?: (?:an|the))? appeal)(?!\\w)",
+  "(?<!\\w)(?:[Pp]erfecting)(?!\\w)",
+  "(?<!\\w)(?:[Pp]erfected)(?!\\w)"
+ ],
+ "Pre-need (prepaid) funeral agreement": [
+  "(?<!\\w)(?:[Pp]re-?need)(?!\\w)",
+  "(?<!\\w)(?:[Pp]repaid funeral)(?!\\w)"
+ ],
+ "Pre-sentence report": [
+  "(?<!\\w)(?:[Pp]re-?sentence)(?!\\w)"
+ ],
+ "Presumption of parentage (marital presumption)": [
+  "(?<!\\w)(?:[Pp]resum(?:ed|ption|es)\\b.{0,40}parent\\w*)(?!\\w)",
+  "(?<!\\w)(?:marital presumption)(?!\\w)"
+ ],
+ "Prior written notice law": [
+  "(?<!\\w)(?:[Pp]rior written notice)(?!\\w)"
+ ],
+ "Public comment period": [
+  "(?<!\\w)(?:[Pp]ublic comments?)(?!\\w)",
+  "(?<!\\w)(?:[Cc]omment period)(?!\\w)"
+ ],
+ "Retail installment contract": [
+  "(?<!\\w)(?:installment (?:sales? )?contracts?)(?!\\w)",
+  "(?<!\\w)(?:installment (?:credit )?(?:sale|loan)s?)(?!\\w)"
+ ],
+ "Special Tribal criminal jurisdiction": [
+  "(?<!\\w)(?:[Ss]pecial [Tt]ribal)(?!\\w)",
+  "(?<!\\w)(?:STCJ)(?!\\w)"
+ ],
+ "Special findings order": [
+  "(?<!\\w)(?:[Ss]pecial findings)(?!\\w)",
+  "(?<!\\w)(?:[Ss]pecial [Ii]mmigrant [Jj]uvenile)(?!\\w)"
+ ],
+ "Tenancy by the entirety": [
+  "(?<!\\w)(?:by the entirety)(?!\\w)"
+ ],
+ "Transfer penalty (penalty period)": [
+  "(?<!\\w)(?:[Tt]ransfer penalt\\w+)(?!\\w)",
+  "(?<!\\w)(?:[Pp]enalty period)(?!\\w)"
+ ],
+ "U visa certification (Form I-918, Supplement B)": [
+  "(?<!\\w)(?:I-918)(?!\\w)",
+  "(?<!\\w)(?:U[- ]visa certif\\w+)(?!\\w)"
+ ],
+ "Voluntary admission": [
+  "(?<!\\w)(?:[Vv]oluntar(?:y|ily) (?:admi\\w+|commit\\w*|patients?))(?!\\w)"
+ ],
+ "WARN notice": [
+  "(?<!\\w)(?:WARN)(?!\\w)"
+ ],
+ "Wage theft": [
+  "(?<!\\w)(?:[Ww]age theft)(?!\\w)",
+  "(?<!\\w)(?:[Uu]npaid wages)(?!\\w)",
+  "(?<!\\w)(?:[Uu]nderpaid)(?!\\w)"
+ ],
+ "Information (criminal charge)": [
+  "(?<!\\w)(?:[Ii]nformations?(?= (?:charg|accus|or (?:an )?indict)))(?!\\w)",
+  "(?<!\\w)(?:(?:indictment|complaint) or (?:an? )?information)(?!\\w)",
+  "(?<!\\w)(?:[Mm]isdemeanor information)(?!\\w)",
+  "(?<!\\w)(?:“information”)(?!\\w)"
+ ],
+ "Permit (parade or event permit)": [
+  "(?<!\\w)(?:(?:[Pp]arade|[Ee]vent|[Ss]ound|[Pp]ark|[Aa]ssembly) permits?)(?!\\w)",
+  "(?<!\\w)(?:[Pp]ermit for a (?:parade|march|rally|event))(?!\\w)"
+ ],
+ "Resources (SSI)": [
+  "(?<!\\w)(?:[Rr]esource limits?)(?!\\w)",
+  "(?<!\\w)(?:[Cc]ountable resources?)(?!\\w)"
+ ],
+ "Right to counsel (NYC)": [
+  "(?<!\\w)(?:[Rr]ight[- ]to[- ][Cc]ounsel)(?!\\w)"
+ ],
+ "Grounds (for divorce)": [
+  "(?<!\\w)(?:[Gg]rounds for (?:a )?divorce)(?!\\w)",
+  "(?<!\\w)(?:[Nn]o-fault)(?!\\w)",
+  "(?<!\\w)(?:irretrievabl\\w+)(?!\\w)",
+  "(?<!\\w)(?:[Gg]rounds, divorce)(?!\\w)"
+ ],
+ "Discharge (bankruptcy)": [
+  "(?<!\\w)(?:[Dd]ischarg(?:e|ed|es|ing|eable) (?:in bankruptcy|(?:of )?(?:the |most |student |some )?(?:debts?|loans?)))(?!\\w)",
+  "(?<!\\w)(?:[Bb]ankruptcy discharge)(?!\\w)",
+  "(?<!\\w)(?:[Dd]ischarge a debt)(?!\\w)"
+ ],
+ "Aboriginal rights (Canada)": [
+  "(?<!\\w)(?:[Aa]boriginal(?: and treaty)? rights?)(?!\\w)"
+ ],
+ "Custodian (Uniform Transfers to Minors Act)": [
+  "(?<!\\w)(?:Uniform Transfers to Minors)(?!\\w)",
+  "(?<!\\w)(?:UTMA)(?!\\w)"
+ ],
+ "Veto / Override": [
+  "(?<!\\w)(?:[Vv]eto(?:es|ed)?)(?!\\w)",
+  "(?<!\\w)(?:[Oo]verr(?:ide|ode)s?(?= .{0,20}veto))(?!\\w)"
+ ],
+ "Rent control": [
+  "(?<!\\w)(?:[Rr]ent[- ]control(?:led)?)(?!\\w)"
+ ],
+ "Rent stabilization": [
+  "(?<!\\w)(?:[Rr]ent[- ]stabiliz(?:ed|ation))(?!\\w)"
+ ],
+ "VAWA self-petition": [
+  "(?<!\\w)(?:VAWA)(?!\\w)",
+  "(?<!\\w)(?:[Ss]elf-petition\\w*)(?!\\w)"
+ ],
+ "Youth Part (Raise the Age)": [
+  "(?<!\\w)(?:[Yy]outh [Pp]arts?)(?!\\w)",
+  "(?<!\\w)(?:Raise the Age)(?!\\w)"
+ ],
+ "Fair Chance Process": [
+  "(?<!\\w)(?:[Ff]air [Cc]hance)(?!\\w)"
+ ],
+ "Normal wear and tear": [
+  "(?<!\\w)(?:(?:[Nn]ormal|[Oo]rdinary)(?: use and)? wear)(?!\\w)",
+  "(?<!\\w)(?:wear and tear)(?!\\w)"
+ ],
+ "Registration and status (Canada)": [
+  "(?<!\\w)(?:Indian Act)(?!\\w)",
+  "(?<!\\w)(?:[Rr]egistered (?:under|Indian))(?!\\w)",
+  "(?<!\\w)(?:[Ss]tatus card)(?!\\w)",
+  "(?<!\\w)(?:Certificate of Indian Status)(?!\\w)"
+ ],
+ "Runaway youth": [
+  "(?<!\\w)(?:[Rr]unaways?)(?!\\w)",
+  "(?<!\\w)(?:[Rr]unaway and [Hh]omeless)(?!\\w)"
+ ],
+ "Points (on a driving record)": [
+  "(?<!\\w)(?:[Pp]oints(?= (?:on|against|for|within|to|stay|system).{0,60}(?:licen|driv|record|DMV)))(?!\\w)",
+  "(?<!\\w)(?:[Dd]river violation points?)(?!\\w)",
+  "(?<!\\w)(?:(?:six|eleven|11|6|\\d+) (?:or more )?points)(?!\\w)"
+ ],
+ "Pro se / Self-represented": [
+  "(?<!\\w)(?:[Pp]ro se)(?!\\w)",
+  "(?<!\\w)(?:[Ss]elf-represent\\w+)(?!\\w)",
+  "(?<!\\w)(?:[Uu]nrepresented)(?!\\w)",
+  "(?<!\\w)(?:[Ww]ithout a lawyer)(?!\\w)",
+  "(?<!\\w)(?:represent(?:s|ing)? (?:themself|themselves|yourself))(?!\\w)"
+ ],
+ "Assignment": [
+  "(?<!\\w)(?:[Aa]ssignments? (?:of (?:the )?(?:lease|claim|contract|copyright|rights|debt|a lease)))(?!\\w)",
+  "(?<!\\w)(?:[Aa]ssign(?:s|ed|ing)? (?:the |a |its |their )?(?:lease|claim|contract|copyright))(?!\\w)"
+ ],
+ "Suspension (of a license)": [
+  "(?<!\\w)(?:[Ss]uspend(?:s|ed|ing)?(?=.{0,60}licen[sc]e))(?!\\w)",
+  "(?<!\\w)(?:licenses?(?= .{0,40}suspen))(?!\\w)",
+  "(?<!\\w)(?:[Ss]uspension(?=.{0,60}(?:licen[sc]e|driv)))(?!\\w)",
+  "(?<!\\w)(?:[Dd]river suspension)(?!\\w)",
+  "(?<!\\w)(?:[Ll]icense suspension)(?!\\w)"
+ ],
+ "Business day": [
+  "(?<!\\w)(?:[Bb]usiness days?)(?!\\w)",
+  "(?<!\\w)(?:[Ww]orking days?)(?!\\w)"
+ ],
+ "Clean Slate Act": [
+  "(?<!\\w)(?:[Cc]lean [Ss]late)(?!\\w)"
+ ],
+ "Disposition of remains": [
+  "(?<!\\w)(?:[Dd]isposition of (?:the |a person’s )?(?:remains|body))(?!\\w)",
+  "(?<!\\w)(?:(?:body|remains) after death)(?!\\w)"
+ ],
+ "Least restrictive form of intervention": [
+  "(?<!\\w)(?:[Ll]east[- ]restrictive)(?!\\w)"
+ ],
+ "No-fault insurance": [
+  "(?<!\\w)(?:[Nn]o-fault(?= .{0,40}(?:insur|benefit|claim|car|coverage|law)))(?!\\w)"
+ ],
+ "Notice of Right to Sue": [
+  "(?<!\\w)(?:[Rr]ight[- ]to[- ][Ss]ue)(?!\\w)"
+ ],
+ "Will": [
+  "(?<!\\w)(?:[Aa] will(?! be| not| have))(?!\\w)",
+  "(?<!\\w)(?:[Tt]he will(?! be| not))(?!\\w)",
+  "(?<!\\w)(?:[Ww]ills)(?!\\w)",
+  "(?<!\\w)(?:(?:their|person’s|last|old|new|original|valid|no|own|that|handwritten) will(?! be| not))(?!\\w)",
+  "(?<!\\w)(?:will (?:contest|or trust|substitute))(?!\\w)",
+  "(?<!\\w)(?:without a will)(?!\\w)"
+ ],
+ "Revocation (of a license)": [
+  "(?<!\\w)(?:[Rr]evo(?:ke|kes|ked|king|cation)(?=.{0,60}licen[sc]e))(?!\\w)",
+  "(?<!\\w)(?:licenses?(?= .{0,40}revo[kc]))(?!\\w)"
+ ],
+ "Repayment plan (property taxes)": [
+  "(?<!\\w)(?:(?:[Rr]epayment|[Ii]nstallment|[Pp]ayment) (?:plans?|agreements?)(?=.{0,200}(?:property tax|tax lien|foreclos)))(?!\\w)",
+  "(?<!\\w)(?:(?:tax|lien).{0,120}(?:installment|payment) (?:plan|agreement))(?!\\w)"
+ ],
+ "Indian child (ICWA)": [
+  "(?<!\\w)(?:ICWA)(?!\\w)",
+  "(?<!\\w)(?:Indian Child Welfare)(?!\\w)",
+  "(?<!\\w)(?:Indian child(?:ren)?)(?!\\w)"
+ ],
+ "Medical malpractice": [
+  "(?<!\\w)(?:(?:[Mm]edical|[Dd]ental|[Pp]odiatric)?,? ?(?:or )?[Mm]alpractice)(?!\\w)"
+ ],
+ "Unlawful dissemination or publication of an intimate image": [
+  "(?<!\\w)(?:[Ii]ntimate images?)(?!\\w)"
+ ],
+ "Abuse / Neglect (Article 10)": [
+  "(?<!\\w)(?:Article 10(?! of))(?!\\w)",
+  "(?<!\\w)(?:(?:[Aa]buse|[Nn]eglect) (?:or|and) (?:neglect|abuse|maltreatment))(?!\\w)",
+  "(?<!\\w)(?:[Cc]hild (?:abuse|neglect))(?!\\w)",
+  "(?<!\\w)(?:[Nn]eglect (?:case|petition|proceeding)s?)(?!\\w)"
+ ],
+ "Assisted living residence": [
+  "(?<!\\w)(?:[Aa]ssisted[- ]living)(?!\\w)"
+ ],
+ "Contempt of court": [
+  "(?<!\\w)(?:[Cc]ontempt)(?!\\w)"
+ ],
+ "Contested divorce": [
+  "(?<!\\w)(?:[Cc]ontested)(?!\\w)"
+ ],
+ "Credit repair company": [
+  "(?<!\\w)(?:[Cc]redit[- ]repair)(?!\\w)",
+  "(?<!\\w)(?:[Cc]redit services business\\w*)(?!\\w)"
+ ],
+ "Data breach": [
+  "(?<!\\w)(?:[Dd]ata breach(?:es)?)(?!\\w)",
+  "(?<!\\w)(?:[Bb]reach notif\\w+)(?!\\w)",
+  "(?<!\\w)(?:breach of (?:private|personal|data))(?!\\w)"
+ ],
+ "Mixed-status family": [
+  "(?<!\\w)(?:[Mm]ixed[- ](?:immigration[- ])?status)(?!\\w)",
+  "(?<!\\w)(?:mixed immigration)(?!\\w)"
+ ],
+ "Place of public accommodation": [
+  "(?<!\\w)(?:[Pp]ublic accommodations?)(?!\\w)"
+ ],
+ "Preemption": [
+  "(?<!\\w)(?:[Pp]re-?empt(?:s|ed|ion|ive)?)(?!\\w)"
+ ],
+ "Adjournment": [
+  "(?<!\\w)(?:[Aa]djourn(?:s|ed|ment|ments|ing)?(?! in contemplation| a meeting))(?!\\w)"
+ ],
+ "Homeless youth": [
+  "(?<!\\w)(?:[Hh]omeless [Yy]ou(?:th|ng))(?!\\w)",
+  "(?<!\\w)(?:[Yy]outh shelters?)(?!\\w)"
+ ],
+ "Compensatory damages": [
+  "(?<!\\w)(?:[Cc]ompensatory)(?!\\w)",
+  "(?<!\\w)(?:[Aa]ctual damages)(?!\\w)"
+ ],
+ "Garnishment": [
+  "(?<!\\w)(?:[Gg]arnish(?:es|ed|ment|ments|ing)?)(?!\\w)",
+  "(?<!\\w)(?:[Ii]ncome execution)(?!\\w)"
+ ],
+ "Maintenance / Spousal support": [
+  "(?<!\\w)(?:[Ss]pousal (?:support|maintenance))(?!\\w)",
+  "(?<!\\w)(?:(?:[Tt]emporary|[Pp]ost-divorce) maintenance)(?!\\w)",
+  "(?<!\\w)(?:[Mm]aintenance(?= (?:\\(|award|guideline|order|payment|and|or) ?.{0,40}(?:support|spous|divorc|property)))(?!\\w)",
+  "(?<!\\w)(?:support or maintenance)(?!\\w)"
+ ],
+ "Guardianship": [
+  "(?<!\\w)(?:[Gg]uardianships?)(?!\\w)",
+  "(?<!\\w)(?:[Gg]uardians?(?! ad litem))(?!\\w)"
+ ],
+ "Community supervision": [
+  "(?<!\\w)(?:[Cc]ommunity supervision)(?!\\w)",
+  "(?<!\\w)(?:[Pp]arole and post-release)(?!\\w)",
+  "(?<!\\w)(?:[Pp]ost-release supervision)(?!\\w)"
+ ],
+ "Federal poverty guidelines": [
+  "(?<!\\w)(?:(?:[Ff]ederal )?[Pp]overty (?:level|guidelines?|line))(?!\\w)"
+ ],
+ "Acknowledgment (acknowledged)": [
+  "(?<!\\w)(?:[Aa]cknowledged(?= .{0,40}(?:deed|notar|like|before|sign|way|manner|writing)))(?!\\w)",
+  "(?<!\\w)(?:notari[zs]ed)(?!\\w)",
+  "(?<!\\w)(?:[Aa]cknowledg(?:ed|ment)(?! of [Pp]arent| of [Pp]atern))(?!\\w)"
+ ],
+ "Small estate (voluntary administration)": [
+  "(?<!\\w)(?:[Ss]mall[- ]estates?)(?!\\w)",
+  "(?<!\\w)(?:[Vv]oluntary administrat\\w+)(?!\\w)"
+ ],
+ "Uncontested divorce": [
+  "(?<!\\w)(?:[Uu]ncontested)(?!\\w)"
+ ],
+ "Power of attorney": [
+  "(?<!\\w)(?:[Pp]owers? of attorney)(?!\\w)",
+  "(?<!\\w)(?:POAs?)(?!\\w)"
+ ],
+ "Release on recognizance (ROR)": [
+  "(?<!\\w)(?:[Rr]ecognizance)(?!\\w)",
+  "(?<!\\w)(?:ROR)(?!\\w)",
+  "(?<!\\w)(?:[Rr]eleased? (?:on|under) (?:their own|supervision|supervised))(?!\\w)"
+ ],
+ "Gender identity or expression": [
+  "(?<!\\w)(?:[Gg]ender identity)(?!\\w)",
+  "(?<!\\w)(?:[Gg]ender expression)(?!\\w)"
+ ],
+ "Health care proxy": [
+  "(?<!\\w)(?:[Hh]ealth[- ]care prox(?:y|ies))(?!\\w)",
+  "(?<!\\w)(?:[Hh]ealth[- ]care agents?)(?!\\w)"
+ ],
+ "Identity theft": [
+  "(?<!\\w)(?:[Ii]dentity[- ]the(?:ft|ives))(?!\\w)",
+  "(?<!\\w)(?:[Ii]dentity thief)(?!\\w)",
+  "(?<!\\w)(?:[Ss]tolen identity)(?!\\w)"
+ ],
+ "Article 78 proceeding": [
+  "(?<!\\w)(?:Article 78)(?!\\w)"
+ ],
+ "Dispersal order": [
+  "(?<!\\w)(?:[Dd]ispersal orders?)(?!\\w)",
+  "(?<!\\w)(?:[Dd]isperse)(?!\\w)"
+ ],
+ "Emergency Medicaid": [
+  "(?<!\\w)(?:[Ee]mergency Medicaid)(?!\\w)",
+  "(?<!\\w)(?:Medicaid for (?:the treatment of )?(?:an )?emergenc\\w+)(?!\\w)"
+ ],
+ "Executive order": [
+  "(?<!\\w)(?:[Ee]xecutive [Oo]rders?)(?!\\w)",
+  "(?<!\\w)(?:E\\.O\\.)(?!\\w)"
+ ],
+ "Financial exploitation": [
+  "(?<!\\w)(?:[Ff]inancial(?:ly)? (?:exploit\\w*|abuse))(?!\\w)",
+  "(?<!\\w)(?:[Ee]xploitation)(?!\\w)"
+ ],
+ "Lis pendens (notice of pendency)": [
+  "(?<!\\w)(?:[Ll]is pendens)(?!\\w)",
+  "(?<!\\w)(?:[Nn]otice of pendency)(?!\\w)"
+ ],
+ "Sublet (sublease)": [
+  "(?<!\\w)(?:[Ss]ublet(?:s|ting)?)(?!\\w)",
+  "(?<!\\w)(?:[Ss]ubleas\\w+)(?!\\w)",
+  "(?<!\\w)(?:[Ss]ubtenants?)(?!\\w)"
+ ],
+ "Paternity": [
+  "(?<!\\w)(?:[Pp]aternity)(?!\\w)",
+  "(?<!\\w)(?:[Pp]arentage)(?!\\w)"
+ ],
+ "Native jurisdiction": [
+  "(?<!\\w)(?:[Nn]ative jurisdictions?)(?!\\w)",
+  "(?<!\\w)(?:[Nn]ation’s jurisdiction)(?!\\w)"
+ ],
+ "Certificate of Relief from Disabilities": [
+  "(?<!\\w)(?:[Cc]ertificates? of [Rr]elief)(?!\\w)",
+  "(?<!\\w)(?:CRD)(?!\\w)"
+ ],
+ "Community land trust (CLT)": [
+  "(?<!\\w)(?:[Cc]ommunity land trusts?)(?!\\w)",
+  "(?<!\\w)(?:CLTs?)(?!\\w)"
+ ],
+ "Sex designation / Gender marker": [
+  "(?<!\\w)(?:[Ss]ex designations?)(?!\\w)",
+  "(?<!\\w)(?:[Gg]ender (?:marker|designation)s?)(?!\\w)",
+  "(?<!\\w)(?:[Ss]ex marker)(?!\\w)"
+ ],
+ "Fee waiver / Poor person’s relief": [
+  "(?<!\\w)(?:[Ff]ee waivers?)(?!\\w)",
+  "(?<!\\w)(?:[Pp]oor person)(?!\\w)",
+  "(?<!\\w)(?:waiv\\w+ (?:of )?(?:the |a |court |filing )*fees?)(?!\\w)",
+  "(?<!\\w)(?:fees? (?:be |is |are |to be )?waived)(?!\\w)",
+  "(?<!\\w)(?:CPLR 1101)(?!\\w)"
+ ],
+ "Federal acknowledgment (Part 83)": [
+  "(?<!\\w)(?:[Ff]ederal(?:ly)? acknowledg\\w+)(?!\\w)",
+  "(?<!\\w)(?:Part 83)(?!\\w)"
+ ],
+ "Help Center": [
+  "(?<!\\w)(?:[Hh]elp [Cc]enters?)(?!\\w)",
+  "(?<!\\w)(?:Court [Hh]elp)(?!\\w)"
+ ],
+ "Lemon law": [
+  "(?<!\\w)(?:[Ll]emon [Ll]aws?)(?!\\w)"
+ ],
+ "Ratify": [
+  "(?<!\\w)(?:[Rr]atif(?:y|ies|ied|ying|ication))(?!\\w)"
+ ],
+ "Renounce": [
+  "(?<!\\w)(?:[Rr]enounc(?:e|es|ed|ing))(?!\\w)",
+  "(?<!\\w)(?:[Rr]enunciation)(?!\\w)"
+ ],
+ "Sacred site (federal land)": [
+  "(?<!\\w)(?:[Ss]acred (?:sites?|places?))(?!\\w)"
+ ],
+ "U visa / T visa": [
+  "(?<!\\w)(?:[UT][- ][Vv]isas?)(?!\\w)",
+  "(?<!\\w)(?:U and T visas?)(?!\\w)"
+ ],
+ "UN Declaration on the Rights of Indigenous Peoples": [
+  "(?<!\\w)(?:UNDRIP)(?!\\w)",
+  "(?<!\\w)(?:Rights of Indigenous Peoples)(?!\\w)"
+ ],
+ "Sealing": [
+  "(?<!\\w)(?:[Ss]eal(?:s|ed|ing)(?! envelope))(?!\\w)"
+ ],
+ "Vacate": [
+  "(?<!\\w)(?:[Vv]acat(?:e|es|ed|ing|ur)(?! (?:the|an?) (?:apartment|home|unit|premises)))(?!\\w)"
+ ],
+ "Juvenile delinquency": [
+  "(?<!\\w)(?:[Jj]uvenile[- ]delinquen(?:cy|t|ts))(?!\\w)"
+ ],
+ "Medical debt": [
+  "(?<!\\w)(?:[Mm]edical (?:debts?|bills?))(?!\\w)",
+  "(?<!\\w)(?:[Hh]ospital (?:debts?|bills?))(?!\\w)"
+ ],
+ "Consumer debt": [
+  "(?<!\\w)(?:[Cc]onsumer (?:credit )?debts?)(?!\\w)"
+ ],
+ "Joint tenancy": [
+  "(?<!\\w)(?:[Jj]oint tenan\\w+)(?!\\w)",
+  "(?<!\\w)(?:[Rr]ight of survivorship)(?!\\w)"
+ ],
+ "Letters of guardianship": [
+  "(?<!\\w)(?:[Ll]etters of guardianship)(?!\\w)"
+ ],
+ "Loan servicer": [
+  "(?<!\\w)(?:(?:[Ll]oan|[Mm]ortgage) servicers?)(?!\\w)",
+  "(?<!\\w)(?:[Ss]ervicers?)(?!\\w)"
+ ],
+ "Payday loan": [
+  "(?<!\\w)(?:[Pp]ayday)(?!\\w)"
+ ],
+ "Recertification": [
+  "(?<!\\w)(?:[Rr]ecertif\\w+)(?!\\w)"
+ ],
+ "Request for Judicial Intervention (RJI)": [
+  "(?<!\\w)(?:Judicial Intervention)(?!\\w)",
+  "(?<!\\w)(?:RJI)(?!\\w)"
+ ],
+ "State recognition (New York)": [
+  "(?<!\\w)(?:[Ss]tate[- ]recogni\\w+)(?!\\w)"
+ ],
+ "Traditional cultural expressions": [
+  "(?<!\\w)(?:[Tt]raditional cultural)(?!\\w)"
+ ],
+ "Special proceeding": [
+  "(?<!\\w)(?:[Ss]pecial proceedings?)(?!\\w)"
+ ],
+ "Workers’ compensation": [
+  "(?<!\\w)(?:[Ww]orkers[’'] [Cc]ompensation)(?!\\w)",
+  "(?<!\\w)(?:[Ww]orkers’ comp)(?!\\w)"
+ ],
+ "Domestic partner": [
+  "(?<!\\w)(?:[Dd]omestic partner(?:s|ship|ships)?)(?!\\w)"
+ ],
+ "Public assistance (Temporary Assistance)": [
+  "(?<!\\w)(?:[Pp]ublic assistance)(?!\\w)",
+  "(?<!\\w)(?:[Tt]emporary [Aa]ssistance)(?!\\w)",
+  "(?<!\\w)(?:[Cc]ash assistance)(?!\\w)"
+ ],
+ "Self-determination": [
+  "(?<!\\w)(?:[Ss]elf-determination(?! Act))(?!\\w)"
+ ],
+ "Order of filiation": [
+  "(?<!\\w)(?:[Oo]rders? of (?:filiation|parentage))(?!\\w)"
+ ],
+ "Severance pay (separation pay)": [
+  "(?<!\\w)(?:[Ss]everance)(?!\\w)"
+ ],
+ "Segregated confinement (solitary confinement)": [
+  "(?<!\\w)(?:[Ss]egregated confinement)(?!\\w)",
+  "(?<!\\w)(?:[Ss]olitary)(?!\\w)",
+  "(?<!\\w)(?:HALT)(?!\\w)"
+ ],
+ "Statute of limitations": [
+  "(?<!\\w)(?:[Ss]tatutes? of limitations?)(?!\\w)"
+ ],
+ "Transfer on death (TOD) registration": [
+  "(?<!\\w)(?:TOD)(?!\\w)",
+  "(?<!\\w)(?:[Tt]ransfer[- ]on[- ]death)(?!\\w)"
+ ],
+ "Surplus": [
+  "(?<!\\w)(?:[Ss]urplus(?= (?:money|funds?|from|after|goes)|\\.))(?!\\w)"
+ ],
+ "Verified / Verified petition": [
+  "(?<!\\w)(?:[Vv]erified(?= (?:petition|complaint|answer|bill|pleading|by the)))(?!\\w)"
+ ],
+ "Common law": [
+  "(?<!\\w)(?:[Cc]ommon[- ]law(?! marriage))(?!\\w)"
+ ],
+ "Immunity": [
+  "(?<!\\w)(?:(?:[Ss]overeign|[Qq]ualified|[Aa]bsolute|[Pp]rosecut\\w+|[Gg]overnmental) immunit\\w+)(?!\\w)",
+  "(?<!\\w)(?:[Ii]mmun(?:e|ity) from)(?!\\w)"
+ ],
+ "Held in trust": [
+  "(?<!\\w)(?:[Hh]eld in trust)(?!\\w)",
+  "(?<!\\w)(?:[Tt]otten)(?!\\w)"
+ ],
+ "Automatic orders": [
+  "(?<!\\w)(?:[Aa]utomatic orders?)(?!\\w)"
+ ],
+ "Repossession": [
+  "(?<!\\w)(?:[Rr]eposse\\w+)(?!\\w)"
+ ],
+ "Rescission / Rescind": [
+  "(?<!\\w)(?:[Rr]esci(?:ssion|nds?|nded|nding))(?!\\w)"
+ ],
+ "Self-funded plan": [
+  "(?<!\\w)(?:[Ss]elf-(?:funded|insured))(?!\\w)"
+ ],
+ "Indemnification / Hold harmless": [
+  "(?<!\\w)(?:[Ii]ndemnif\\w+)(?!\\w)",
+  "(?<!\\w)(?:[Hh]old harmless)(?!\\w)"
+ ],
+ "Executor / Administrator": [
+  "(?<!\\w)(?:[Ee]xecutors?)(?!\\w)",
+  "(?<!\\w)(?:[Aa]dministrators?(?=.{0,100}(?:estate|will|executor|Surrogate|letters)))(?!\\w)"
+ ],
+ "Manufactured home": [
+  "(?<!\\w)(?:[Mm]anufactured[- ]homes?)(?!\\w)",
+  "(?<!\\w)(?:[Mm]obile homes?)(?!\\w)"
+ ],
+ "Impartial hearing": [
+  "(?<!\\w)(?:[Ii]mpartial hearings?)(?!\\w)",
+  "(?<!\\w)(?:[Ii]mpartial hearing officer)(?!\\w)"
+ ],
+ "Unconscionable": [
+  "(?<!\\w)(?:[Uu]nconscionab\\w+)(?!\\w)"
+ ],
+ "Credit report": [
+  "(?<!\\w)(?:[Cc]redit reports?)(?!\\w)",
+  "(?<!\\w)(?:[Cc]redit reporting)(?!\\w)"
+ ],
+ "Administrative law judge": [
+  "(?<!\\w)(?:[Aa]dministrative law judges?)(?!\\w)",
+  "(?<!\\w)(?:ALJs?)(?!\\w)",
+  "(?<!\\w)(?:[Hh]earing officers?)(?!\\w)"
+ ],
+ "Objections (will contest)": [
+  "(?<!\\w)(?:[Oo]bjections?(?= .{0,60}(?:will|probate|Surrogate)))(?!\\w)"
+ ],
+ "ACS / CPS": [
+  "(?<!\\w)(?:ACS)(?!\\w)",
+  "(?<!\\w)(?:CPS)(?!\\w)"
+ ],
+ "Agent (power of attorney)": [
+  "(?<!\\w)(?:[Aa]gents?)(?!\\w)"
+ ],
+ "Surrender (of a lease)": [
+  "(?<!\\w)(?:[Ss]urrender(?:s|ed|ing)?(?=.{0,60}(?:apartment|lease|unit|tenan|possession|premises)))(?!\\w)"
+ ],
+ "“Qualified battered immigrant”": [
+  "(?<!\\w)(?:qualified battered)(?!\\w)",
+  "(?<!\\w)(?:battered (?:immigrant|spouse|qualified)\\w*)(?!\\w)"
+ ]
+}
