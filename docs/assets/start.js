@@ -159,15 +159,21 @@
       Array.prototype.forEach.call(out.querySelectorAll('details'), function(d){ d.open = true; });
       document.body.classList.add('print-cards'); window.print();
     });
-    clear.addEventListener('click', function(){ out.textContent = ''; $('start-form').reset(); $('pick-form').reset(); $('lens-form').reset(); $('happening').focus(); status.textContent = 'Cleared.'; });
+    clear.addEventListener('click', function(){ typed = ''; out.textContent = ''; $('start-form').reset(); $('pick-form').reset(); $('lens-form').reset(); $('happening').focus(); status.textContent = 'Cleared.'; });
     acts.appendChild(print); acts.appendChild(clear); out.appendChild(acts);
-    status.textContent = first.length === 1 ? '1 card shown.' : first.length + ' cards shown.';
+    status.textContent = !first.length && lens.length ? 'What can change is shown for ' + (lens.length === 1 ? '1 choice.' : lens.length + ' choices.')
+      : first.length === 1 ? '1 card shown.' : first.length + ' cards shown.';
     h.scrollIntoView(); h.focus({preventScroll:true});
   }
   window.addEventListener('afterprint', function(){ document.body.classList.remove('print-cards'); });
 
+  /* A page brought back whole by the Back button has its cards, but Safari empties the box: the words go back in it.
+     They are held in the page's memory only, and Quick exit makes the page again without them (state.js). */
+  var typed = '';
+  window.addEventListener('pageshow', function(e){ if(e.persisted && typed && !$('happening').value && !document.documentElement.hidden) $('happening').value = typed; });
+
   function search(){
-    var text = $('happening').value.trim(); if(!text) return false;
+    var text = $('happening').value.trim(); typed = text; if(!text) return false;
     ready(function(){ var c = chosen(), r = rankIt.rank(text, c, 6); display('Cards closest to these words', r.cards, c, SHOWN, r.said); });
     return true;
   }
