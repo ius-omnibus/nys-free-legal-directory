@@ -47,7 +47,7 @@ TEXT = {
                "Each one adds its own part. More choices bring more detail, and more to read.",
                "Each heading opens to show its lines. A tap or a drag moves the button along a line, and between two choices, you get the help for both.",
                "“It’s complicated” brings as much help as “yes”. “Not sure” brings everything for that line.",
-               "Any line can be skipped. A line left alone adds nothing."],
+               "Any line can be skipped."],
               "The “Show cards” button brings up the parts for your choices. Your choices stay on this page: they are not sent, not kept, and not put in the "
               "address."],
     "columns": ["If this is you", "Potential next steps: a few of many options", "Free legal help for this"],
