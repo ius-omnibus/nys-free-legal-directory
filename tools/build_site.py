@@ -1268,7 +1268,7 @@ def build(src: Path) -> None:
         if page.part in ("directory", "concepts", "native"):
             page.body = link_phones(page.body)
     search_data = search_records(site.pages.values(), repeated)
-    # The Where Do I Start? pages, the lists by section for every county and the "Start here" boxes. They come after the
+    # The Where Do I Start? pages, the lists by section for every county and the "Urgent help" boxes. They come after the
     # search's records are made: what they hold is in the guides and entries already.
     start = start_page.add_pages(site, finder_data, guide_paths, link_quoted_titles, link_phones, dir_side, edition_line)
     site.write()
@@ -1725,7 +1725,9 @@ of New York State, with plain-language guides to the law. Edition {html.escape(S
 </form>
 <script src="assets/home-search.js"></script>
 <div class="cards home">
-{card("finder.html", "assets/finder-card.svg", "Find pages by place and problem",
+{card("start.html", "assets/start-card.svg", "Where Do I Start?",
+      f"A few words about what is happening, or a list of {len(start_page.ORDER)} situations, lead to possible next steps, "
+      "rights, places to go and people to call.")}{card("finder.html", "assets/finder-card.svg", "Find pages by place and problem",
       "A county, city, town or village, and a kind of problem, lead to the county page, the sections to look in "
       "and the guides on that problem.")}{card("directory/index.html", covers.get("directory", ""), "Directory",
       "Statewide and national programs, then each area and each of the 62 counties, in fourteen sections from "

@@ -136,9 +136,11 @@
       }
       return found;
     }
-    /* The points chosen on the page count as plainly said. */
+    /* The points chosen on the page ({lens: [points]}) count as plainly said. */
     function join(found, chosen){
-      Object.keys(chosen || {}).forEach(function(lens){ (found[lens] = found[lens] || {})[chosen[lens]] = true; });
+      Object.keys(chosen || {}).forEach(function(lens){
+        chosen[lens].forEach(function(point){ (found[lens] = found[lens] || {})[point] = true; });
+      });
       return found;
     }
     /* Whether a group's card fits: null, or {n: how many lenses it joins, strong}. */

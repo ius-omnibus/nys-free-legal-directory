@@ -1,4 +1,4 @@
-"""Build the Where Do I Start? pages, the "in every county" lists and the "Start here" box.
+"""Build the Where Do I Start? pages, the "in every county" lists and the "Urgent help" boxes.
 
 The text comes from text/start/ (cards, lenses, what happens when a person reaches out); start_cards.py reads it.
 Both start pages hold every card as a table that works without JavaScript. assets/start.js reads the same rows for
@@ -38,11 +38,24 @@ TEXT = {
                 "by Text, Relay or Interpreter” lists them.",
     "private": "The words typed and the choices made here stay on this page. They are not sent anywhere, not kept, "
                "and not put in the address.",
-    "about": "Laws, services and safe ways to get help can differ with these. Nothing has to be chosen, and every "
-             "row can be left alone.",
+    "about": "Laws, services and safe ways to get help can differ with these. Nothing has to be chosen: every line "
+             "starts at “rather not say”, and any of them can be left there.",
     "columns": ["If this is you", "Potential next steps: a few of many options", "Free legal help for this"],
     "reach": "What its own page says about privacy, police and reports",
 }
+
+# The home page's "Urgent help" card: the words, the directory entry they lead to, how to reach it, and its short number.
+# The build stops if the entry no longer gives that number.
+URGENT = [("In danger right now", "", "", "911"),
+          ("Suicide or mental health crisis", r"^988 Suicide", "call or text", "988"),
+          ("Veterans in crisis", r"^Veterans Crisis Line", "988, then 1, or text", "838255"),
+          ("Any crisis, by text", r"^Crisis Text Line", "text HOME to", "741741"),
+          ("Abuse by a partner", r"^National Domestic Violence Hotline", "text START to", "88788"),
+          ("Dating abuse, for young people", r"^love is respect", "text LOVEIS to", "22522"),
+          ("Sexual assault", r"^RAINN", "text HOPE to", "64673"),
+          ("Trafficking or forced work", r"^National Human Trafficking Hotline", "text", "233733"),
+          ("LGBTQ+ young people", r"^The Trevor Project", "text START to", "678-678"),
+          ("Food, housing or bills", r"^211 New York", "", "2-1-1")]
 
 # The order of the general cards under each heading.
 ORDER = ["g-hurt", "g-crisis", "g-abuse", "g-sexassault", "g-child", "g-olderharm", "g-forced", "g-attacked", "g-stalked", "g-missing", "g-sleep",
@@ -82,7 +95,7 @@ LINES = {"LawHelpNY": r"LawHelpNY", "HIICAP": r"HIICAP|Health Insurance Informat
 PHONE = re.compile(r"\(\d{3}\) \d{3}-\d{4}")
 CODES = re.compile(r"(?<![\w-])(911|988|2-1-1|711|311)(?![\w-])")
 
-# The program the "Start here" box names on a county's page, where the first entry of Section 2.1 is not the best one to
+# The program the "Urgent help" box names on a county's page, where the first entry of Section 2.1 is not the best one to
 # start with: it is far away or takes one kind of problem. The number is the office for that county.
 LAWNY, MIDNY = "Legal Assistance of Western New York", "Legal Aid Society of Mid-New York"
 COUNTY_HELP = {
@@ -119,7 +132,7 @@ class Entries:
                 if name is None:
                     continue
                 e = {"name": " ".join(name.get_text(" ").split()).lstrip("▸ "), "href": f"{path}#{n['id']}",
-                     "phones": PHONE.findall(n.get_text(" "))}
+                     "phones": PHONE.findall(n.get_text(" ")), "text": " ".join(n.get_text(" ").split())}
                 self.all.append(e)
                 self.sections.setdefault((path, sec), []).append(e)
                 for p in e["phones"]:
@@ -313,12 +326,17 @@ class Builder:
         return "".join(out)
 
     def lens_form(self) -> str:
-        def radios(code):
-            pts = self.lenses[code]["points"] + [["ns", "not sure"], ["skip", "rather not say"]]
-            return "".join(f'<label><input type="radio" name="{code}" value="{v}"> {esc(t)}</label>' for v, t in pts)
+        """The sliders. Each is a set of radio buttons drawn as a line with stops: unlike a browser's own slider, it can
+        stand at no stop at all, and a screen reader hears each stop's words. start.js adds dragging."""
         out = []
-        for code, L in self.lenses.items():
-            out.append(f'<fieldset><legend>{esc(L["name"])}</legend><div class="points">{radios(code)}</div></fieldset>')
+        for i, s in enumerate(sc.sliders(self.lenses)):
+            def radio(points, words, mark="", on=""):
+                return f'<label><input type="radio" name="about-{i}" value="{" ".join(points)}"{on}>{mark}<span>{esc(words)}</span></label>'
+            n = len(s["stops"])
+            stops = "".join(radio(points, words, '<i class="stop"></i>') for words, points in s["stops"])
+            out.append(f'<fieldset class="slider"><legend>{esc(s["name"])}</legend>'
+                       f'<div class="line n{n}{" few" if n < 4 else ""}">{stops}<i class="knob"></i></div>'
+                       f'<div class="aside">{radio(s["unsure"], "not sure")}{radio([], "rather not say", on=" checked")}</div></fieldset>')
         return "".join(out)
 
     # ---- pages
@@ -341,8 +359,8 @@ class Builder:
         danger = "".join(f'<li><a href="#{c["id"]}">{esc(c["title"])}</a></li>' for c in by_group[sc.GROUPS[0]])
         tables = "".join(f'<details class="start-group"><summary>{esc(g)} <span class="count">({len(cs)} situation{"s" if len(cs) != 1 else ""})</span></summary>\n'
                          + self.table(g, "".join(self.row(c, c["id"], extra(c)) for c in cs)) + "</details>\n" for g, cs in by_group.items())
-        picks = "".join(f'<fieldset><legend>{esc(g)}</legend>' + "".join(
-            f'<label class="check"><input type="checkbox" value="{c["id"]}"> {esc(c["title"])}</label>' for c in cs) + "</fieldset>" for g, cs in by_group.items())
+        picks = "".join(f'<fieldset><legend>{esc(g)}</legend><ul class="situations">' + "".join(
+            f'<li><label class="check"><input type="checkbox" value="{c["id"]}"> {esc(c["title"])}</label></li>' for c in cs) + "</ul></fieldset>" for g, cs in by_group.items())
         return f"""
 <div class="start-page">
 {"".join(f"<p>{esc(t)}</p>" for t in TEXT["top"])}
@@ -355,7 +373,8 @@ class Builder:
 <div id="start-tools" hidden>
 <form id="start-form" class="start-form" role="search" autocomplete="off">
   <label for="happening">What is happening, in a few words</label>
-  <div class="row"><input id="happening" type="search" autocomplete="off" aria-describedby="happening-how"><button type="submit">Show cards</button></div>
+  <textarea id="happening" rows="3" autocomplete="off" enterkeyhint="search" aria-describedby="happening-how"></textarea>
+  <button type="submit">Show cards</button>
   <p id="happening-how">{esc(TEXT["private"])}</p>
 </form>
 <details class="adv" id="about-you"><summary>Anything about you that might change what helps? (optional)</summary>
@@ -411,7 +430,7 @@ class Builder:
             (OUT / "assets" / name).write_text(f"window.{var} = " + json.dumps(value, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
         js("start-data.js", "START_DATA", sc.search_data(self.cards))
         cards = {c["id"]: [c["title"], *self.cells(c)] for c in self.cards.values() if c["needs"]}
-        lenses = {code: {"name": L["name"], "points": dict(L["points"]),
+        lenses = {code: {"name": L["name"],
                          "text": f'<p>{self.words(L["text"])}</p>' if L["text"] else "",
                          "extra": {k: (f'<p>{self.words(x["text"])}</p>' if x["text"] else "") + "".join(h for _, h in self.lens_lists(x["lists"]))
                                    for k, x in L["extra"].items()},
@@ -438,29 +457,41 @@ class Builder:
             self.site.add(Page(path=path, title=f"{s['label']} in every county", body=body, part="directory", side=self.side,
                                crumbs=[{"label": "Directory", "href": "directory/index.html"}], checked=self.checked))
 
-    # ---- the box on the home page and the county pages
-    def box(self, here: str, county: dict | None) -> str:
+    # ---- the home page's first card
+    def urgent(self) -> str:
+        items = ""
+        for words, entry, how, number in URGENT:
+            name = esc(words)
+            if entry:
+                e = self.entries.named(entry)
+                if e is None or number not in e["text"]:
+                    raise SystemExit(f"start_page.py: no directory entry gives {number} for {words!r}")
+                name = f'<a href="{e["href"]}">{name}</a>'
+            how = how.replace("988,", '<a href="tel:988">988</a>,')
+            kind = "sms" if re.search(r"(^|or )text( \w+ to)?$", how) and number != "988" else "tel"
+            items += f'<li>{name}: {how + " " if how else ""}<a class="number" href="{kind}:{number.replace("-", "")}">{number}</a></li>'
+        return f'<section class="card urgent" aria-labelledby="urgent-help"><h2 id="urgent-help">Urgent help</h2><ul>{items}</ul></section>\n'
+
+    # ---- the box on the county pages
+    def box(self, here: str, county: dict) -> str:
         up = "../" * here.count("/")
         near = f'<a href="{up}{FINDER}">the finder</a>, by place and problem'
-        label = "Free legal help near you"
-        if county:
-            label = "Free legal help for this county"
-            es = self.entries.sections.get((county["href"], "2.1"), [])
-            chosen = COUNTY_HELP.get(here.split("/")[-1].removesuffix("-county.html"))
-            if chosen:
-                e = next((x for x in es if x["name"].startswith(chosen[0]) and chosen[1] in x["phones"]), None)
-                if e is None:
-                    raise SystemExit(f"{here}: no entry in Section 2.1 for {chosen}")
-                phone = chosen[1]
-            else:
-                e = next((x for x in es if x["phones"]), None)
-                phone = e["phones"][0] if e else ""
-            if e:
-                near = f'<a href="#{e["href"].split("#")[1]}">{esc(e["name"])}</a> {self.link_phones(phone)}'
-        return ('<section class="start-box" aria-labelledby="start-here"><h2 id="start-here">Start here</h2><ul>'
+        es = self.entries.sections.get((county["href"], "2.1"), [])
+        chosen = COUNTY_HELP.get(here.split("/")[-1].removesuffix("-county.html"))
+        if chosen:
+            e = next((x for x in es if x["name"].startswith(chosen[0]) and chosen[1] in x["phones"]), None)
+            if e is None:
+                raise SystemExit(f"{here}: no entry in Section 2.1 for {chosen}")
+            phone = chosen[1]
+        else:
+            e = next((x for x in es if x["phones"]), None)
+            phone = e["phones"][0] if e else ""
+        if e:
+            near = f'<a href="#{e["href"].split("#")[1]}">{esc(e["name"])}</a> {self.link_phones(phone)}'
+        return ('<section class="start-box" aria-labelledby="urgent-help"><h2 id="urgent-help">Urgent help, and free legal help</h2><ul>'
                 '<li>In danger right now: <a href="tel:911">911</a></li>'
                 f'<li>Crisis lines, <a href="tel:988">988</a> and others: <a href="{up}{START}">Where Do I Start?</a></li>'
-                f'<li>{label}: {near}</li>'
+                f'<li>Free legal help for this county: {near}</li>'
                 '<li>Food, housing or bills: <a href="tel:211">2-1-1</a></li></ul></section>\n')
 
 
@@ -469,7 +500,7 @@ def slug(name: str) -> str:
 
 
 def add_pages(site, finder: dict, guide_paths: dict, link_titles, link_phones, side: dict, checked: str) -> Builder:
-    """Adds the pages and the boxes. Call data() on the result once the site is written."""
+    """Adds the pages, the boxes and the home page's cards. Call data() on the result once the site is written."""
     b = Builder(site, finder, guide_paths, link_titles, link_phones, side)
     b.checked = checked
     b.glossary = next(p for p in site.pages if p.startswith("concepts/") and "glossary" in p)
@@ -484,7 +515,7 @@ def add_pages(site, finder: dict, guide_paths: dict, link_titles, link_phones, s
     lists = "".join(f'<li><a href="every-county/{code.replace(".", "-")}.html">{code} {esc(s["label"])}</a></li>' for code, s in sorted(finder["sections"].items()))
     contents.body += f'<h2 id="every-county">One section for every county</h2><p>Each list has the programs in one section of the county pages, county by county.</p><ul class="grid-list">{lists}</ul>'
     home = site.pages["index.html"]
-    home.body = home.body.replace('<div class="cards home">', b.box("index.html", None) + '<div class="cards home">', 1)
+    home.body = home.body.replace('<div class="cards home">', '<div class="cards home">\n' + b.urgent(), 1)
     if b.unlinked:
         print(f"start pages: {len(set(b.unlinked))} names without a link:", *sorted(set(b.unlinked)), sep="\n   ")
     return b

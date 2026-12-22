@@ -1,6 +1,7 @@
 """Shared pieces for building the static site: page model, rendering, writing."""
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import shutil
@@ -25,7 +26,7 @@ SITE = {
     # Where the Quick exit button goes: a plain page with no tie to legal help.
     "exit": "https://www.weather.gov/",
     "nav": [
-        {"label": "Start Here", "href": "start.html", "part": "start"},
+        {"label": "Where Do I Start?", "href": "start.html", "part": "start"},
         {"label": "Finder", "href": "finder.html", "part": "finder"},
         {"label": "Search", "href": "search.html", "part": "search"},
         {"label": "Directory", "href": "directory/index.html", "part": "directory"},
@@ -78,11 +79,15 @@ class Site:
             shutil.rmtree(self.out)
         self.out.mkdir(parents=True)
         tpl = self.env.get_template("page.html")
+        # A page asks for the styles and scripts by version, so a browser never uses the ones it kept from before a change.
+        code = sorted(p for p in (REPO / "assets").iterdir() if p.suffix in (".css", ".js"))
+        version = hashlib.sha256(b"".join(p.read_bytes() for p in code)).hexdigest()[:8]
         for page in self.pages.values():
             depth = page.path.count("/")
             root = "../" * depth
             html = tpl.render(page=_Markup(page), site=SITE, root=root)
             html = html.replace("<html lang=\"en\">", f"<html lang=\"en\" data-root=\"{root}\">", 1)
+            html = re.sub(r'((?:src|href)="(?:\.\./)*assets/[\w-]+\.(?:js|css))"', rf'\1?v={version}"', html)
             dest = self.out / page.path
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(html, encoding="utf-8")

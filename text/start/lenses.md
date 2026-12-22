@@ -1,7 +1,6 @@
-# About the person: 17 things that can change what helps
+# About the person: 19 things that can change what helps
 
-Each part is one row of choices on the Where Do I Start? page. Every row starts unset, and the page adds
-"not sure" and "rather not say" to each. The part named "row" is a second row under the one before it.
+The choices on the Where Do I Start? page are the sliders in sliders.md, whose stops stand for the points here.
 A part's lines and guides show when any of its points is chosen; the text under `###` shows for that point.
 
 ## imm: Immigration status
@@ -114,8 +113,6 @@ Whose law applies, and which police and courts act, can turn on where something 
 
 ## natland: Nation land
 
-Row: nat
-
 Points: on = on Nation land; off = off Nation land
 
 On Nation land, the Nation’s own police or public safety office may answer (some Nations’ pages name one), and the county still answers for emergency housing.
@@ -127,11 +124,10 @@ On Nation land, the Nation’s own police or public safety office may answer (so
 
 Points: questioning = questioning; part = fits me in part; full = fits me fully
 
-New York law bars discrimination for sexual orientation, gender identity and expression in housing, shelters, health care and public places. State policy places a single trans or nonbinary adult in the shelter they choose, where shelters are separated.
+New York law bars discrimination for sexual orientation, gender identity and expression in housing, shelters, health care and public places.
 
 **Lines that may fit**
 - LGBT National Help Center (888) 843-4564, or its Youth Talkline (800) 246-7743, peer support
-- Trans Lifeline (877) 565-8860, weekdays 1 to 9 p.m., peer support for trans and questioning people
 - The Trevor Project (866) 488-7386, or text START to 678-678, 24 hours, for LGBTQ+ young people
 - Anti-Violence Project (212) 714-1141, based in New York City, 24 hours, for LGBTQ+ and HIV-affected survivors of violence
 
@@ -139,6 +135,32 @@ New York law bars discrimination for sexual orientation, gender identity and exp
 - “LGBTQ+ Discrimination Protections”
 - “Equal Treatment in Shelters”
 - “Conversion Practices”
+
+## gender: Gender, including Two-Spirit
+
+Points: questioning = questioning; part = in part, or it changes; full = trans, nonbinary, another gender, or none
+
+State policy places a single trans or nonbinary adult in the shelter they choose, where shelters are separated.
+
+**Lines that may fit**
+- Trans Lifeline (877) 565-8860, weekdays 1 to 9 p.m., peer support for trans and questioning people
+
+**Guides**
+- “Gender-Affirming Care”
+- “Intersex People and the Law”
+
+## docs: Sex or gender on documents
+
+Points: some = matches on some papers; no = doesn’t match, or X would fit
+
+A New York license, ID or birth certificate can show F, M or X. Federal papers follow a different rule: passports and Social Security records now go by the sex at birth, and new passports don’t show X. Possible next steps are on the card “Changing a name or the sex on documents”.
+
+**Lines that may fit**
+- Transgender Law Center Legal Information Helpdesk (510) 587-9696, for ID changes
+
+**Guides**
+- “Changing Your Sex Designation”
+- “Changing Your Name”
 - “Intersex People and the Law”
 
 ## mil: Military service
@@ -331,7 +353,7 @@ The National Human Trafficking Hotline is (888) 373-7888, or text 233733, 24 hou
 
 ## faith: Faith and religion
 
-Points: daily = part of daily life; shapes = shapes dress, diet or days off; no = no faith, or none practised
+Points: daily = part of daily life; shapes = shapes dress, diet or days off; no = no faith, or none practiced
 
 New York law bars discrimination for religion at work, in housing and in public places. An attack because of religion can be a hate crime, which turns on the attacker’s belief.
 
