@@ -1275,6 +1275,8 @@ def build(src: Path) -> None:
         h = link_named_refs(h, path, name_map)
         h = link_guide_mentions(h, path, guide_paths)
         h = keep_images(h, path)
+        # Each map opens larger when it is chosen; the cover does not.
+        h = re.sub(r'<img [^>]*?alt="(?:Map|Close-up maps)[^>]*?src="([^"]+)"[^>]*>', r'<a class="map" href="\1">\g<0></a>', h)
         files = []
         if t == "Introduction":
             files = dl.files("3 Resources for Native Nations", "Resources for Native Nations", "native-nations")
@@ -1833,10 +1835,8 @@ change; an entry marked “Unverified: call first” has not yet been confirmed 
 <p>{html.escape(SITE_TEXT["downloads_home"])} <a href="downloads.html">Files to download</a>.</p>
 <h2>Reuse</h2>
 <p>The text is available under the Creative Commons Attribution 4.0 International license (CC BY 4.0).
-It does not cover the nine Nation maps in Resources for Native Nations, which are drawn partly from
-<a href="https://native-land.ca">Native Land Digital</a>’s data. Its
-<a href="https://api-docs.native-land.ca/data-sovereignty-treaty">Data Sovereignty Treaty</a> limits that data to
-educational, research and non-commercial uses, so please do not sell the maps or use them commercially.
+The maps in Resources for Native Nations are drawn partly from other people’s data, so please keep the credits given under
+<a href="{RNN}/index.html#nation-maps">Nation Maps</a> with them.
 The code that builds the site is available under the MIT License.</p>
 """
 

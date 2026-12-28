@@ -8,7 +8,11 @@ These are present ties. The Stockbridge-Munsee Community has owned land in Renss
 
 Each entry gives the history first. Where there is a nation or group today that this book could name, it then says who recognizes it, and gives its offices where there are any. The entries are grouped by where in New York the homelands are. Some homelands reach into more than one region. The order of the entries is not a ranking.
 
+This section has a map of the State, a map at the start of each region, and, at the end, maps of nations’ land today close up (p. {p:The Nations’ Land Today, Close Up}). “Nation Maps,” near the start of this collection, explains them.
+
 {contents}
+
+{map:01}
 
 **If you only need an office:**
 
@@ -101,6 +105,8 @@ Source for this note: Native Governance Center, How to Talk about Native Nations
 **Language note, names:** “Delaware” is the English name for the Lenape, and several Lenape nations use it in their own names. Munsee people are Lenape people who spoke the Munsee language. Many of the names in these histories, such as Erie and Neutral, were given by neighbors or by Europeans. “Iroquoian” is a scholars’ word for a family of related languages. It does not mean that a people was Haudenosaunee.
 
 ## The Hudson Valley and New York City
+
+{map:03}
 
 ### Stockbridge-Munsee Community
 
@@ -288,6 +294,8 @@ Sources, read in December 2026: Bureau of Indian Affairs, January 1996, https://
 
 ## The North Country and the Mohawk Valley
 
+{map:04}
+
 The northern part of Akwesasne is described with the Saint Regis Mohawk Tribe (p. {p:!Saint Regis Mohawk Tribe}), and so are two Mohawk communities in New York, Ganienkeh and Kanatsiohareke.
 
 ### Mohawks of Kahnawà:ke (Quebec)
@@ -416,6 +424,8 @@ From about 1450 until about 1510, Iroquoian people lived in dozens of villages i
 Sources, read in December 2026: New York State Museum, record of the 2019 dating study, https://nysm.nysed.gov/bibcite/reference/20143; Abel, *Ontario Archaeology* 96, https://ontarioarchaeology.org/wp-content/uploads/oa096-07_Abel.pdf and Warrick and Lesage, same issue, https://ontarioarchaeology.org/wp-content/uploads/oa096-12_Warrick_Lesage.pdf; public notice that a museum would return an ancestor, 2023, https://www.federalregister.gov/documents/2023/12/13/2023-27378/notice-of-inventory-completion-robert-s-peabody-institute-of-archaeology-andover-ma
 
 ## Central New York and the Southern Tier
+
+{map:05}
 
 ### Oneida Nation (Wisconsin)
 
@@ -555,6 +565,8 @@ Sources, read in December 2026: Munsee-Delaware Nation, https://munsee.ca/histor
 
 ## Western New York
 
+{map:06}
+
 ### Seneca-Cayuga Nation
 
 The Seneca-Cayuga Nation’s site has more than one account of where its people came from. A 2020 article there says “the Senecas were from both New York and Canada” and the Cayugas “were originally from the Sandusky, Ohio area.” A history by an outside author, which the Nation also posts, says the Cayuga “formerly lived on the shores of Cayuga Lake, New York,” and that some bands went to Ohio and then, in 1832, to what is now Oklahoma.
@@ -621,6 +633,8 @@ See the language note on “war” (p. {p:note war}). In short: many people who 
 Sources, read in December 2026: The Canadian Encyclopedia, https://thecanadianencyclopedia.ca/en/article/neutral; Pendergast, on the Kahkwa, https://chautauquacountyny.gov/sites/default/files/inline-files/pendergast.pdf
 
 ## Long Island
+
+{map:02}
 
 Older books list thirteen tribes on Long Island. A Shinnecock citizen and historian, writing on the Shinnecock Nation’s website, calls that a myth and writes of a belief that they “were actually one people according to their standards,” with several villages, each area in the care of a sachem, or leader. Other communities may tell this differently, and some call themselves nations. The entries for Long Island keep the names that people use today or that the records give. A separate entry here does not decide the question either way.
 
@@ -724,3 +738,13 @@ These names appear in colonial records for communities from Brooklyn to western 
 **Who carries this history today:** This book has not been able to confirm which people carry these histories. That does not mean the people are gone.
 
 Sources, read in December 2026: Museum of the City of New York, https://mcny.org/penhawitz; John Strong, *Long Island History Journal*, https://lihj.cc.stonybrook.edu/2022/articles/wyandanch-and-the-dispossession-of-indian-land-on-long-island-new-yorkgrand-sachem-puppet-or-culture-broker/
+
+## The Nations’ Land Today, Close Up
+
+These maps show the size of the land of sixteen nations and communities today, each with its measurements in miles and kilometers, and in acres and hectares. Several are nations whose homelands are in New York and whose governments are now in Wisconsin, Ontario or Quebec.
+
+{map:20}
+
+{map:21}
+
+{map:22}

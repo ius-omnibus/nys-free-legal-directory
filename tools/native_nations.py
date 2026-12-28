@@ -4,7 +4,7 @@
     python3 tools/native_nations.py                                       only what is below
 
 Each time, it writes again the section "Nations and Peoples with Homelands in New York", from its own
-file in text/native-nations; the copy of the volume; the edition date; and the page numbers, here and where the Directory
+file in text/native-nations; the "Nation Maps" text and every map, from text/native-nations/maps; the copy of the volume; the edition date; and the page numbers, here and where the Directory
 and the county files give a page of this resource. It names the Directory's files it changed: they need
 tools/make_pdf.py and tools/make_odt.py too.
 
@@ -16,6 +16,7 @@ The list is Markdown. Each change starts with a line "## action | ...":
     ## words                               two lines: words now in the text, and the words to put there
     ## first | heading                     a new first paragraph under a heading
     ## next | words                        a new paragraph after the one that starts with those words
+    ## drop | words                        takes out every paragraph that starts with those words
 
 page     a Nation, or For All Native Nations
 where    first, end, "after <reference number>", "before <words of a line>", or "new after <heading>" (the heading
@@ -31,6 +32,11 @@ the start and *words* in italics), "- " lists, "See" lines, a "Sources, read" li
 written as in text/directory. {contents} is the list of its nations, region by region, with their pages;
 {p:<nation>} the page of a nation of the section, {p:!<title>} of a Nation with its own section, {p:note <words>} of a
 language note, and {guide:<title>} of a guide in the copy of the volume. The site makes a page of each "###" entry.
+{map:<number>} is a map.
+
+maps/maps.md starts with the text of "Nation Maps". Then each map has a line "## number | title | width in inches", a line
+"Alt: " with its description, and the words under it. Its picture is maps/<number>.jpg or .png. A map whose title is a
+Nation's goes on that Nation's first page, in place of the map there; the section's file places the others.
 """
 from __future__ import annotations
 
@@ -42,6 +48,7 @@ import tempfile
 from pathlib import Path
 
 from lxml import etree
+from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import concepts_book as book  # noqa: E402
@@ -55,6 +62,9 @@ VOLUME = "Native Nations and the Law"
 NATIONS_LAST = "Unkechaug Nation"  # the last of the Nations' own sections
 SECTION = "Nations and Peoples with Homelands in New York"
 HOMELANDS = REPO / "text" / "native-nations" / "nations-and-peoples-with-homelands-in-new-york.md"
+MAPS = REPO / "text" / "native-nations" / "maps"
+TEXT_WIDTH = 6.7  # inches between the margins
+BLIP = "{http://schemas.openxmlformats.org/drawingml/2006/main}blip"
 BULLETS = 1001  # the file's own bulleted list
 COPY_FIRST_NUM = 3000  # list numbers of the copy, clear of the file's own
 
@@ -173,6 +183,9 @@ def apply(doc: Doc, path: Path) -> None:
             p = next(e for e in doc.body.iter(W + "p") if flat(e).startswith(parts[1]))
             if flat(p.getnext()) != lines[0]:
                 put_after(p, [para("BodyText", run(lines[0]))])
+        elif parts[0] == "drop":
+            for p in [e for e in doc.body if e.tag == W + "p" and flat(e).startswith(parts[1])]:
+                drop(p)
         elif parts[0] == "add":
             title, heading, where = c["places"][0], c["section"], c["where"]
             for g in doc.find(c["ref"]):
@@ -267,10 +280,96 @@ def new_header(doc: Doc, title: str) -> str:
     return f"rId{new}"
 
 
+def read_maps() -> tuple[str, dict[str, dict]]:
+    """The text of "Nation Maps", and each map by its number."""
+    intro, *rest = re.split(r"^## ", (MAPS / "maps.md").read_text(encoding="utf-8"), flags=re.M)
+    maps = {}
+    for block in rest:
+        head, alt, *caption = [x.strip() for x in block.strip().split("\n") if x.strip()]
+        number, title, width = [x.strip() for x in head.split("|")]
+        maps[number] = {"title": title, "width": float(width), "alt": alt.removeprefix("Alt: "), "caption": caption,
+                        "file": next(f for f in sorted(MAPS.glob(f"{number}.*")) if f.suffix in (".jpg", ".png"))}
+    return intro.partition("\n")[2], maps
+
+
+def map_paras(doc: Doc, number: str, m: dict) -> list:
+    """The picture of a map and the words under it."""
+    f, rels, types = m["file"], "word/_rels/document.xml.rels", "[Content_Types].xml"
+    name, rid = f"map{f.name}", f"rIdMap{number}"
+    doc.z[f"word/media/{name}"] = f.read_bytes()
+    if f'"{rid}"' not in doc.z[rels].decode("utf-8"):
+        doc.z[rels] = doc.z[rels].replace(b"</Relationships>", (
+            '<Relationship Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" '
+            f'Id="{rid}" Target="media/{name}"/></Relationships>').encode())
+    ext = f.suffix[1:]
+    if f'Extension="{ext}"' not in doc.z[types].decode("utf-8"):
+        doc.z[types] = doc.z[types].replace(b"<Default ", (
+            f'<Default Extension="{ext}" ContentType="image/{"jpeg" if ext == "jpg" else ext}"/><Default ').encode(), 1)
+    with Image.open(f) as im:
+        cx, cy = round(m["width"] * 914400), round(m["width"] * 914400 * im.height / im.width)
+    a = "http://schemas.openxmlformats.org/drawingml/2006"
+    n, alt = 9000 + int(number), esc(m["alt"]).replace('"', "&quot;")
+    p = para("BodyText", f"""<w:r><w:drawing><wp:inline xmlns:wp="{a}/wordprocessingDrawing">
+        <wp:extent cx="{cx}" cy="{cy}"/><wp:docPr id="{n}" name="Map {number}" descr="{alt}"/>
+        <a:graphic xmlns:a="{a}/main"><a:graphicData uri="{a}/picture"><pic:pic xmlns:pic="{a}/picture">
+        <pic:nvPicPr><pic:cNvPr id="{n}" name="{name}"/><pic:cNvPicPr/></pic:nvPicPr>
+        <pic:blipFill><a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="{rid}"/>
+        <a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+        <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm>
+        <a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic>
+        </wp:inline></w:drawing></w:r>""")
+    ppr = p.find(W + "pPr")
+    if m["caption"]:
+        ppr.append(etree.fromstring(f"<w:keepNext {NS}/>"))
+    ppr.append(etree.fromstring(f'<w:spacing {NS} w:before="60" w:after="80"/>'))
+    side = round(min(0, TEXT_WIDTH - m["width"]) / 2 * 1440)  # a wide map reaches a little into both margins
+    if side:
+        ppr.append(etree.fromstring(f'<w:ind {NS} w:left="{side}" w:right="{side}"/>'))
+    return [p] + [para("MapCaption", run(x)) for x in m["caption"]]
+
+
+def nation_maps(doc: Doc) -> None:
+    """The text of "Nation Maps", and the map on each Nation's first page."""
+    intro, maps = read_maps()
+    head = next(e for e in doc.body.iter(W + "p") if style(e) == "Heading2" and flat(e) == "Nation Maps")
+    old = []
+    for e in head.itersiblings():
+        if e.tag != W + "p" or style(e).startswith("Heading"):
+            break
+        old.append(e)
+    new = []
+    for i, b in enumerate(x.strip() for x in re.split(r"\n\s*\n", intro) if x.strip()):
+        m = re.match(r"\*\*(.+?)\*\*(.*)", b)
+        kind = "MapCaption" if b.startswith("Map sources: ") else "BodyText" if i else "FirstParagraph"
+        new.append(para(kind, run(m[1], BOLD) + run(m[2]) if m else run(b)))
+    for e in old:
+        drop(e)
+    put_after(head, new)
+    for number, m in maps.items():
+        here = next((e for e in doc.place(m["title"]) if e.tag == W + "p" and next(e.iter(BLIP), None) is not None), None)
+        if here is None:  # a map of the section, which its file places
+            continue
+        while here.getnext().tag == W + "p" and style(here.getnext()) == "MapCaption":
+            doc.body.remove(here.getnext())
+        for x in reversed(map_paras(doc, number, m)):
+            here.addnext(x)
+        doc.body.remove(here)
+
+
+def drop_unused_pictures(doc: Doc) -> None:
+    """Take out of the file the pictures that no page shows any more."""
+    rels = "word/_rels/document.xml.rels"
+    used = {v for b in doc.root.iter(BLIP) for v in b.attrib.values()}
+    for m in re.finditer(r'<Relationship [^>]*relationships/image"[^>]*>', doc.z[rels].decode("utf-8")):
+        if re.search(r' Id="([^"]+)"', m[0])[1] not in used:
+            doc.z[rels] = doc.z[rels].replace(m[0].encode(), b"")
+            doc.z.pop("word/" + re.search(r'Target="([^"]+)"', m[0])[1], None)
+
+
 def homelands(doc: Doc) -> None:
     """The section after the Nations' own, from its file."""
     blocks = [b.strip() for b in re.split(r"\n\s*\n", HOMELANDS.read_text(encoding="utf-8")) if b.strip()]
-    title = blocks[0].removeprefix("# ")
+    title, maps = blocks[0].removeprefix("# "), read_maps()[1]
     regions: dict[str, list[str]] = {}
     for b in blocks:
         if b.startswith("## "):
@@ -285,7 +384,7 @@ def homelands(doc: Doc) -> None:
         lines, was_heading, after_heading = b.split("\n"), after_heading, False
         if b.startswith("#"):
             level, _, name = b.partition(" ")
-            anchor = doc.bookmark(nation_mark(name)) if level == "###" else ""
+            anchor = doc.bookmark(nation_mark(name)) if level == "###" or not regions.get(name, True) else ""
             out.append(para(f"Heading{len(level)}", anchor + run(name)))
             after_heading = True
         elif re.fullmatch(r"\*\*[^*]+\*\*", lines[0]) and len(lines) > 1:
@@ -306,8 +405,13 @@ def homelands(doc: Doc) -> None:
                 out.append(p)
         elif re.match(r"Sources?(, read| for )", b):
             out.append(para("MapCaption", words(doc, b)))
+        elif b.startswith("{map:"):
+            out += map_paras(doc, b[5:-1], maps[b[5:-1]])
+            after_heading = was_heading
         elif b == "{contents}":
             for region, names in regions.items():
+                if not names:
+                    continue
                 inner = run(" · ").join(run(f"{n} (p.\u00a0") + page_field(nation_mark(n)) + run(")") for n in names)
                 out.append(para("BodyText", run(f"{region}:", BOLD) + run(" ") + inner))
         else:
@@ -484,6 +588,8 @@ def main(args: list[str]) -> None:
     homelands(doc)
     if args:
         apply(doc, Path(args[0]))
+    nation_maps(doc)
+    drop_unused_pictures(doc)
     reprint(doc)
     edition = json.loads((REPO / "text/edition.json").read_text())["edition"]
     for p in doc.body.iter(W + "p"):

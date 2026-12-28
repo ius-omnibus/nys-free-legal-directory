@@ -45,12 +45,13 @@ Each page shows when its information was last checked: directory pages give the 
 - `text/concepts/`: Basic Legal Concepts, one Markdown file per guide, with its notes at the end. `volumes.json` gives the order. Notes are numbered from 1 in each volume, so a change to one volume leaves the other volumes' files as they are.
 - `text/glossary/`: the Glossary, one file per volume. `text/parts/`: the Word pieces the resource is put together from.
 - `text/directory/` and `text/native-nations/`: the changes made to the entries for each edition, and the Sections by Problem table. The entries themselves are in the Word files, except those of one section: `text/native-nations/nations-and-peoples-with-homelands-in-new-york.md` holds the whole of Nations and Peoples with Homelands in New York, and `tools/native_nations.py` writes it into the Word file again on every run. That section keeps the word "homelands", which the rest of the book changes to "lands" outside quotations.
+- `text/native-nations/maps/`: the maps in Resources for Native Nations, one picture each, and `maps.md`, with the text of "Nation Maps" and each map's description, the words under it and its width. `tools/native_nations.py` puts them into the Word file on every run. The pictures are exported from a QGIS project that is not in this repository.
 - `text/start/`: the cards (one file each), what can change for each group (`lenses.md`), the sliders and what each stop stands for (`sliders.md`), what each phone line's own page says about privacy and police (`reaching-out.md`), and the search's words and tests (`search/`, with a README).
 - `text/edition.json`: the edition's date.
 
 ## Building
 
-Needs Python 3.10 or later with `beautifulsoup4`, `lxml` and `jinja2`, and `pandoc` (3.x).
+Needs Python 3.10 or later with `beautifulsoup4`, `lxml`, `jinja2` and `pillow`, and `pandoc` (3.x).
 
 ```
 python3 tools/build_site.py            # reads source/, writes docs/
@@ -91,5 +92,5 @@ The Word and PDF tools need LibreOffice. Each tool's opening lines say more.
 
 ## License
 
-- Text (the directory, the guides and the other content in `source/`, `text/` and `docs/`): [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See `LICENSE-TEXT.md`. The nine Nation maps are not covered: they are drawn partly from Native Land Digital's data, which is for educational, research and non-commercial use.
+- Text (the directory, the guides and the other content in `source/`, `text/` and `docs/`): [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See `LICENSE-TEXT.md`, which also has the credits that go with the maps.
 - Code (`tools/`, `templates/`, `assets/`): MIT. See `LICENSE`.
