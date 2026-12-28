@@ -3,8 +3,8 @@
     python3 tools/native_nations.py text/native-nations/2026-12-22.md     apply the list, then all of the below
     python3 tools/native_nations.py                                       only what is below
 
-Each time, it writes again the section "Nations with Homelands in New York", from its own file in
-text/native-nations; the copy of the volume; the edition date; and the page numbers, here and where the Directory
+Each time, it writes again the section "Nations and Peoples with Homelands in New York", from its own
+file in text/native-nations; the copy of the volume; the edition date; and the page numbers, here and where the Directory
 and the county files give a page of this resource. It names the Directory's files it changed: they need
 tools/make_pdf.py and tools/make_odt.py too.
 
@@ -22,13 +22,15 @@ where    first, end, "after <reference number>", "before <words of a line>", or 
          is made there if the page doesn't have it)
 
 "p. {RES-0845}" gives an entry's page in this resource, and "p. {#Oneida Nation (Wisconsin)}" the page of a nation
-in the section "Nations with Homelands in New York"; "(Directory, p. 0)" is filled in from the Directory's
+in the section "Nations and Peoples with Homelands in New York"; "(Directory, p. 0)" is filled in from the Directory's
 Word file, which has to be finished first. The copy of "Native Nations and the Law" and its Notes is written
 again each time from text/concepts, so it always matches the volume. Applying a list twice does no harm.
 
-The section's file has "# title", "## nation" and "### group" lines, paragraphs, "See" lines, a "Sources" line for
-each nation, and entries written as in text/directory. {contents} is the list of its nations with their pages, and
-{guide:<title>} the page of a guide in the copy of the volume.
+The section's file has "# title", "## region" and "### nation or people" lines, paragraphs (with **words** in bold at
+the start and *words* in italics), "- " lists, "See" lines, a "Sources, read" line for each nation, and entries
+written as in text/directory. {contents} is the list of its nations, region by region, with their pages;
+{p:<nation>} the page of a nation of the section, {p:!<title>} of a Nation with its own section, {p:note <words>} of a
+language note, and {guide:<title>} of a guide in the copy of the volume. The site makes a page of each "###" entry.
 """
 from __future__ import annotations
 
@@ -51,7 +53,9 @@ FILE = REPO / "source" / "3 Resources for Native Nations" / "Resources for Nativ
 ALL = "For All Native Nations"
 VOLUME = "Native Nations and the Law"
 NATIONS_LAST = "Unkechaug Nation"  # the last of the Nations' own sections
-HOMELANDS = REPO / "text" / "native-nations" / "nations-with-homelands-in-new-york.md"
+SECTION = "Nations and Peoples with Homelands in New York"
+HOMELANDS = REPO / "text" / "native-nations" / "nations-and-peoples-with-homelands-in-new-york.md"
+BULLETS = 1001  # the file's own bulleted list
 COPY_FIRST_NUM = 3000  # list numbers of the copy, clear of the file's own
 
 
@@ -84,6 +88,8 @@ def group(doc: Doc, title: str, heading: str) -> list:
 
 
 def mark(title: str) -> str:
+    if title == SECTION:  # Word allows 40 letters in a bookmark, and an entry's holds this one
+        return "nHomelands"
     return "NAT" if title == ALL else "n" + re.sub(r"\W", "", title)
 
 
@@ -95,7 +101,8 @@ def make_heading(doc: Doc, title: str, heading: str, after: str) -> None:
     while at.getnext() is not None and at.getnext().tag != W + "bookmarkStart":
         at = at.getnext()
     i, doc.next_id = doc.next_id, doc.next_id + 1
-    name = {"Public Safety": "nSafety", "Other Resources": "nOther"}[heading] + mark(title)
+    name = {"Public Safety": "nSafety", "Other Resources": "nOther",
+            "Other Mohawk Communities in New York": "nMohawk"}[heading] + mark(title)
     for x in (etree.fromstring(f'<w:bookmarkEnd {NS} w:id="{i}"/>'), para("Heading2", run(heading)),
               etree.fromstring(f'<w:bookmarkStart {NS} w:id="{i}" w:name="{name}"/>')):
         at.addnext(x)
@@ -172,6 +179,7 @@ def apply(doc: Doc, path: Path) -> None:
                 for e in g:
                     drop(e)
             at = place_for(doc, title, heading, where)
+            c["fields"] = [(a, v if a == "Website" else links(v)) for a, v in c["fields"]]
             put_after(at, entry(doc, c, mark(title), None))
         elif parts[0] == "see":
             for title in c["places"]:
@@ -198,8 +206,29 @@ def apply(doc: Doc, path: Path) -> None:
 
 
 def nation_mark(name: str) -> str:
-    """The bookmark of a nation's heading in the section "Nations with Homelands in New York"."""
-    return "pn" + re.sub(r"[^A-Za-z0-9]", "", name)
+    """The bookmark of a nation's heading, or of a language note, in the section SECTION."""
+    if name.startswith("!"):  # a Nation with a section of its own
+        return mark(name[1:])
+    return ("pn" + re.sub(r"[^A-Za-z0-9]", "", name))[:40]
+
+
+def links(t: str) -> str:
+    """Text with its web addresses made to break after a slash."""
+    return re.sub(r"https?://\S+", lambda m: web(m[0]), t)
+
+
+def words(doc: Doc, t: str) -> str:
+    """The runs of a line of the section's file: italics, web addresses and page numbers."""
+    out = ""
+    for part in re.split(r"(\*[^*]+\*|\{(?:guide|p):[^}]+\})", t):
+        if part.startswith("*"):
+            out += run(part.strip("*"), ITALIC)
+        elif part.startswith("{"):
+            kind, _, name = part[1:-1].partition(":")
+            out += page_field(guide_mark(doc, name) if kind == "guide" else nation_mark(name))
+        elif part:
+            out += run(links(part).replace("p. ", "p.\u00a0") if part.endswith("p. ") else links(part))
+    return out
 
 
 def guide_mark(doc: Doc, title: str) -> str:
@@ -239,22 +268,27 @@ def new_header(doc: Doc, title: str) -> str:
 
 
 def homelands(doc: Doc) -> None:
-    """The section after the Nations' own: nations with homelands in New York, from its file."""
+    """The section after the Nations' own, from its file."""
     blocks = [b.strip() for b in re.split(r"\n\s*\n", HOMELANDS.read_text(encoding="utf-8")) if b.strip()]
     title = blocks[0].removeprefix("# ")
-    names = [b.removeprefix("## ") for b in blocks if b.startswith("## ")]
-    links = lambda t: re.sub(r"https?://\S+", lambda m: web(m[0]), t)
-    pages = lambda t: "".join(page_field(guide_mark(doc, x)) if i % 2 else run(x.replace("p. ", "p.\u00a0"))
-                              for i, x in enumerate(re.split(r"\{guide:([^}]+)\}", t)))
+    regions: dict[str, list[str]] = {}
+    for b in blocks:
+        if b.startswith("## "):
+            regions[b[3:]] = []
+        elif b.startswith("### "):
+            regions[list(regions)[-1]].append(b[4:])
+    marks = [nation_mark(n) for names in regions.values() for n in names]
+    if title != SECTION or len(set(marks)) != len(marks):
+        raise SystemExit("the section's title is not SECTION, or two of its nations would have one bookmark")
     out, after_heading = [para("Heading1", run(title))], True
     for b in blocks[1:]:
         lines, was_heading, after_heading = b.split("\n"), after_heading, False
         if b.startswith("#"):
             level, _, name = b.partition(" ")
-            anchor = doc.bookmark(nation_mark(name)) if level == "##" else ""
+            anchor = doc.bookmark(nation_mark(name)) if level == "###" else ""
             out.append(para(f"Heading{len(level)}", anchor + run(name)))
             after_heading = True
-        elif re.fullmatch(r"\*\*[^*]+\*\*", lines[0]):
+        elif re.fullmatch(r"\*\*[^*]+\*\*", lines[0]) and len(lines) > 1:
             m = re.fullmatch(r"Checked: (.+?) · Ref\. ([A-Z]+-\d+)", lines[-1])
             if not m:
                 raise SystemExit(f"{lines[0]}: an entry needs “Checked: … · Ref. …” last")
@@ -263,17 +297,25 @@ def homelands(doc: Doc) -> None:
                  "fields": [(a, v if a == "Website" else links(v)) for a, v in fields]}
             out += entry(doc, c, mark(title), None)
         elif b.startswith("See "):
-            out += [para("SeeLine" if x is lines[-1] else "SeeLineKeep", run("See", ITALIC) + pages(x[3:])) for x in lines]
-        elif b.startswith("Sources, "):
-            out.append(para("MapCaption", run(links(b))))
-        elif "{contents}" in b:
-            before, after = b.split("{contents}")
-            inner = run(" · ").join(run(f"{n} (p.\u00a0") + page_field(nation_mark(n)) + run(")") for n in names)
-            out.append(para("BodyText", run(before) + inner + run(after)))
+            out += [para("SeeLine" if x is lines[-1] else "SeeLineKeep", run("See", ITALIC) + words(doc, x[3:])) for x in lines]
+        elif b.startswith("- "):
+            for x in lines:
+                p = para("Compact", words(doc, x[2:]))
+                p.find(W + "pPr").append(etree.fromstring(
+                    f'<w:numPr {NS}><w:ilvl w:val="0"/><w:numId w:val="{BULLETS}"/></w:numPr>'))
+                out.append(p)
+        elif re.match(r"Sources?(, read| for )", b):
+            out.append(para("MapCaption", words(doc, b)))
+        elif b == "{contents}":
+            for region, names in regions.items():
+                inner = run(" · ").join(run(f"{n} (p.\u00a0") + page_field(nation_mark(n)) + run(")") for n in names)
+                out.append(para("BodyText", run(f"{region}:", BOLD) + run(" ") + inner))
         else:
             m = re.match(r"\*\*(.+?)\*\*(.*)", b)
+            note = re.match(r"\*\*Language note, (.+?):\*\*", b)
+            anchor = doc.bookmark(nation_mark("note " + note[1])) if note else ""
             out.append(para("FirstParagraph" if was_heading else "BodyText",
-                            run(m[1], BOLD) + run(m[2]) if m else run(b)))
+                            anchor + (run(m[1], BOLD) + words(doc, m[2]) if m else words(doc, b))))
     name = mark(title)
     start = next((e for e in doc.body if e.tag == W + "bookmarkStart" and e.get(W + "name") == name), None)
     if start is None:  # after the last Nation's page: the marks that close there first, then this section

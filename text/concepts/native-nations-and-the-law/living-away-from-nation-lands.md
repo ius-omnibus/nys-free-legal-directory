@@ -35,13 +35,13 @@ Some rights and programs follow a Native person who lives away from the Nation�
 **Ties to the Nation**
 
 - Each Nation decides who its members are, and a member’s rights in the Nation, such as voting in its elections, are set by its own law (see “Native Nations’ Sovereignty in U.S. Law”). Where a Nation publishes its laws, its section of Resources for Native Nations says where, under “Nation Law.”
-- Some nations with homelands in New York have their governments in other states or in Canada. Contacts for their offices are in Resources for Native Nations, Nations with Homelands in New York.
+- Some nations with homelands in New York have their governments in other states or in Canada. Contacts for their offices are in Resources for Native Nations, Nations and Peoples with Homelands in New York.
 - A Nation’s own identification card, and where it is accepted, is explained in “Membership, Recognition and Proof.”
 - Federal job training, home loan and other programs for Native people, many open off reservation, are listed in Resources for Native Nations, For All Native Nations: Federal Programs.
 
 This guide gives general information, not legal advice for a particular case. Deadlines and rules can turn on details; the free legal programs in the Directory can advise on a specific case.
 
-Related Directory Sections: 2.4 Specialized Legal Help, 4.1 Government Offices and 4.3 Community Support. In Resources for Native Nations, For All Native Nations: New York State Programs (New York State American Indian Health Program; NYS Education Department, Office of Indigenous Education; NYS Department of Environmental Conservation, Office of Indian Nation Affairs; Native American Services, NYS Office of Children and Family Services); Federal Programs, Housing (HUD Section 184 Indian Home Loan Guarantee Program) and Jobs and Business (U.S. Department of Labor, Indian and Native American Programs); Nations with Homelands in New York.
+Related Directory Sections: 2.4 Specialized Legal Help, 4.1 Government Offices and 4.3 Community Support. In Resources for Native Nations, For All Native Nations: New York State Programs (New York State American Indian Health Program; NYS Education Department, Office of Indigenous Education; NYS Department of Environmental Conservation, Office of Indian Nation Affairs; Native American Services, NYS Office of Children and Family Services); Federal Programs, Housing (HUD Section 184 Indian Home Loan Guarantee Program) and Jobs and Business (U.S. Department of Labor, Indian and Native American Programs); Nations and Peoples with Homelands in New York.
 
 ### Notes
 

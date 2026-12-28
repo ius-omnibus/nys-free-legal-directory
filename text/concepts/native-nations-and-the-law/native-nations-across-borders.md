@@ -67,7 +67,7 @@ What a Native person needs at the border between Canada and the United States de
 
 This guide gives general information, not legal advice for a particular case. Deadlines and rules can turn on details; the free legal programs in the Directory can advise on a specific case.
 
-Related Directory Sections: 2.4 Specialized Legal Help and 4.1 Government Offices. In Resources for Native Nations, Nations with Homelands in New York: Nations and Communities Now in Canada.
+Related Directory Sections: 2.4 Specialized Legal Help and 4.1 Government Offices. In Resources for Native Nations, Nations and Peoples with Homelands in New York.
 
 ### Notes
 
