@@ -91,5 +91,5 @@ The Word and PDF tools need LibreOffice. Each tool's opening lines say more.
 
 ## License
 
-- Text (the directory, the guides and the other content in `source/`, `text/` and `docs/`): [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See `LICENSE-TEXT.md`.
+- Text (the directory, the guides and the other content in `source/`, `text/` and `docs/`): [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See `LICENSE-TEXT.md`. The nine Nation maps are not covered: they are drawn partly from Native Land Digital's data, which is for educational, research and non-commercial use.
 - Code (`tools/`, `templates/`, `assets/`): MIT. See `LICENSE`.

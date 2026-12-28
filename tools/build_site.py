@@ -1827,6 +1827,10 @@ change; an entry marked “Unverified: call first” has not yet been confirmed 
 <p>{html.escape(SITE_TEXT["downloads_home"])} <a href="downloads.html">Files to download</a>.</p>
 <h2>Reuse</h2>
 <p>The text is available under the Creative Commons Attribution 4.0 International license (CC BY 4.0).
+It does not cover the nine Nation maps in Resources for Native Nations, which are drawn partly from
+<a href="https://native-land.ca">Native Land Digital</a>’s data. Its
+<a href="https://api-docs.native-land.ca/data-sovereignty-treaty">Data Sovereignty Treaty</a> limits that data to
+educational, research and non-commercial uses, so please do not sell the maps or use them commercially.
 The code that builds the site is available under the MIT License.</p>
 """
 
