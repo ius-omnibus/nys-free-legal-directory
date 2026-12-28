@@ -136,7 +136,7 @@ Sources, read in December 2026: Tribal Liaison, https://mohican-nsn.gov/tribal-l
 
 Delaware Nation is a nation of Lenape people. It writes that the Lenape are “the Indigenous peoples whose ancestral homelands encompassed eastern Pennsylvania, New Jersey, Delaware, and parts of New York, Connecticut, and Maryland since time immemorial.”
 
-Its history says that in 1737 Pennsylvania’s officials, William Penn’s sons among them, used “an illegitimate treaty” to take a little over a million acres. This is known as the Walking Purchase. After it, and after violence by settlers in the French and Indian War, the Lenape were “forced out of their homelands into Ohio territory.”
+Its history says that in 1737 Pennsylvania’s officials, William Penn’s sons among them, used “an illegitimate treaty” to take a little over a million acres. This is known as the Walking Purchase. As a result of it, and of growing settlement, dispossession and violence, the history says, the Lenape were “forced out of their homelands into Ohio territory.”
 
 In 1778 a Lenape chief, White Eyes (Koquethagechton), helped make the Treaty of Fort Pitt with the United States. The Nation calls it the first treaty that the United States signed, and broke, with a Native nation. White Eyes was murdered by American militiamen that same year. On March 8, 1782, 96 Lenape people, elders, women, children and infants among them, were killed by American militiamen at Gnadenhutten, in Ohio. They were Christians who had stayed out of the war.
 
