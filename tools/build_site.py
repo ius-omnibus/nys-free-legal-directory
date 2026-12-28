@@ -79,6 +79,8 @@ SITE_TEXT = {
     ],
     "booklet_intro": "This page joins the booklet into one, so that it prints at once: the directory pages, cut "
                      "down to the sections the choices in the finder call for, and, where chosen, the guides in full.",
+    # Every county page has this line, the same on each, so that the site draws no borders.
+    "county_native": "For Native people and families, on or off Nation land: {}, in Resources for Native Nations.",
     "finder_nations": "Resources for Native Nations has one page, For All Native Nations, with help and programs "
                       "available to all Native nations and Native people. Under it are a page for each of the "
                       "Nations named in New York’s Indian Law, then Nations and Peoples with Homelands in New York, "
@@ -492,6 +494,11 @@ def county_body(cf: dict, here: str) -> list:
                                   f'<a href="{rel(here, separate[name])}">{html.escape(name, quote=False)}</a>',
                                   rest, count=1)
                 n = fragment(f"<p>On this page: {html.escape(m.group(1))}. Separate pages: {rest}</p>")
+                out.append(n)
+                native = "".join(f'<a href="{rel(here, f"{RNN}/{to}")}">{name}</a>{after}' for to, name, after in (
+                    ("for-all-native-nations.html#where-to-turn", "Where to Turn", " and "),
+                    (f"{slugify(HOMELANDS)}.html", HOMELANDS, "")))
+                n = fragment(f"<p>{SITE_TEXT['county_native'].format(native)}</p>")
         out.append(n)
     return out
 

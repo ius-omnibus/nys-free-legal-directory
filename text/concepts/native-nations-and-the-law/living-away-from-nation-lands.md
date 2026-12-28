@@ -13,6 +13,7 @@ Some rights and programs follow a Native person who lives away from the Nation�
 - Medicaid charges no premiums to a Native person who “is eligible to receive or has received an item or service furnished by an Indian health care provider” (IHS, a Nation’s or a Nation organization’s program, or an urban Indian organization). A Native person who has ever received such an item or service pays no Medicaid cost sharing (co-payments and the like).^4^ Federal rules changed often in 2025 and 2026; the federal Centers for Medicare & Medicaid Services’ page for American Indians and Alaska Natives has the latest.
 - NY State of Health, the State’s marketplace for health plans, says that American Indians and Alaska Natives “can enroll anytime during the year,” without waiting for open enrollment, and pay nothing for services from IHS, a Nation, a Nation organization, an urban Indian organization or a provider under contract with one of them.^5^
 - Medicaid’s work rules, which begin January 1, 2027, do not apply to many Native people (see “Membership, Recognition and Proof”).
+- Clinics and community programs for Native people in New York City, Central New York and Western New York are in Resources for Native Nations, For All Native Nations: Where to Turn.
 - More on Medicaid and marketplace plans is in “Health Insurance and Medicaid Coverage.”
 
 **Children and families**
