@@ -1,7 +1,12 @@
 """Change Resources for Native Nations: its entries from a list, and its copy of a volume from the volume's text.
 
     python3 tools/native_nations.py text/native-nations/2026-12-22.md     apply the list, then all of the below
-    python3 tools/native_nations.py                                       the copy, the edition date and page numbers
+    python3 tools/native_nations.py                                       only what is below
+
+Each time, it writes again the section "Nations with Homelands in New York", from its own file in
+text/native-nations; the copy of the volume; the edition date; and the page numbers, here and where the Directory
+and the county files give a page of this resource. It names the Directory's files it changed: they need
+tools/make_pdf.py and tools/make_odt.py too.
 
 The list is Markdown. Each change starts with a line "## action | ...":
 
@@ -16,12 +21,18 @@ page     a Nation, or For All Native Nations
 where    first, end, "after <reference number>", "before <words of a line>", or "new after <heading>" (the heading
          is made there if the page doesn't have it)
 
-"p. {RES-0845}" gives an entry's page in this resource; "(Directory, p. 0)" is filled in from the Directory's
+"p. {RES-0845}" gives an entry's page in this resource, and "p. {#Oneida Nation (Wisconsin)}" the page of a nation
+in the section "Nations with Homelands in New York"; "(Directory, p. 0)" is filled in from the Directory's
 Word file, which has to be finished first. The copy of "Native Nations and the Law" and its Notes is written
 again each time from text/concepts, so it always matches the volume. Applying a list twice does no harm.
+
+The section's file has "# title", "## nation" and "### group" lines, paragraphs, "See" lines, a "Sources" line for
+each nation, and entries written as in text/directory. {contents} is the list of its nations with their pages, and
+{guide:<title>} the page of a guide in the copy of the volume.
 """
 from __future__ import annotations
 
+import copy
 import json
 import re
 import sys
@@ -32,13 +43,15 @@ from lxml import etree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import concepts_book as book  # noqa: E402
-from directory_entries import (ITALIC, NS, REPO, SRC, W, Doc, change, drop, entry, page_field, para,  # noqa: E402
-                               put_after, read_list, run, style, text, update_pages)
+from directory_entries import (BOLD, ITALIC, NS, REPO, SRC, W, Doc, change, drop, entry, esc, page_field, para,  # noqa: E402
+                               put_after, read_list, run, style, text, update_pages, web)
 from users_guide import DATE, replace  # noqa: E402
 
 FILE = REPO / "source" / "3 Resources for Native Nations" / "Resources for Native Nations.docx"
 ALL = "For All Native Nations"
 VOLUME = "Native Nations and the Law"
+NATIONS_LAST = "Unkechaug Nation"  # the last of the Nations' own sections
+HOMELANDS = REPO / "text" / "native-nations" / "nations-with-homelands-in-new-york.md"
 COPY_FIRST_NUM = 3000  # list numbers of the copy, clear of the file's own
 
 
@@ -108,8 +121,11 @@ def place_for(doc: Doc, title: str, heading: str, where: str):
 
 def see_line(line: str, last: bool):
     inner = run("See", ITALIC) + run(" ")
-    for i, part in enumerate(re.split(r"\{([A-Z]+-\d+)\}", line)):
-        inner += page_field("e" + part.replace("-", "") + "@") if i % 2 else run(part.replace("p. ", "p.\u00a0"))
+    for i, part in enumerate(re.split(r"\{([A-Z]+-\d+|#[^}]+)\}", line)):
+        if i % 2:
+            inner += page_field(nation_mark(part[1:]) if part[0] == "#" else "e" + part.replace("-", "") + "@")
+        else:
+            inner += run(part.replace("p. ", "p.\u00a0"))
     return para("SeeLine" if last else "SeeLineKeep", inner)
 
 
@@ -159,7 +175,7 @@ def apply(doc: Doc, path: Path) -> None:
             put_after(at, entry(doc, c, mark(title), None))
         elif parts[0] == "see":
             for title in c["places"]:
-                have = {without_pages("See " + re.sub(r"\{\S+\}", "0", x)) for x in lines}
+                have = {without_pages("See " + re.sub(r"\{[^}]+\}", "0", x)) for x in lines}
                 for e in group(doc, title, c["section"]):
                     if style(e).startswith("SeeLine") and without_pages(text(e)) in have:
                         drop(e)
@@ -179,6 +195,118 @@ def apply(doc: Doc, path: Path) -> None:
             if len(full) != 1:
                 raise SystemExit(f"{m[1]}: no entry to point to")
             i.text = i.text.replace(m[0], full[0])
+
+
+def nation_mark(name: str) -> str:
+    """The bookmark of a nation's heading in the section "Nations with Homelands in New York"."""
+    return "pn" + re.sub(r"[^A-Za-z0-9]", "", name)
+
+
+def guide_mark(doc: Doc, title: str) -> str:
+    """The bookmark of a guide in the copy of the volume."""
+    for e in doc.body.iter(W + "bookmarkStart"):
+        n = e.getnext()
+        if e.get(W + "name").startswith("g") and n is not None and style(n) == "Heading3" and flat(n) == title:
+            return e.get(W + "name")
+    raise SystemExit(f"no guide “{title}” in the copy of the volume")
+
+
+def new_header(doc: Doc, title: str) -> str:
+    """The id of a running header that says `title`, made like the last Nation's where there is none yet."""
+    rels, types = "word/_rels/document.xml.rels", "[Content_Types].xml"
+    for name, data in doc.z.items():
+        if name.startswith("word/headerRH") and f">{esc(title)}<" in data.decode("utf-8"):
+            return re.search(rf'Id="([^"]+)"[^>]*Target="{Path(name).name}"|Target="{Path(name).name}"[^>]*Id="([^"]+)"',
+                             doc.z[rels].decode("utf-8")).group(1)
+    last = max(n for n in doc.z if re.fullmatch(r"word/headerRH\d+\.xml", n))
+    old = Path(last).stem.removeprefix("header")
+    new = f"RH{int(old[2:]) + 1:03d}"
+    root = etree.fromstring(doc.z[last])
+    words = [t for t in root.iter(W + "t") if t.text]
+    words[0].text = title
+    for t in words[1:]:
+        t.text = ""
+    doc.z[f"word/header{new}.xml"] = etree.tostring(root, xml_declaration=True, encoding="UTF-8", standalone=True)
+    for part, tag in ((rels, "Relationship"), (types, "Override")):
+        data = doc.z[part].decode("utf-8")
+        m = re.search(rf"<{tag} [^>]*header{old}\.xml[^>]*>", data)
+        if m:
+            data = data.replace(m[0], m[0] + m[0].replace(old, new))
+        elif tag == "Relationship":
+            raise SystemExit(f"no relationship for {last}")
+        doc.z[part] = data.encode("utf-8")
+    return f"rId{new}"
+
+
+def homelands(doc: Doc) -> None:
+    """The section after the Nations' own: nations with homelands in New York, from its file."""
+    blocks = [b.strip() for b in re.split(r"\n\s*\n", HOMELANDS.read_text(encoding="utf-8")) if b.strip()]
+    title = blocks[0].removeprefix("# ")
+    names = [b.removeprefix("## ") for b in blocks if b.startswith("## ")]
+    links = lambda t: re.sub(r"https?://\S+", lambda m: web(m[0]), t)
+    pages = lambda t: "".join(page_field(guide_mark(doc, x)) if i % 2 else run(x.replace("p. ", "p.\u00a0"))
+                              for i, x in enumerate(re.split(r"\{guide:([^}]+)\}", t)))
+    out, after_heading = [para("Heading1", run(title))], True
+    for b in blocks[1:]:
+        lines, was_heading, after_heading = b.split("\n"), after_heading, False
+        if b.startswith("#"):
+            level, _, name = b.partition(" ")
+            anchor = doc.bookmark(nation_mark(name)) if level == "##" else ""
+            out.append(para(f"Heading{len(level)}", anchor + run(name)))
+            after_heading = True
+        elif re.fullmatch(r"\*\*[^*]+\*\*", lines[0]):
+            m = re.fullmatch(r"Checked: (.+?) · Ref\. ([A-Z]+-\d+)", lines[-1])
+            if not m:
+                raise SystemExit(f"{lines[0]}: an entry needs “Checked: … · Ref. …” last")
+            fields = [tuple(x.split(": ", 1)) for x in lines[1:-1]]
+            c = {"name": lines[0].strip("*"), "checked": m[1], "ref": m[2],
+                 "fields": [(a, v if a == "Website" else links(v)) for a, v in fields]}
+            out += entry(doc, c, mark(title), None)
+        elif b.startswith("See "):
+            out += [para("SeeLine" if x is lines[-1] else "SeeLineKeep", run("See", ITALIC) + pages(x[3:])) for x in lines]
+        elif b.startswith("Sources, "):
+            out.append(para("MapCaption", run(links(b))))
+        elif "{contents}" in b:
+            before, after = b.split("{contents}")
+            inner = run(" · ").join(run(f"{n} (p.\u00a0") + page_field(nation_mark(n)) + run(")") for n in names)
+            out.append(para("BodyText", run(before) + inner + run(after)))
+        else:
+            m = re.match(r"\*\*(.+?)\*\*(.*)", b)
+            out.append(para("FirstParagraph" if was_heading else "BodyText",
+                            run(m[1], BOLD) + run(m[2]) if m else run(b)))
+    name = mark(title)
+    start = next((e for e in doc.body if e.tag == W + "bookmarkStart" and e.get(W + "name") == name), None)
+    if start is None:  # after the last Nation's page: the marks that close there first, then this section
+        end_of_last = [e for e in doc.body if e.tag == W + "p" and e.find(f"{W}pPr/{W}sectPr") is not None
+                       and e in doc.place(NATIONS_LAST)][-1]
+        at, e = end_of_last, end_of_last.getnext()
+        while e.get(W + "name") != "rnnNNL":
+            nxt = e.getnext()
+            if e.tag == W + "bookmarkEnd":
+                at.addnext(e)
+                at = e
+            e = nxt
+        i, doc.next_id = doc.next_id, doc.next_id + 1
+        start = etree.fromstring(f'<w:bookmarkStart {NS} w:id="{i}" w:name="{name}"/>')
+        at.addnext(start)
+        start.addnext(etree.fromstring(f'<w:bookmarkEnd {NS} w:id="{i}"/>'))
+        sect = copy.deepcopy(end_of_last.find(f"{W}pPr/{W}sectPr"))
+    else:
+        sect = None
+    while not (start.getnext().tag == W + "bookmarkEnd" and start.getnext().get(W + "id") == start.get(W + "id")):
+        old = start.getnext()
+        sect = old.find(f"{W}pPr/{W}sectPr") if old.find(f"{W}pPr/{W}sectPr") is not None else sect
+        doc.body.remove(old)
+    sect.find(W + "headerReference").set(
+        "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id", new_header(doc, title))
+    out[-1].find(W + "pPr").append(sect)
+    for x in reversed(out):
+        start.addnext(x)
+    contents = next(e for e in doc.body.iter(W + "p") if flat(e).startswith("In this collection: "))
+    if title not in flat(contents):
+        last = next(r for r in contents.iter(W + "r") if text(r).replace("\u00a0", " ") == f") · {VOLUME} (p. ")
+        for x in etree.fromstring(f"<w:p {NS}>{run(f') · {title} (p.\u00a0')}{page_field(name)}</w:p>"):
+            last.addprevious(x)
 
 
 def reprint(doc: Doc) -> None:
@@ -272,8 +400,46 @@ def directory_pages(doc: Doc) -> None:
                 replace(e, spot, spot[:-len(n)] + str(page_of(name)))
 
 
+def in_the_directory() -> list[str]:
+    """The pages of this resource that the Directory and the county files give. Returns the files changed."""
+    doc = Doc(FILE)
+    with tempfile.TemporaryDirectory() as t:
+        marks = book.mark_pages(book.to_pdf(FILE, Path(t), marks=True))
+    pages, before = {}, None
+    for e in doc.body:
+        if e.tag == W + "bookmarkStart":
+            before = e.get(W + "name")
+        elif e.tag == W + "p" and style(e) == "Heading1" and before in marks:
+            pages.setdefault(flat(e), marks[before])
+    changed = []
+    for path in [SRC / "Directory.docx"] + sorted((SRC / "Counties").glob("*.docx")):
+        d, n, index = Doc(path), 0, False
+        for e in d.body:
+            if e.tag == W + "bookmarkStart":
+                index = e.get(W + "name") == "ixNations"
+            if e.tag != W + "p" or not (index or flat(e).startswith("Native Nations ")):
+                continue
+            for m in re.finditer(r"(\(p\.|, p\.) (\d+)", flat(e)):
+                name = next((x for x in sorted(pages, key=len, reverse=True)
+                             if re.search(rf"(?:^|\W){re.escape(x)}(?: \([^)]*\))? ?$", flat(e)[:m.start()])), None)
+                if name is None:
+                    raise SystemExit(f"{path.name}: no page here for “{flat(e)}”")
+                if int(m[2]) != pages[name]:
+                    whole = "".join(t.text or "" for t in e.iter(W + "t"))
+                    i = whole.replace("\u00a0", " ").index(name)
+                    old = whole[i:i + m.end() - flat(e).index(name)]
+                    if not replace(e, old, old[:-len(m[2])] + str(pages[name])):
+                        raise SystemExit(f"could not set the page in: {flat(e)}")
+                    n += 1
+        if n:
+            d.save()
+            changed.append(path.stem)
+    return changed
+
+
 def main(args: list[str]) -> None:
     doc = Doc(FILE)
+    homelands(doc)
     if args:
         apply(doc, Path(args[0]))
     reprint(doc)
@@ -286,6 +452,7 @@ def main(args: list[str]) -> None:
     doc.save()
     if update_pages(FILE):
         raise SystemExit("page numbers did not settle")
+    print("Directory files with a new page number of this resource:", ", ".join(in_the_directory()) or "none")
 
 
 if __name__ == "__main__":

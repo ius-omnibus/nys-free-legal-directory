@@ -79,9 +79,11 @@ SITE_TEXT = {
     "booklet_intro": "This page joins the booklet into one, so that it prints at once: the directory pages, cut "
                      "down to the sections the choices in the finder call for, and, where chosen, the guides in full.",
     "finder_nations": "Resources for Native Nations has one page, For All Native Nations, with help and programs "
-                      "available to all Native nations and Native people, and a page for each of the Nations "
-                      "listed under it. For All Native Nations can be checked by itself. Each Nation checked adds "
-                      "its own page and For All Native Nations to the results and the booklet, ahead of the other "
+                      "available to all Native nations and Native people. Under it are a page for each of the "
+                      "Nations named in New York’s Indian Law, and one page, Nations with Homelands in New York, "
+                      "for nations whose governments are now elsewhere or that New York does not recognize. "
+                      "For All Native Nations can be checked by itself. Each of the other pages checked adds "
+                      "itself and For All Native Nations to the results and the booklet, ahead of the other "
                       "pages. Any of these boxes can be checked with a county or without one.",
     # The files of the edition (wording written for the site, December 17, 2026).
     "downloads_home": "The Directory, Basic Legal Concepts and Resources for Native Nations, and each county file "
@@ -1197,6 +1199,8 @@ def build(src: Path) -> None:
         for n in body:
             if isinstance(n, Tag) and n.name == "h2":
                 rnn_anchor.setdefault("pn" + compact(n.get_text(" ")), f"{path}#{slugify(n.get_text(' '))}")
+                if n.get("id"):  # the id the conversion gave the heading: links to it in the book use that id
+                    rnn_anchor.setdefault(n["id"], f"{path}#{slugify(n.get_text(' '))}")
         for ref in ENTRY_REF_RE.findall(text_of(body)):
             for r_ in ref.split("; "):
                 eid = "e" + r_.replace("-", "")

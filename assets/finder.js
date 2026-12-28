@@ -144,7 +144,7 @@
     if(!e.target.checked && at >= 0) state.nations.splice(at, 1);
     state.nations.sort(function(a, b){ return a - b; });
     syncAll(); render();
-    say(placeStatus, (e.target.checked ? 'Added ' : 'Removed ') + NATIONS[i].name + '. ' + count(state.nations.length, 'Nation chosen.', 'Nations chosen.') + (state.nations.length ? ' ' + D.allNations.name + ' is included.' : ''));
+    say(placeStatus, (e.target.checked ? 'Added ' : 'Removed ') + NATIONS[i].name + '. ' + count(state.nations.length, 'Nation page chosen.', 'Nation pages chosen.') + (state.nations.length ? ' ' + D.allNations.name + ' is included.' : ''));
   });
 
   /* ---- 3. problem ---- */
