@@ -93,7 +93,7 @@ Recognition is a decision by another government to deal with a Native nation in 
 
 This guide gives general information, not legal advice for a particular case. Deadlines and rules can turn on details; the free legal programs in the Directory can advise on a specific case.
 
-Related Directory Sections: 2.4 Specialized Legal Help and 4.1 Government Offices. In Resources for Native Nations, For All Native Nations: Recognition (Office of Federal Acknowledgment); International (UN Permanent Forum on Indigenous Issues; UN Special Rapporteur on the rights of Indigenous Peoples; WIPO Traditional Knowledge Division).
+Related Directory Sections: 2.4 Specialized Legal Help and 4.1 Government Offices. In Resources for Native Nations, For All Native Nations: Recognition (Office of Federal Acknowledgment); International (UN Permanent Forum on Indigenous Issues; UN Special Rapporteur on the rights of Indigenous Peoples; WIPO Traditional Knowledge Division); Nations and Peoples with Homelands in New York (The Montaukett).
 
 ### Notes
 
