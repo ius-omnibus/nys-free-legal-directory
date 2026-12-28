@@ -30,7 +30,8 @@
     var i=n.indexOf(' ('); return i>0&&n.slice(0,i)===phrase;
   }
   var STEP=40;
-  function norm(s){return s.toLowerCase().replace(/[‘’]/g,"'").replace(/[“”]/g,'"');}
+  /* Accented letters count as plain ones; each stays one letter long, so places in the text don't move. */
+  function norm(s){return s.replace(/[\u00C0-\u024F]/g,function(c){return c.normalize('NFD').charAt(0);}).toLowerCase().replace(/[‘’]/g,"'").replace(/[“”]/g,'"');}
   function el(tag,attrs,text){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
   /* For each record: its name, the page line under the name, its text, the page with its section (a part
      of a guide is itself a section, so its heading counts there), and the text without the name it begins with. */

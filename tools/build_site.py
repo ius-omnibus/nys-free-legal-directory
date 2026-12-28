@@ -14,6 +14,7 @@ import re
 import shutil
 import sys
 import tempfile
+import unicodedata
 from pathlib import Path
 
 from PIL import Image
@@ -79,9 +80,11 @@ SITE_TEXT = {
     "booklet_intro": "This page joins the booklet into one, so that it prints at once: the directory pages, cut "
                      "down to the sections the choices in the finder call for, and, where chosen, the guides in full.",
     "finder_nations": "Resources for Native Nations has one page, For All Native Nations, with help and programs "
-                      "available to all Native nations and Native people, and a page for each of the Nations "
-                      "listed under it. For All Native Nations can be checked by itself. Each Nation checked adds "
-                      "its own page and For All Native Nations to the results and the booklet, ahead of the other "
+                      "available to all Native nations and Native people. Under it are a page for each of the "
+                      "Nations named in New York’s Indian Law, then Nations and Peoples with Homelands in New York, "
+                      "a page about the others, and after it a page for each of those that has an office listed. "
+                      "For All Native Nations can be checked by itself. Each of the other pages checked adds "
+                      "itself and For All Native Nations to the results and the booklet, ahead of the other "
                       "pages. Any of these boxes can be checked with a county or without one.",
     # The files of the edition (wording written for the site, December 17, 2026).
     "downloads_home": "The Directory, Basic Legal Concepts and Resources for Native Nations, and each county file "
@@ -102,6 +105,7 @@ SITE_TEXT = {
 }
 
 DIR, BLC, RNN = "directory", "concepts", "native-nations"
+HOMELANDS = "Nations and Peoples with Homelands in New York"  # its "###" entries each get a page
 
 
 # --------------------------------------------------------------------------- helpers
@@ -125,6 +129,12 @@ def text_of(nodes) -> str:
 def section_code(title: str) -> str | None:
     m = re.match(r"(\d\.\d) ", title)
     return m.group(1) if m else None
+
+
+def sources_line(nodes) -> str:
+    """For a history with no entries: when its sources were read, which can be after the edition's date."""
+    m = re.search(r"Sources, read in ([A-Z][a-z]+ \d{4}):", text_of(nodes))
+    return f"The sources for this page were read in {m[1]}." if m else ""
 
 
 def checked_line(nodes) -> str:
@@ -934,6 +944,7 @@ def build(src: Path) -> None:
     # ---- Resources for Native Nations
     rgroups = split_by(top_nodes(r_soup), "h1")
     nn_pages = []
+    home_heads: dict[str, Tag] = {}
     nnl_volume = next((v for v in b["volumes"] if v["name"] == "Native Nations and the Law"), None)
     for head, body in rgroups:
         if head is None:
@@ -944,7 +955,23 @@ def build(src: Path) -> None:
         if t == "Native Nations and the Law":
             continue  # the same text as that volume of Basic Legal Concepts; a contents page stands for the copy
         path = f"{RNN}/index.html" if t == "Introduction" else f"{RNN}/{slugify(t)}.html"
-        nn_pages.append((t, path, body))
+        if t != HOMELANDS:
+            nn_pages.append((t, path, body))
+            continue
+        # This section's own page has its introduction, its list and any text a region opens with; each nation or
+        # people in it has a page.
+        front, inside = [], []
+        for region, rbody in split_by(body, "h2"):
+            for i, (h3, ebody) in enumerate(split_by(rbody, "h3")):
+                if h3 is not None:
+                    inside.append((h3.get_text(" ").strip(), h3, ebody))
+                elif ebody:
+                    front += ([region] if region is not None else []) + ebody
+        nn_pages.append((t, path, front))
+        for name, h3, ebody in inside:
+            plain = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().replace(":", "")
+            nn_pages.append((name, f"{RNN}/{slugify(plain)}.html", ebody))
+            home_heads[name] = h3
     # ---- names of pages, for "Name (p. 12)" references in the text
     name_map: dict[str, str] = {}
     for pg in d["pages"]:
@@ -952,7 +979,7 @@ def build(src: Path) -> None:
         name_map.setdefault(pg["title"], pg["path"])
         name_map.setdefault(re.sub(r"^The ", "", pg["title"]), pg["path"])
     for t, path, _ in nn_pages:
-        if t != "Introduction":
+        if t != "Introduction" and t not in home_heads:  # "Erie (p. 12)" elsewhere is not the people
             name_map.setdefault(t, path)
     name_map["Statewide"] = f"{DIR}/statewide.html"
     name_map["For All Native Nations (programs for every Native nation)"] = f"{RNN}/for-all-native-nations.html"
@@ -1181,8 +1208,11 @@ def build(src: Path) -> None:
                                      dl.files("2 Basic Legal Concepts", "Basic Legal Concepts", "concepts"))))
     dl_whole.append(("Basic Legal Concepts", site.pages[f"{BLC}/index.html"].downloads["files"]))
 
+    home_path = next(p for t, p, _ in nn_pages if t == HOMELANDS)
     nn_side = {"label": "Resources for Native Nations",
-               "links": [{"href": p, "label": "Introduction" if t == "Introduction" else t} for t, p, _ in nn_pages]
+               "links": [{"href": p, "label": t} | ({"children": [{"href": q, "label": u} for u, q, _ in nn_pages
+                                                                  if u in home_heads]} if t == HOMELANDS else {})
+                         for t, p, _ in nn_pages if t not in home_heads]
                         + ([{"href": f"{RNN}/native-nations-and-the-law.html", "label": "Native Nations and the Law"}] if nnl_volume else [])}
     compact = lambda x: re.sub(r"[^A-Za-z0-9]", "", x)
     rnn_anchor = {"aNAT": f"{RNN}/for-all-native-nations.html", "fmNationMaps": f"{RNN}/index.html#nation-maps"}
@@ -1193,19 +1223,41 @@ def build(src: Path) -> None:
         for g in v["guides"]:
             rnn_anchor.setdefault("g" + compact(g["title"]), g["path"])
     for t, path, body in nn_pages:
-        rnn_anchor["n" + compact(t)] = path
+        rnn_anchor["nHomelands" if t == HOMELANDS else "n" + compact(t)] = path
+        if t in home_heads:
+            for a_id in [home_heads[t].get("id"), ("pn" + compact(t))[:40]]:  # as in tools/native_nations.py
+                rnn_anchor.setdefault(a_id, path)
         for n in body:
+            note = re.match(r"Language note, (.+?):", n.get_text()) if isinstance(n, Tag) and n.name == "p" else None
+            if note:
+                n["id"] = "note-" + slugify(re.sub("[“”]", "", note[1]))
+                rnn_anchor["pnnote" + compact(note[1])] = f"{path}#{n['id']}"
             if isinstance(n, Tag) and n.name == "h2":
                 rnn_anchor.setdefault("pn" + compact(n.get_text(" ")), f"{path}#{slugify(n.get_text(' '))}")
+                if n.get("id"):  # the id the conversion gave the heading: links to it in the book use that id
+                    rnn_anchor.setdefault(n["id"], f"{path}#{slugify(n.get_text(' '))}")
         for ref in ENTRY_REF_RE.findall(text_of(body)):
             for r_ in ref.split("; "):
                 eid = "e" + r_.replace("-", "")
                 rnn_anchor.setdefault(eid + "NAT", f"{path}#{eid}")
-                rnn_anchor.setdefault(eid + "n" + compact(t), f"{path}#{eid}")
+                rnn_anchor.setdefault(eid + ("nHomelands" if t in home_heads else "n" + compact(t)), f"{path}#{eid}")
 
     def rnn_resolver(a_id):
         return rnn_anchor.get(a_id)
 
+    page_names = {path: t for t, path, _ in nn_pages if t != "Introduction"}
+
+    def whole_name(m):
+        """A page's own name before its page number is the link, whatever words come before the name."""
+        dest = rnn_resolver(m.group(2))
+        if page_names.get(dest) != html.unescape(m.group(1)):
+            return m.group(0)
+        return f'<a href="\x00{rel(here_path[0], dest)}">{m.group(1)}</a>'
+
+    here_path = [""]
+    any_name = re.compile("(" + "|".join(re.escape(html.escape(x, quote=False)) for x in
+                                         sorted(page_names.values(), key=len, reverse=True))
+                          + r') \(p\. <a href="#([\w-]+)">\d+</a>\)')
     for t, path, body in nn_pages:
         body = entry_headings(mark_entries(body, r_soup), r_soup)
         for n in body:
@@ -1216,6 +1268,8 @@ def build(src: Path) -> None:
         h = html_of(body)
         if t == "Introduction":
             h = cover(rgroups[0][1]) + h
+        here_path[0] = path
+        h = any_name.sub(whole_name, h)
         h = fix_page_refs(h, path, rnn_resolver, guide_paths, missing)
         h = link_quoted_titles(h, path, guide_paths)
         h = link_named_refs(h, path, name_map)
@@ -1227,8 +1281,9 @@ def build(src: Path) -> None:
             dl_whole.append(("Resources for Native Nations", files))
         site.add(Page(path=path, title="Resources for Native Nations" if t == "Introduction" else t,
                       body=h, part="native", side=nn_side,
-                      crumbs=[] if t == "Introduction" else [{"label": "Resources for Native Nations", "href": f"{RNN}/index.html"}],
-                      checked=checked_line(body) or edition_line,
+                      crumbs=[] if t == "Introduction" else [{"label": "Resources for Native Nations", "href": f"{RNN}/index.html"}]
+                      + ([{"label": HOMELANDS, "href": home_path}] if t in home_heads else []),
+                      checked=checked_line(body) or (sources_line(body) if t in home_heads or t == HOMELANDS else "") or edition_line,
                       downloads=dl.block("the whole of Resources for Native Nations",
                                          "The whole of Resources for Native Nations as a file", files)))
 
@@ -1245,8 +1300,9 @@ def build(src: Path) -> None:
     # The Nation pages of Resources for Native Nations, in the book's order, for the finder's Nation choice.
     for_all = f"{RNN}/for-all-native-nations.html"
     if for_all in site.pages:
-        finder_data["nations"] = [{"name": t, "href": path} for t, path, _ in nn_pages
-                                  if t != "Introduction" and path != for_all]
+        finder_data["nations"] = [{"name": t, "href": path} for t, path, body in nn_pages
+                                  if t != "Introduction" and path != for_all
+                                  and (t not in home_heads or ENTRY_REF_RE.search(text_of(body)))]
         finder_data["allNations"] = {"name": site.pages[for_all].title, "href": for_all}
     site.add(Page(path="finder.html", title="Find pages by place and problem", part="finder",
                   body=finder_page(), checked=edition_line))
@@ -1777,6 +1833,10 @@ change; an entry marked “Unverified: call first” has not yet been confirmed 
 <p>{html.escape(SITE_TEXT["downloads_home"])} <a href="downloads.html">Files to download</a>.</p>
 <h2>Reuse</h2>
 <p>The text is available under the Creative Commons Attribution 4.0 International license (CC BY 4.0).
+It does not cover the nine Nation maps in Resources for Native Nations, which are drawn partly from
+<a href="https://native-land.ca">Native Land Digital</a>’s data. Its
+<a href="https://api-docs.native-land.ca/data-sovereignty-treaty">Data Sovereignty Treaty</a> limits that data to
+educational, research and non-commercial uses, so please do not sell the maps or use them commercially.
 The code that builds the site is available under the MIT License.</p>
 """
 
