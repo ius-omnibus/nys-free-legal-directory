@@ -46,6 +46,7 @@ Since 1978 it has been federal policy to protect Native people’s freedom to pr
 **Sacred items and other settings**
 
 - Federal rules on returning sacred objects and other cultural items held by museums, and on Nations’ consent before items are shown, are explained in “Protecting Cultural Heritage through Intellectual Property.”
+- Burial places found during digging or threatened by a project are explained in “When a Native Burial Place Is Found or Threatened.”
 - Religious accommodation at work, at jury duty and in an autopsy is explained in “Religious Accommodation.”
 
 This guide gives general information, not legal advice for a particular case. Deadlines and rules can turn on details; the free legal programs in the Directory can advise on a specific case.
