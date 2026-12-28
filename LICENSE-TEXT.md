@@ -4,7 +4,7 @@ The text of the NYS Free Legal Help & Defense Funds Directory, Basic Legal Conce
 
 Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
 
-Attribution: "NYS Free Legal Help & Defense Funds Directory, edition December 11, 2026", with a link to the source where possible, and a note of any changes made.
+Attribution: "NYS Free Legal Help & Defense Funds Directory, edition December 22, 2026", with a link to the source where possible, and a note of any changes made.
 
 Quotations from laws, court decisions and government publications in the guides keep whatever status they have on their own; this license covers only the directory's own text.
 

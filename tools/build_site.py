@@ -131,6 +131,12 @@ def section_code(title: str) -> str | None:
     return m.group(1) if m else None
 
 
+def sources_line(nodes) -> str:
+    """For a history with no entries: when its sources were read, which can be after the edition's date."""
+    m = re.search(r"Sources, read in ([A-Z][a-z]+ \d{4}):", text_of(nodes))
+    return f"The sources for this page were read in {m[1]}." if m else ""
+
+
 def checked_line(nodes) -> str:
     dates = checked_dates(text_of(nodes))
     if not dates:
@@ -1277,7 +1283,7 @@ def build(src: Path) -> None:
                       body=h, part="native", side=nn_side,
                       crumbs=[] if t == "Introduction" else [{"label": "Resources for Native Nations", "href": f"{RNN}/index.html"}]
                       + ([{"label": HOMELANDS, "href": home_path}] if t in home_heads else []),
-                      checked=checked_line(body) or edition_line,
+                      checked=checked_line(body) or (sources_line(body) if t in home_heads or t == HOMELANDS else "") or edition_line,
                       downloads=dl.block("the whole of Resources for Native Nations",
                                          "The whole of Resources for Native Nations as a file", files)))
 
