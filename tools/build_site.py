@@ -1307,6 +1307,13 @@ def build(src: Path) -> None:
     if set(page_maps) != set(home_heads):
         raise SystemExit(f"maps/pages/pages.md and the homelands entries differ: {set(page_maps) ^ set(home_heads)}")
 
+    def maps_link(words, here):
+        """The words folded under a page map, with “Nation Maps” as a link to that page."""
+        w = html.escape(words, quote=False)
+        if w.count("“Nation Maps”") != 1:
+            raise SystemExit(f"maps/pages/pages.md: the folded words should name “Nation Maps” once: {words[:80]}")
+        return w.replace("“Nation Maps”", f'“<a href="{rel(here, f"{RNN}/index.html")}#nation-maps">Nation Maps</a>”')
+
     def with_page_maps(h, entry, here):
         """A page of the homelands section, with its maps after its first paragraph."""
         out = ""
@@ -1315,7 +1322,9 @@ def build(src: Path) -> None:
             src = re.search(r'src="([^"]+)"', img)[1]
             out += (f'\n<p><a class="map" href="{src}">{img}</a></p>\n<p class="map-open"><a href="{src}">Open this map larger: '
                     f'{html.escape(label, quote=False)}</a>. Use the browser’s Back button to return.</p>\n'
-                    + "\n".join(f"<p>{html.escape(w, quote=False)}</p>" for w in words))
+                    + "\n".join(f"<p>{html.escape(w, quote=False)}</p>" for w in words if not w.startswith("Read: "))
+                    + "".join(f'\n<details class="map-how"><summary>How to read this map</summary><p>{maps_link(w[6:], here)}</p></details>\n'
+                              for w in words if w.startswith("Read: ")))
         first, end, rest = h.partition("</p>")
         return first + end + out + rest
 
