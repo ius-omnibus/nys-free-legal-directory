@@ -772,7 +772,7 @@ Sources, read in December 2026: Museum of the City of New York, https://mcny.org
 
 ## The Nations’ Land Today, Close Up
 
-These maps show land of sixteen nations and communities today, close up. For some, it is only part of the land they have. Each has its measurements in miles and kilometers, and in acres and hectares, in the pictures and in the list after them. Several are nations whose homelands are in New York and whose governments are now in Wisconsin, Ontario or Quebec.
+These maps show land of seventeen nations and communities today, close up. For some, it is only part of the land they have. Each has its measurements in miles and kilometers, and in acres and hectares, in the pictures and in the list after them. Several are nations whose homelands are in New York and whose governments are now in Wisconsin, Ontario or Quebec.
 
 {map:20}
 
@@ -780,7 +780,9 @@ These maps show land of sixteen nations and communities today, close up. For som
 
 {map:22}
 
-**The sixteen places, by the numbers on the maps:**
+{map:23}
+
+**The seventeen places, by the numbers on the maps:**
 
 - **1 Akwesasne**, New York, Ontario and Quebec: 4.7 miles or 7.5 kilometers southeast of Cornwall. 15.4 miles or 24.8 kilometers from edge to edge. About 21,900 acres or 8,850 hectares, counting small islands upriver that the close-up leaves out.
 - **2 Kahnawà:ke**, Quebec: 9.6 miles or 15.4 kilometers southwest of Montreal. 7.3 miles or 11.8 kilometers from edge to edge. About 12,400 acres or 5,040 hectares.
@@ -798,5 +800,6 @@ These maps show land of sixteen nations and communities today, close up. For som
 - **14 Schaghticoke**, Kent, Connecticut: 2.8 miles or 4.5 kilometers southwest of Kent, and 72 miles or 116 kilometers north of New York City. 4,500 feet or 1,360 meters from edge to edge. About 280 acres or 113 hectares.
 - **15 Cayuga Nation**, at Union Springs, New York: 8.5 miles or 13.8 kilometers southwest of Auburn, and 31 miles or 50 kilometers southwest of Syracuse. 2.6 miles or 4.2 kilometers from edge to edge. About 114 acres or 46 hectares, approved for trust in 2023. The Nation owns other land that is not drawn.
 - **16 Seneca Nation**, in Buffalo, New York: in the city, about 1 mile or 1.6 kilometers southeast of City Hall. 1,800 feet or 540 meters from edge to edge. About 13 acres or 5 hectares. This is a small part of the Nation’s land: its Allegany, Cattaraugus and Oil Spring territories are on the Seneca Nation’s own map. New York disputes the status of about 3.85 of these acres in court.
+- **17 Oneida Indian Nation**, New York: in Oneida and Madison counties, around Verona, Vernon, Oneida and Canastota. 23.5 miles or 37.9 kilometers from edge to edge. About 17,700 acres or 7,160 hectares that the State’s 2025 tax roll lists as held in trust for the Nation by the United States, in many pieces with other people’s land between them. Federal decisions of 2008 and 2023 name 304 of the 491 lots, about 13,100 acres or 5,300 hectares. For the other 187, about 4,600 acres or 1,870 hectares, no published decision was found. Madison County’s outlines are not published by the State, so round marks there show place and amount, not shape.
 
 The shapes come from official boundary files, which are simplified and are not a survey. Acres are measured from those shapes. The sources are under “Nation Maps.”
