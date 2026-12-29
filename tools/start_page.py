@@ -240,7 +240,7 @@ class Builder:
         def code(m):
             return f'{m[1]}<a href="tel:{m[2].replace("-", "")}">{m[2]}</a>'
         h = re.sub(r"(^|, |[Cc]all (?:or text )?)(911|988|2-1-1|711|311)(?![\w-])(?! Suicide)", code, h, count=1)
-        h = re.sub(r"\b(\w+@[\w.]+\.(?:gov|org))\b", r'<a href="mailto:\1">\1</a>', h)
+        h = re.sub(r"\b([\w.]+@[\w.]+\.(?:gov|org))\b", r'<a href="mailto:\1">\1</a>', h)
         # A number to text opens a message, not a call.
         return re.sub(r'\btext <a href="tel:', 'text <a href="sms:', self.link_phones(h))
 

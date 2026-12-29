@@ -10,7 +10,7 @@ Each entry gives the history first. Where there is a nation or group today that 
 
 {contents}
 
-**Help by need:** Places to call about violence, a child in foster care, a legal problem, health care or food are under “Where to Turn,” in For All Native Nations (p. {p:Where to Turn}). In an emergency, call 911. For thoughts of suicide, call or text 988, 24 hours a day.
+**Help by need:** Places to call about violence, a child in foster care, a legal problem, health care or food are under “Where to Turn,” in For All Native Nations (p. {p:Where to Turn}). In an emergency, call 911. For a mental health crisis or thoughts of suicide, call or text 988, 24 hours a day.
 
 **If you only need an office:**
 
@@ -47,16 +47,16 @@ See “Living Away from Nation Lands” (p. {guide:Living Away from Nation Lands
 See “Membership, Recognition and Proof” (p. {guide:Membership, Recognition and Proof}).
 See “Native Nations Across Borders” (p. {guide:Native Nations Across Borders}).
 
-Sources: 18 NYCRR 431.18, the New York child welfare regulation, https://nill.narf.org/documents/icwa/state/newyork/regulations/18-431.18.html; 25 USC 1903, for which nations the federal Act covers, https://www.law.cornell.edu/uscode/text/25/1903; State Parks policy HP-POL-005, https://parks.ny.gov/documents/inside-our-agency/PublicDocuments/GuidancePolicies/ConsultationofIndianNationsTribes.pdf; Department of Environmental Conservation policy CP-42, https://extapps.dec.ny.gov/docs/permits_ej_operations_pdf/cp42.pdf; U.S. Citizenship and Immigration Services, on the ancestry rule, https://www.uscis.gov/green-card/green-card-eligibility/green-card-for-an-american-indian-born-in-canada
+Sources: 18 NYCRR 431.18, the New York child welfare regulation, https://regulations.justia.com/states/new-york/title-18/chapter-ii/subchapter-c/article-2/part-431/section-431-18; 25 USC 1903, for which nations the federal Act covers, https://www.law.cornell.edu/uscode/text/25/1903; State Parks policy HP-POL-005, https://parks.ny.gov/documents/inside-our-agency/PublicDocuments/GuidancePolicies/ConsultationofIndianNationsTribes.pdf; Department of Environmental Conservation policy CP-42, https://extapps.dec.ny.gov/docs/permits_ej_operations_pdf/cp42.pdf; U.S. Citizenship and Immigration Services, on the ancestry rule, https://www.uscis.gov/green-card/green-card-eligibility/green-card-for-an-american-indian-born-in-canada
 
 **Governments with names in common:** Several separate governments share a name, and each keeps its own rolls.
 
 - Oneida: the Oneida Indian Nation, in New York (p. {p:!Oneida Indian Nation}); the Oneida Nation, in Wisconsin (p. {p:Oneida Nation (Wisconsin)}); and the Oneida Nation of the Thames, in Ontario (p. {p:Oneida Nation of the Thames (Ontario)})
 - Delaware, Lenape or Munsee: Delaware Nation (p. {p:Delaware Nation}) and the Delaware Tribe of Indians (p. {p:Delaware Tribe of Indians}), both in Oklahoma; the Stockbridge-Munsee Community, in Wisconsin (p. {p:Stockbridge-Munsee Community}); and the Munsee-Delaware Nation (p. {p:Munsee-Delaware Nation (Ontario)}) and the Delaware Nation at Moraviantown (p. {p:Delaware Nation at Moraviantown (Ontario)}), both in Ontario
 - Seneca or Cayuga: the Seneca Nation of Indians (p. {p:!Seneca Nation of Indians}), the Tonawanda Seneca Nation (p. {p:!Tonawanda Seneca Nation}) and the Cayuga Nation (p. {p:!Cayuga Nation}), in New York; and the Seneca-Cayuga Nation, in Oklahoma (p. {p:Seneca-Cayuga Nation})
-- Mohawk: the Saint Regis Mohawk Tribe, in New York (p. {p:!Saint Regis Mohawk Tribe}); the Mohawk Council of Akwesasne, for the part of Akwesasne in Ontario and Quebec, membership (613) 575-2250, ext. 1013; Kahnawà:ke (p. {p:Mohawks of Kahnawà:ke (Quebec)}) and Kanehsatà:ke (p. {p:Mohawks of Kanehsatà:ke (Quebec)}), in Quebec; and the Bay of Quinte (p. {p:Mohawks of the Bay of Quinte (Ontario)}) and Wahta (p. {p:Wahta Mohawks (Ontario)}), in Ontario. Mohawk people are also among the Six Nations of the Grand River, in Ontario (p. {p:Six Nations of the Grand River (Ontario)}).
+- Mohawk: the Saint Regis Mohawk Tribe, in New York (p. {p:!Saint Regis Mohawk Tribe}); the Mohawk Council of Akwesasne, for the part of Akwesasne in Ontario and Quebec, membership (613) 575-2250, ext. 1013, child and family services (613) 575-5020 or, after hours, (613) 575-2000, and, for violence at home, the Akwesasne Family Wellness Program, (613) 937-4322, 24 hours; Kahnawà:ke (p. {p:Mohawks of Kahnawà:ke (Quebec)}) and Kanehsatà:ke (p. {p:Mohawks of Kanehsatà:ke (Quebec)}), in Quebec; and the Bay of Quinte (p. {p:Mohawks of the Bay of Quinte (Ontario)}) and Wahta (p. {p:Wahta Mohawks (Ontario)}), in Ontario. Mohawk people are also among the Six Nations of the Grand River, in Ontario (p. {p:Six Nations of the Grand River (Ontario)}).
 
-Source for the Mohawk Council of Akwesasne: its Office of Vital Statistics, https://www.akwesasne.ca/services/executive-services/ovs/
+Sources for the Mohawk Council of Akwesasne: its Office of Vital Statistics, https://www.akwesasne.ca/services/executive-services/ovs/; Akwesasne Child and Family Services, https://www.akwesasne.ca/services/dcss/acfs/; Akwesasne Family Wellness Program, https://www.akwesasne.ca/AFWP
 
 **Other names and spellings:** These are names a person may know, or may find in older records, with the entry that covers each.
 

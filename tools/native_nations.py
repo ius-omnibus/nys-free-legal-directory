@@ -15,7 +15,8 @@ The list is Markdown. Each change starts with a line "## action | ...":
     ## change | <reference number>         new text for the lines given; the other lines stay
     ## words                               two lines: words now in the text, and the words to put there
     ## first | heading                     a new first paragraph under a heading
-    ## next | words                        a new paragraph after the one that starts with those words
+    ## next | words                        a new paragraph after the one that starts with those words; it may
+                                           open with **words** in bold, and give pages
     ## section | page | heading | where    a heading and its paragraphs and lists, written as in the section's file
                                            below; where is "before <heading>" or "after <heading>"
 
@@ -210,8 +211,11 @@ def apply(doc: Doc, path: Path) -> None:
                 h.addnext(para("FirstParagraph", run(lines[0])))
         elif parts[0] == "next":
             p = next(e for e in doc.body.iter(W + "p") if flat(e).startswith(parts[1]))
+            opening = re.match(r"\*\*(.+?)\*\*", lines[0])
+            if opening and flat(p.getnext()).startswith(opening[1]):  # there already: the new words take its place
+                drop(p.getnext())
             if flat(p.getnext()) != lines[0]:
-                put_after(p, [para("BodyText", run(lines[0]))])
+                put_after(p, [para("BodyText", bold_start(doc, lines[0]))])
         elif parts[0] == "section":
             put_section(doc, parts[1], parts[2], parts[3], body)
         elif parts[0] == "add":

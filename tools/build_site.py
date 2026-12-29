@@ -108,6 +108,12 @@ SITE_TEXT = {
 
 DIR, BLC, RNN = "directory", "concepts", "native-nations"
 HOMELANDS = "Nations and Peoples with Homelands in New York"  # its "###" entries each get a page
+WHERE_TO_TURN = "for-all-native-nations.html#where-to-turn"
+# Directory entries that "Where to Turn" names, by page and reference number: there each name becomes a link to the entry.
+WHERE_ENTRIES = {"New York Indian Council": ("new-york-city", "RES-1625"),
+                 "Lockport Service Unit": ("niagara-county", "RES-1626"),
+                 "Native American Community Services": ("erie-county", "RES-1624"),
+                 "American Indian Community House": ("new-york-city", "RES-1623")}
 
 
 # --------------------------------------------------------------------------- helpers
@@ -464,6 +470,28 @@ def county_files(folder: Path, tmp: Path) -> dict:
     return out
 
 
+def native_line(here: str) -> str:
+    """The line on each county's and region's page that points to help for Native people."""
+    native = "".join(f'<a href="{rel(here, f"{RNN}/{to}")}">{name}</a>{after}' for to, name, after in (
+        (WHERE_TO_TURN, "Where to Turn", " and "), (f"{slugify(HOMELANDS)}.html", HOMELANDS, "")))
+    return f"<p>{SITE_TEXT['county_native'].format(native)}</p>"
+
+
+def where_to_turn(h: str, here: str) -> str:
+    """A guide's words "For All Native Nations: Where to Turn" become a link."""
+    return h.replace("For All Native Nations: Where to Turn",
+                     f'<a href="{rel(here, f"{RNN}/{WHERE_TO_TURN}")}">For All Native Nations: Where to Turn</a>')
+
+
+def link_short_codes(h: str) -> str:
+    """911, 988 and the like on the pages for Native Nations: one tap calls, or opens a message to a number to text."""
+    h = re.sub(r"\bcall or text (988)\b", r'<a href="tel:\1">call</a> or <a href="sms:\1">text</a> \1', h)
+    h = re.sub(r"\b(call |or )(911)\b", r'\1<a href="tel:\2">\2</a>', h)
+    h = re.sub(r"\b(text NATIVE to )(741741)\b", r'\1<a href="sms:\2">\2</a>', h)
+    h = re.sub(r"\b(2-1-1)(?= can)", r'<a href="tel:211">\1</a>', h)
+    return re.sub(r'(?<!call or )\btext <a href="tel:', 'text <a href="sms:', h)
+
+
 def county_body(cf: dict, here: str) -> list:
     """A county file's text as a site page: its "see the Statewide file" lines become links."""
     soup, out, code = cf["soup"], [], None
@@ -495,10 +523,7 @@ def county_body(cf: dict, here: str) -> list:
                                   rest, count=1)
                 n = fragment(f"<p>On this page: {html.escape(m.group(1))}. Separate pages: {rest}</p>")
                 out.append(n)
-                native = "".join(f'<a href="{rel(here, f"{RNN}/{to}")}">{name}</a>{after}' for to, name, after in (
-                    ("for-all-native-nations.html#where-to-turn", "Where to Turn", " and "),
-                    (f"{slugify(HOMELANDS)}.html", HOMELANDS, "")))
-                n = fragment(f"<p>{SITE_TEXT['county_native'].format(native)}</p>")
+                n = fragment(native_line(here))
         out.append(n)
     return out
 
@@ -1052,6 +1077,8 @@ def build(src: Path) -> None:
         h = link_quoted_titles(h, pg["path"], guide_paths)
         h = link_guide_mentions(h, pg["path"], guide_paths)
         h = keep_images(h, pg["path"])
+        if not cf:  # a region's page, which lists its counties
+            h = re.sub(r"<p>Counties \(\d+\): .*?</p>", lambda m: m[0] + "\n" + native_line(pg["path"]), h, count=1, flags=re.S)
         files = []
         if cf:
             files = dl.files("1 Directory/Counties", cf["stem"], "directory/counties")
@@ -1158,7 +1185,7 @@ def build(src: Path) -> None:
                     autolink(n, b["soup"])
             h = subheadings(html_of(g["body"]), "h2")
             h = link_note_refs(h, nums, v["num"])
-            h = link_quoted_titles(h, g["path"], guide_paths)
+            h = where_to_turn(link_quoted_titles(h, g["path"], guide_paths), g["path"])
             h = link_section_refs(h, g["path"])
             h = keep_images(h, g["path"])
             notes_soup = BeautifulSoup(notes_html, "lxml")
@@ -1281,6 +1308,13 @@ def build(src: Path) -> None:
         h = link_quoted_titles(h, path, guide_paths)
         h = link_named_refs(h, path, name_map)
         h = link_guide_mentions(h, path, guide_paths)
+        if path == f"{RNN}/for-all-native-nations.html":
+            head, sep, rest = h.partition('id="where-to-turn"')
+            part, end, rest = rest.partition("<h2")
+            for name, (place, r_) in WHERE_ENTRIES.items():
+                to = rel(path, f"{DIR}/{place}.html#e{r_.replace('-', '')}")
+                part = part.replace(f"{name},", f'<a href="{to}">{name}</a>,')
+            h = head + sep + part + end + rest
         h = keep_images(h, path)
         files = []
         if t == "Introduction":
@@ -1330,6 +1364,8 @@ def build(src: Path) -> None:
     for page in site.pages.values():
         if page.part in ("directory", "concepts", "native"):
             page.body = link_phones(page.body)
+            if page.path.startswith(f"{RNN}/"):
+                page.body = link_short_codes(page.body)
     search_data = search_records(site.pages.values(), repeated)
     # The Where Do I Start? pages, the lists by section for every county and the "Urgent help" boxes. They come after the
     # search's records are made: what they hold is in the guides and entries already.
