@@ -46,22 +46,22 @@ Alt: Map of western New York with soft fades of color: Seneca from the Genesee R
 
 Darker means closer to a place where that people is recorded as living. Lighter means less is recorded, not that nobody was there. Where fades overlap, the map looks darker. Places from different centuries are shown together. Dark gray shapes are the Nations’ land today. Accounts of the Wenro and Neutral places differ, so those fades are faint.
 
-## 11 | Cayuga Nation | 4.0
+## 11 | Cayuga Nation | 3.1
 Alt: Map of the Cayuga Nation’s homeland, a pale wash on both sides of Cayuga Lake, deepest around the lake’s north end, with the 1794 reservation outlined there and the Nation’s small pieces of land today at Union Springs
 
 The palest wash is the homeland as the Nation describes it, drawn loosely, with no edge on purpose. The deeper color is closer to a town in the records. Dark gray is a Nation’s land today: the large piece and the two south of it are the Onondaga Nation’s, and the small ones at Union Springs, from State tax maps, are about 114 acres or 46 hectares approved for trust for the Cayuga Nation in 2023. The dotted outline is the area the Census Bureau draws for the Nation; it is not a reservation. The thick outline is the reservation named in the 1794 Treaty of Canandaigua, from a federal map published in 1899, so it is approximate. Most land inside it is not held by the Nation today. In 1779 an American army burned the towns.
 
-## 12 | Oneida Indian Nation | 3.7
+## 12 | Oneida Indian Nation | 3.1
 Alt: Map of the Oneida Indian Nation’s homeland, a pale wash from the St. Lawrence River south to Pennsylvania, deepest around the reservation named in the 1794 treaty, which is outlined southeast of Oneida Lake
 
 The palest wash is the homeland as the Nation describes it, drawn loosely, with no edge on purpose. The deeper color is closer to a town in the records. Dark gray is a Nation’s land today. The dotted outline is a Census area for the Cayuga Nation. The thick outline is the reservation named in the 1794 Treaty of Canandaigua, from Bureau of Indian Affairs data. Most land inside it is privately owned today. Not drawn: the land inside it, more than 13,000 acres or 5,200 hectares, that the United States holds in trust for the Nation. At Onaquaga, on the Susquehanna, people of many nations lived together.
 
-## 13 | Onondaga Nation | 3.6
+## 13 | Onondaga Nation | 3.1
 Alt: Map of the Onondaga Nation’s homeland, a pale wash from the St. Lawrence River south into Pennsylvania, deepest around Syracuse. The Nation’s land today is a small gray shape inside the outline of the land acknowledged in the 1794 treaty, with two smaller pieces to its south
 
 The palest wash is the homeland as the Nation describes it, drawn loosely, with no edge on purpose. The deeper color is closer to a town in the records. Dark gray is a Nation’s land today. The dotted outline is a Census area for the Cayuga Nation. The thick outline is the land an agreement with New York set aside for the Nation in 1788 and the 1794 Treaty of Canandaigua acknowledged as its property, from a federal map published in 1899, so it is approximate. The Nation calls the 1788 agreement invalid. New York says it acquired about three-quarters of this land in 1793 and more later. The two small gray pieces south of the reservation, from State tax maps, are about 1,000 acres or 400 hectares in the Tully Valley returned to the Nation in 2024. Onondaga is the Central Fire of the Haudenosaunee.
 
-## 14 | Saint Regis Mohawk Tribe | 4.2
+## 14 | Saint Regis Mohawk Tribe | 3.7
 Alt: Map of the Mohawk homeland, a pale wash from the Mohawk Valley north to the St. Lawrence River and Montreal, deepest in the Mohawk Valley. Akwesasne, Kahnawà:ke and Kanehsatà:ke are in gray
 
 The palest wash is the homeland as the Nation describes it, drawn loosely, with no edge on purpose. The deeper color is closer to a town in the records. Dark gray is a Nation’s land today. Not drawn: about 240 acres or 97 hectares near the reservation taken into trust by 2025. Akwesasne lies on both sides of the border. Kahnawà:ke and Kanehsatà:ke, near Montreal, are Mohawk communities too.

@@ -121,6 +121,8 @@ Whose law applies, and which police and courts act, can turn on where something 
 - “Missing Native People and Violence”
 - “Religious and Cultural Practice”
 - Resources for Native Nations: For All Native Nations
+- Resources for Native Nations: Where to Turn
+- Resources for Native Nations: Nations and Peoples with Homelands in New York
 
 ## natland: Nation land
 

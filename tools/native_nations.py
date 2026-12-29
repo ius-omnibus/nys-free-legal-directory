@@ -15,7 +15,10 @@ The list is Markdown. Each change starts with a line "## action | ...":
     ## change | <reference number>         new text for the lines given; the other lines stay
     ## words                               two lines: words now in the text, and the words to put there
     ## first | heading                     a new first paragraph under a heading
-    ## next | words                        a new paragraph after the one that starts with those words
+    ## next | words                        a new paragraph after the one that starts with those words; it may
+                                           open with **words** in bold, and give pages
+    ## section | page | heading | where    a heading and its paragraphs and lists, written as in the section's file
+                                           below; where is "before <heading>" or "after <heading>"
     ## drop | words                        takes out every paragraph that starts with those words
 
 page     a Nation, or For All Native Nations
@@ -31,7 +34,8 @@ The section's file has "# title", "## region" and "### nation or people" lines, 
 the start and *words* in italics), "- " lists, "See" lines, a "Sources, read" line for each nation, and entries
 written as in text/directory. {contents} is the list of its nations, region by region, with their pages;
 {p:<nation>} the page of a nation of the section, {p:!<title>} of a Nation with its own section, {p:note <words>} of a
-language note, and {guide:<title>} of a guide in the copy of the volume. The site makes a page of each "###" entry.
+language note, {p:<heading>} of a heading of For All Native Nations, {RES-0845} of an entry, and {guide:<title>} of a
+guide in the copy of the volume. The site makes a page of each "###" entry.
 {map:<number>} is a map.
 
 maps/maps.md starts with the text of "Nation Maps". Then each map has a line "## number | title | width in inches", a line
@@ -103,19 +107,55 @@ def mark(title: str) -> str:
     return "NAT" if title == ALL else "n" + re.sub(r"\W", "", title)
 
 
-def make_heading(doc: Doc, title: str, heading: str, after: str) -> None:
-    prev = group(doc, title, after)
-    if not prev:
-        raise SystemExit(f"{title}: no heading “{after}”")
-    at = prev[-1]
-    while at.getnext() is not None and at.getnext().tag != W + "bookmarkStart":
-        at = at.getnext()
+def make_heading(doc: Doc, title: str, heading: str, after: str, before: str = "") -> None:
+    near = group(doc, title, before or after)
+    if not near:
+        raise SystemExit(f"{title}: no heading “{before or after}”")
+    if before:  # ahead of the bookmark that the next heading is in
+        at = near[0].getprevious().getprevious()
+    else:
+        at = near[-1]
+        while at.getnext() is not None and at.getnext().tag != W + "bookmarkStart":
+            at = at.getnext()
     i, doc.next_id = doc.next_id, doc.next_id + 1
-    name = {"Public Safety": "nSafety", "Other Resources": "nOther",
-            "Other Mohawk Communities in New York": "nMohawk"}[heading] + mark(title)
+    name = nation_mark(heading) if title == ALL else {
+        "Public Safety": "nSafety", "Other Resources": "nOther", "Child Welfare": "nChild",
+        "Other Mohawk Communities in New York": "nMohawk"}[heading] + mark(title)
     for x in (etree.fromstring(f'<w:bookmarkEnd {NS} w:id="{i}"/>'), para("Heading2", run(heading)),
               etree.fromstring(f'<w:bookmarkStart {NS} w:id="{i}" w:name="{name}"/>')):
         at.addnext(x)
+    if title == ALL:  # there each heading starts a page with its own running header; put_after() moves the section's end
+        head, e = group(doc, title, heading)[0], at
+        while e.find(f"{W}pPr/{W}sectPr") is None:
+            e = e.getprevious()
+        sect = copy.deepcopy(e.find(f"{W}pPr/{W}sectPr"))
+        sect.find(W + "headerReference").set(
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id", new_header(doc, f"{ALL} | {heading}"))
+        end = para("BodyText", "")
+        end.find(W + "pPr").append(sect)
+        head.addnext(end)
+
+
+def put_section(doc: Doc, title: str, heading: str, where: str, body: str) -> None:
+    """A heading of a page with the paragraphs and lists under it; what was under it is replaced."""
+    if not group(doc, title, heading):
+        kind, _, other = where.partition(" ")
+        make_heading(doc, title, heading, other, other if kind == "before" else "")
+    head, *old = group(doc, title, heading)
+    for e in old:
+        drop(e)
+    new = []
+    for i, b in enumerate(x.strip() for x in re.split(r"\n\s*\n", body) if x.strip()):
+        new += bullets(doc, b) if b.startswith("- ") else [para("BodyText" if i else "FirstParagraph", bold_start(doc, b))]
+    put_after(head, new)
+
+
+def groups_line(doc: Doc) -> None:
+    """The line at the top of For All Native Nations that lists its headings."""
+    heads = [flat(e) for e in page(doc, ALL) if e.tag == W + "p" and style(e) == "Heading2"]
+    line = next(e for e in page(doc, ALL) if e.tag == W + "p" and flat(e).startswith("Groups: "))
+    inner = run("Groups: ") + run(" · ").join(run(f"{h} (p.\u00a0") + page_field(nation_mark(h)) + run(")") for h in heads)
+    line.getparent().replace(line, para("CoverLine", inner))
 
 
 def place_for(doc: Doc, title: str, heading: str, where: str):
@@ -181,11 +221,16 @@ def apply(doc: Doc, path: Path) -> None:
                 h.addnext(para("FirstParagraph", run(lines[0])))
         elif parts[0] == "next":
             p = next(e for e in doc.body.iter(W + "p") if flat(e).startswith(parts[1]))
+            opening = re.match(r"\*\*(.+?)\*\*", lines[0])
+            if opening and flat(p.getnext()).startswith(opening[1]):  # there already: the new words take its place
+                drop(p.getnext())
             if flat(p.getnext()) != lines[0]:
-                put_after(p, [para("BodyText", run(lines[0]))])
+                put_after(p, [para("BodyText", bold_start(doc, lines[0]))])
         elif parts[0] == "drop":
             for p in [e for e in doc.body if e.tag == W + "p" and flat(e).startswith(parts[1])]:
                 drop(p)
+        elif parts[0] == "section":
+            put_section(doc, parts[1], parts[2], parts[3], body)
         elif parts[0] == "add":
             title, heading, where = c["places"][0], c["section"], c["where"]
             for g in doc.find(c["ref"]):
@@ -207,6 +252,7 @@ def apply(doc: Doc, path: Path) -> None:
         else:
             raise SystemExit(f"an action this tool doesn't know: {parts[0]}")
         print(head)
+    groups_line(doc)
     # A page number's bookmark ends in the name of the page the entry is on.
     names = {b.get(W + "name") for b in doc.root.iter(W + "bookmarkStart")}
     for i in doc.root.iter(W + "instrText"):
@@ -233,14 +279,33 @@ def links(t: str) -> str:
 def words(doc: Doc, t: str) -> str:
     """The runs of a line of the section's file: italics, web addresses and page numbers."""
     out = ""
-    for part in re.split(r"(\*[^*]+\*|\{(?:guide|p):[^}]+\})", t):
+    for part in re.split(r"(\*[^*]+\*|\{(?:guide|p):[^}]+\}|\{[A-Z]+-\d+\})", t):
         if part.startswith("*"):
             out += run(part.strip("*"), ITALIC)
+        elif re.fullmatch(r"\{[A-Z]+-\d+\}", part):  # apply() finds the page the entry is on
+            out += page_field("e" + part[1:-1].replace("-", "") + "@")
         elif part.startswith("{"):
             kind, _, name = part[1:-1].partition(":")
             out += page_field(guide_mark(doc, name) if kind == "guide" else nation_mark(name))
         elif part:
             out += run(links(part).replace("p. ", "p.\u00a0") if part.endswith("p. ") else links(part))
+    return out
+
+
+def bold_start(doc: Doc, t: str) -> str:
+    """The runs of a paragraph that may open with **words** in bold."""
+    m = re.match(r"\*\*(.+?)\*\*(.*)", t, re.S)
+    return run(m[1], BOLD) + words(doc, m[2]) if m else words(doc, t)
+
+
+def bullets(doc: Doc, block: str) -> list:
+    """The paragraphs of a list, one from each "- " line."""
+    out = []
+    for x in block.split("\n"):
+        p = para("Compact", bold_start(doc, x[2:]))
+        p.find(W + "pPr").append(etree.fromstring(
+            f'<w:numPr {NS}><w:ilvl w:val="0"/><w:numId w:val="{BULLETS}"/></w:numPr>'))
+        out.append(p)
     return out
 
 
@@ -398,11 +463,7 @@ def homelands(doc: Doc) -> None:
         elif b.startswith("See "):
             out += [para("SeeLine" if x is lines[-1] else "SeeLineKeep", run("See", ITALIC) + words(doc, x[3:])) for x in lines]
         elif b.startswith("- "):
-            for x in lines:
-                p = para("Compact", words(doc, x[2:]))
-                p.find(W + "pPr").append(etree.fromstring(
-                    f'<w:numPr {NS}><w:ilvl w:val="0"/><w:numId w:val="{BULLETS}"/></w:numPr>'))
-                out.append(p)
+            out += bullets(doc, b)
         elif re.match(r"Sources?(, read| for )", b):
             out.append(para("MapCaption", words(doc, b)))
         elif b.startswith("{map:"):
@@ -415,11 +476,10 @@ def homelands(doc: Doc) -> None:
                 inner = run(" · ").join(run(f"{n} (p.\u00a0") + page_field(nation_mark(n)) + run(")") for n in names)
                 out.append(para("BodyText", run(f"{region}:", BOLD) + run(" ") + inner))
         else:
-            m = re.match(r"\*\*(.+?)\*\*(.*)", b)
             note = re.match(r"\*\*Language note, (.+?):\*\*", b)
             anchor = doc.bookmark(nation_mark("note " + note[1])) if note else ""
             out.append(para("FirstParagraph" if was_heading else "BodyText",
-                            anchor + (run(m[1], BOLD) + words(doc, m[2]) if m else words(doc, b))))
+                            anchor + bold_start(doc, b)))
     name = mark(title)
     start = next((e for e in doc.body if e.tag == W + "bookmarkStart" and e.get(W + "name") == name), None)
     if start is None:  # after the last Nation's page: the marks that close there first, then this section

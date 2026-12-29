@@ -102,6 +102,10 @@ PLACES = [
     # The state's list has the address and phone number of each county's office.
     (r"(?:county )?Department of Social Services", "https://otda.ny.gov/workingfamilies/dss.asp"),
 ]
+# Pages of Resources for Native Nations a card names after a colon.
+NATIVE_PAGES = {"For All Native Nations": "native-nations/for-all-native-nations.html",
+                "Where to Turn": "native-nations/for-all-native-nations.html#where-to-turn",
+                "Nations and Peoples with Homelands in New York": "native-nations/nations-and-peoples-with-homelands-in-new-york.html"}
 # Websites a card names, and their addresses.
 SITES = {"locator.ice.gov": "https://locator.ice.gov/"}
 # Lines with no phone number in the card, by the directory entry's name.
@@ -187,8 +191,8 @@ class Builder:
                 self.unlinked.append(title)
         h = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", h)
         if "native-nations/index.html" not in h:
-            h = re.sub(r"Resources for Native Nations(: For All Native Nations)?",
-                       lambda m: f'<a href="{"native-nations/for-all-native-nations.html" if m[1] else RNN}">{m[0]}</a>', h, count=1)
+            h = re.sub(r"Resources for Native Nations(?:: (" + "|".join(NATIVE_PAGES) + "))?",
+                       lambda m: f'<a href="{NATIVE_PAGES[m[1]] if m[1] else RNN}">{m[0]}</a>', h, count=1)
         for name, to in SITES.items():
             h = h.replace(name, f'<a href="{to}">{name}</a>', 1)
         h = re.sub(r"\bThe Glossary\b", f'<a href="{self.glossary}">The Glossary</a>', h, count=1)
@@ -236,7 +240,7 @@ class Builder:
         def code(m):
             return f'{m[1]}<a href="tel:{m[2].replace("-", "")}">{m[2]}</a>'
         h = re.sub(r"(^|, |[Cc]all (?:or text )?)(911|988|2-1-1|711|311)(?![\w-])(?! Suicide)", code, h, count=1)
-        h = re.sub(r"\b(\w+@[\w.]+\.(?:gov|org))\b", r'<a href="mailto:\1">\1</a>', h)
+        h = re.sub(r"\b([\w.]+@[\w.]+\.(?:gov|org))\b", r'<a href="mailto:\1">\1</a>', h)
         # A number to text opens a message, not a call.
         return re.sub(r'\btext <a href="tel:', 'text <a href="sms:', self.link_phones(h))
 

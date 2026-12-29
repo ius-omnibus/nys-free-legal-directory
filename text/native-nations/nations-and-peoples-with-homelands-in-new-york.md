@@ -12,6 +12,8 @@ This section has a map of the State, a map at the start of each region, and, at 
 
 {contents}
 
+**Help by need:** Places to call about violence, a child in foster care, a legal problem, health care or food are under “Where to Turn,” in For All Native Nations (p. {p:Where to Turn}). In an emergency, call 911. For a mental health crisis or thoughts of suicide, call or text 988, 24 hours a day.
+
 {map:01}
 
 **If you only need an office:**
@@ -50,18 +52,20 @@ See “Membership, Recognition and Proof” (p. {guide:Membership, Recognition a
 See “Native Nations Across Borders” (p. {guide:Native Nations Across Borders}).
 See “When a Native Burial Place Is Found or Threatened” (p. {guide:When a Native Burial Place Is Found or Threatened}).
 
-Sources: 18 NYCRR 431.18, the New York child welfare regulation, https://nill.narf.org/documents/icwa/state/newyork/regulations/18-431.18.html; 25 USC 1903, for which nations the federal Act covers, https://www.law.cornell.edu/uscode/text/25/1903; State Parks policy HP-POL-005, https://parks.ny.gov/documents/inside-our-agency/PublicDocuments/GuidancePolicies/ConsultationofIndianNationsTribes.pdf; Department of Environmental Conservation policy CP-42, https://extapps.dec.ny.gov/docs/permits_ej_operations_pdf/cp42.pdf; U.S. Citizenship and Immigration Services, on the ancestry rule, https://www.uscis.gov/green-card/green-card-eligibility/green-card-for-an-american-indian-born-in-canada
+Sources: 18 NYCRR 431.18, the New York child welfare regulation, https://regulations.justia.com/states/new-york/title-18/chapter-ii/subchapter-c/article-2/part-431/section-431-18; 25 USC 1903, for which nations the federal Act covers, https://www.law.cornell.edu/uscode/text/25/1903; State Parks policy HP-POL-005, https://parks.ny.gov/documents/inside-our-agency/PublicDocuments/GuidancePolicies/ConsultationofIndianNationsTribes.pdf; Department of Environmental Conservation policy CP-42, https://extapps.dec.ny.gov/docs/permits_ej_operations_pdf/cp42.pdf; U.S. Citizenship and Immigration Services, on the ancestry rule, https://www.uscis.gov/green-card/green-card-eligibility/green-card-for-an-american-indian-born-in-canada
 
 **Governments with names in common:** Several separate governments share a name, and each keeps its own rolls.
 
 - Oneida: the Oneida Indian Nation, in New York (p. {p:!Oneida Indian Nation}); the Oneida Nation, in Wisconsin (p. {p:Oneida Nation (Wisconsin)}); and the Oneida Nation of the Thames, in Ontario (p. {p:Oneida Nation of the Thames (Ontario)})
 - Delaware, Lenape or Munsee: Delaware Nation (p. {p:Delaware Nation}) and the Delaware Tribe of Indians (p. {p:Delaware Tribe of Indians}), both in Oklahoma; the Stockbridge-Munsee Community, in Wisconsin (p. {p:Stockbridge-Munsee Community}); and the Munsee-Delaware Nation (p. {p:Munsee-Delaware Nation (Ontario)}) and the Delaware Nation at Moraviantown (p. {p:Delaware Nation at Moraviantown (Ontario)}), both in Ontario
 - Seneca or Cayuga: the Seneca Nation of Indians (p. {p:!Seneca Nation of Indians}), the Tonawanda Seneca Nation (p. {p:!Tonawanda Seneca Nation}) and the Cayuga Nation (p. {p:!Cayuga Nation}), in New York; and the Seneca-Cayuga Nation, in Oklahoma (p. {p:Seneca-Cayuga Nation})
-- Mohawk: the Saint Regis Mohawk Tribe, in New York (p. {p:!Saint Regis Mohawk Tribe}); Kahnawà:ke (p. {p:Mohawks of Kahnawà:ke (Quebec)}) and Kanehsatà:ke (p. {p:Mohawks of Kanehsatà:ke (Quebec)}), in Quebec; and the Bay of Quinte (p. {p:Mohawks of the Bay of Quinte (Ontario)}) and Wahta (p. {p:Wahta Mohawks (Ontario)}), in Ontario
+- Mohawk: the Saint Regis Mohawk Tribe, in New York (p. {p:!Saint Regis Mohawk Tribe}); the Mohawk Council of Akwesasne, for the part of Akwesasne in Ontario and Quebec, membership (613) 575-2250, ext. 1013, child and family services (613) 575-5020 or, after hours, (613) 575-2000, and, for violence at home, the Akwesasne Family Wellness Program, (613) 937-4322, 24 hours; Kahnawà:ke (p. {p:Mohawks of Kahnawà:ke (Quebec)}) and Kanehsatà:ke (p. {p:Mohawks of Kanehsatà:ke (Quebec)}), in Quebec; and the Bay of Quinte (p. {p:Mohawks of the Bay of Quinte (Ontario)}) and Wahta (p. {p:Wahta Mohawks (Ontario)}), in Ontario. Mohawk people are also among the Six Nations of the Grand River, in Ontario (p. {p:Six Nations of the Grand River (Ontario)}).
+
+Sources for the Mohawk Council of Akwesasne: its Office of Vital Statistics, https://www.akwesasne.ca/services/executive-services/ovs/; Akwesasne Child and Family Services, https://www.akwesasne.ca/services/dcss/acfs/; Akwesasne Family Wellness Program, https://www.akwesasne.ca/AFWP
 
 **Other names and spellings:** These are names a person may know, or may find in older records, with the entry that covers each.
 
-- Akwesasne, St. Regis: Saint Regis Mohawk Tribe (p. {p:!Saint Regis Mohawk Tribe})
+- Akwesasne, a Mohawk community with more than one government, also called St. Regis in older records: Saint Regis Mohawk Tribe (p. {p:!Saint Regis Mohawk Tribe})
 - Attiwandaron, Chonnonton: Neutral (p. {p:Neutral (Attiwandaron)})
 - Brotherton: Brothertown Indian Nation (p. {p:Brothertown Indian Nation})
 - Canarsie: Canarsee (p. {p:Canarsee, Rockaway, Merrick, Massapequa, Secatogue and Nissequogue})
@@ -103,7 +107,9 @@ Sources for this note: Daniel Richter, *The Ordeal of the Longhouse*, excerpt, h
 
 Source for this note: Native Governance Center, How to Talk about Native Nations, https://nativegov.org/news/how-to-talk-about-native-nations-a-guide/
 
-**Language note, names:** “Delaware” is the English name for the Lenape, and several Lenape nations use it in their own names. Munsee people are Lenape people who spoke the Munsee language. Many of the names in these histories, such as Erie and Neutral, were given by neighbors or by Europeans. “Iroquoian” is a scholars’ word for a family of related languages. It does not mean that a people was Haudenosaunee.
+**Language note, names:** “Delaware” is the English name for the Lenape, and several Lenape nations use it in their own names. Munsee people are Lenape people whose own language is Munsee. In 2026, after a visit to two Lenape communities in Ontario, Ulster County’s historian said they keep the language and their culture alive. Many of the names in these histories, such as Erie and Neutral, were given by neighbors or by Europeans. “Iroquoian” is a scholars’ word for a family of related languages. It does not mean that a people was Haudenosaunee.
+
+Source for this note, on the Munsee language: Radio Catskill, May 2026, https://radiocatskill.org/ulster-county-historian-reflects-on-visit-to-rebuild-relationships-with-lenape-descendants/
 
 ## The Hudson Valley and New York City
 
@@ -265,9 +271,9 @@ Sources, read in December 2026: *American Indian* magazine, Smithsonian, https:/
 
 The Esopus are a Munsee people of what is now Ulster and Sullivan counties. In 1659 an Esopus person was killed when Dutch settlers fired on a group of Esopus people, and fighting followed. The Dutch sent some Esopus captives to Curaçao as slaves. Settlers kept taking Esopus land without paying for it. In June 1663, 21 people were killed when the Esopus attacked the Dutch villages of Wildwyck, now Kingston, and Nieuw Dorp, now Hurley, and about 44 were taken captive, nearly all of them women and children. That September at least 22 Esopus people, four women and three children among them, were killed in a Dutch attack on their fort. A woman who was a sachem, or leader, of the Esopus was taken captive in the same campaign. Dutch forces also burned Esopus forts and crops. On October 7, 1665, Esopus sachems made a treaty with the English governor, Richard Nicolls. It gave the English a tract of land in return for goods, and it was to be renewed every year and kept “in perpetuall memory.” Ulster County still holds the treaty and 13 renewals of it, the last from 1745. The county and the Ramapough have renewed it again several times since, including in August 2022.
 
-**Who carries this history today:** An encyclopedia says many Esopus people moved to the country near Oneida Lake, and were later forced to move to the Stockbridge-Munsee reservation in Wisconsin. This book has not found a statement by the Stockbridge-Munsee Community (p. {p:Stockbridge-Munsee Community}) that names the Esopus.
+**Who carries this history today:** More than one nation. A 2026 report on a visit by Ulster County’s historian says the American Revolution led to Esopus people being forced out of New York to what is now Ontario, and that descendants live at Six Nations of the Grand River (p. {p:Six Nations of the Grand River (Ontario)}). An encyclopedia says many Esopus people moved to the country near Oneida Lake, and were later forced to move to the Stockbridge-Munsee reservation in Wisconsin (p. {p:Stockbridge-Munsee Community}). This book has not found a statement by either nation that names the Esopus.
 
-Sources, read in December 2026: Foley, on the Esopus wars, https://www.hudsonrivervalley.org/documents/d/guest/esopus_wars_foley; Stony Brook Undergraduate History Journal, on 1663 and 1664, https://you.stonybrook.edu/undergraduatehistoryjournal/2021/04/09/history-of-the-esopus-wars-part-ii-1663-1664/; Ulster County Clerk, on the 1665 treaty and its renewals, https://clerk.ulstercountyny.gov/archives/exhibits/it-may-bee-kept-perpetuall-memory and the renewals since, https://clerk.ulstercountyny.gov/node/56367; EBSCO, Esopus People, for who carries the history today, https://www.ebsco.com/research-starters/social-sciences-and-humanities/esopus-people
+Sources, read in December 2026: Foley, on the Esopus wars, https://www.hudsonrivervalley.org/documents/d/guest/esopus_wars_foley; Stony Brook Undergraduate History Journal, on 1663 and 1664, https://you.stonybrook.edu/undergraduatehistoryjournal/2021/04/09/history-of-the-esopus-wars-part-ii-1663-1664/; Ulster County Clerk, on the 1665 treaty and its renewals, https://clerk.ulstercountyny.gov/archives/exhibits/it-may-bee-kept-perpetuall-memory and the renewals since, https://clerk.ulstercountyny.gov/node/56367; Radio Catskill, May 2026, https://radiocatskill.org/ulster-county-historian-reflects-on-visit-to-rebuild-relationships-with-lenape-descendants/ and EBSCO, Esopus People, https://www.ebsco.com/research-starters/social-sciences-and-humanities/esopus-people, for who carries the history today
 
 ### Schaghticoke
 
