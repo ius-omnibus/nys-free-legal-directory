@@ -113,3 +113,11 @@
 **Regalia:** Clothing and items worn or carried in a Native ceremony, dance or gathering.
 
 **Restricted land:** Land held by a Native owner or Nation that cannot be sold or transferred without federal approval.
+
+**Burial site (New York):** Under New York’s law on unmarked burial sites, a place where human remains are buried that is not a cemetery covered by the State’s cemetery laws.
+
+**Culturally affiliated group (New York):** Under New York’s law on unmarked burial sites, a group, including a Native nation, whose government, traditional culture or religion is or was connected to the remains or objects found. The definition does not mention recognition.
+
+**Funerary object:** Something reasonably believed to have been placed with a person at burial, such as beads, vessels, tools or a marker.
+
+**Lineal descendant (burial sites):** A person who descends from someone buried at a site. Under New York’s law, descent can be shown by oral tradition, traditional Indigenous knowledge or written record.

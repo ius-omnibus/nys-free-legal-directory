@@ -27,6 +27,7 @@ from search_index import records as search_records  # noqa: E402
 from sitekit import OUT, REPO, SITE, Page, Site, slugify  # noqa: E402
 from downloads import Downloads, table as files_table  # noqa: E402
 import start_page  # noqa: E402
+from concepts_book import guide_mark  # noqa: E402
 import users_guide  # noqa: E402
 
 SITE_TEXT = {
@@ -1221,7 +1222,7 @@ def build(src: Path) -> None:
         rnn_anchor["rnnNNL"] = nnl_path
     for v in b["volumes"]:
         for g in v["guides"]:
-            rnn_anchor.setdefault("g" + compact(g["title"]), g["path"])
+            rnn_anchor.setdefault(guide_mark(g["title"]), g["path"])  # the book shortens a long title's bookmark
     for t, path, body in nn_pages:
         rnn_anchor["nHomelands" if t == HOMELANDS else "n" + compact(t)] = path
         if t in home_heads:

@@ -57,7 +57,7 @@
 - Public records (FOIL): after a written appeal to the head of the agency is denied, or not answered in time, the person who asked for the records can bring an Article 78 case. The agency must prove that the record is exempt, and the court can order it to pay reasonable lawyer’s fees and costs to a person who substantially wins (see “Making Your Voice Heard”).^30^
 - Public housing: a person can challenge a NYCHA hearing decision within four months in Supreme Court in New York County or the county where they live (see “Public Housing”).^31^
 - Licenses: for example, a Department of Motor Vehicles decision can be reviewed in court only after an appeal to its appeals board, and the board’s decision is then reviewed in an Article 78 case.^32^
-- Zoning: a person challenging a decision of a town zoning board of appeals must start an Article 78 case within 30 days after the decision is filed in the town clerk’s office.^33^
+- Zoning and planning: a person challenging a decision of a town, village or city zoning board of appeals, or a local board’s decision on a site plan or a subdivision, must start an Article 78 case within 30 days after the decision is filed in the town, village or city clerk’s office. New York City has its own process.^33^
 
 **Costs and help**
 
@@ -136,7 +136,7 @@ Related Directory Sections: 1.1 Courts, 1.2 Court Services, 2.1 Civil Legal Help
 
 32\. Vehicle and Traffic Law § 263.
 
-33\. Town Law § 267-c (1).
+33\. Zoning boards of appeals: Town Law § 267-c (1); Village Law § 7-712-c (1); General City Law § 81-c (1). Site plans: Town Law § 274-a (11); Village Law § 7-725-a (11); General City Law § 27-a (11). Subdivisions: Town Law § 282; Village Law § 7-740; General City Law § 38.
 
 34\. CPLR 8018 (a); CPLR 8020 (a); CPLR 1101 (a); Supreme Court, New York County, Help Center, How to Start a Special Proceeding, supra note 1; New York State Unified Court System, Supreme Civil Help Center FAQ, How do I start an Article 78 proceeding?, supra note 21.
 
