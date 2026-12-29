@@ -101,6 +101,9 @@ mark{background:var(--mark);color:inherit}
 .search-hit{margin:.75rem 0}
 main img{max-width:100%;height:auto}
 main p > img[alt^="Map of New York State"]{max-width:min(22rem,100%);display:block}
+.map img{display:block;max-height:52rem;width:auto}
+.map-open{font-size:.95rem;margin-top:-.5rem}
+@media print{.map-open{display:none}}
 .group-label{font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:.9rem;margin-top:2.5rem;color:var(--muted)}
 #finder-results{margin-top:1.5rem}
 #finder-results:focus{outline:none}
