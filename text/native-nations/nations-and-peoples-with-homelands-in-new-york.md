@@ -125,6 +125,8 @@ The Community speaks of “our historic and ongoing presence in our homelands.�
 
 **Recognition:** Recognized by the United States: it is on the federal list. New York’s Indian Law does not name it.
 
+A close-up map of the Community’s land today is under “The Nations’ Land Today, Close Up” (p. {p:The Nations’ Land Today, Close Up}).
+
 **Stockbridge-Munsee Community, Nation Office**
 Best Contact: By phone, (715) 793-4111
 Enrollment: (715) 793-4677. N8476 MohHeConNuck Road, Bowler, WI 54416. Mon–Fri 8 a.m.–4:30 p.m. Identification cards and descendant verifications are by appointment. On December 28, 2026, the office’s page said it was not accepting enrollment applications or family tree requests at this time, and that applications sent in would be mailed back.
@@ -220,6 +222,8 @@ The Nation writes, “The Munsee people originally lived near the Hudson River, 
 
 **Recognition:** Recognized by Canada. It is not on the United States’ federal list, and New York’s Indian Law does not name it.
 
+A close-up map of this land today is under “The Nations’ Land Today, Close Up” (p. {p:The Nations’ Land Today, Close Up}).
+
 See “Membership, Recognition and Proof” (p. {guide:Membership, Recognition and Proof}) for crossing into the United States and living here, and “Native Nations Across Borders” (p. {guide:Native Nations Across Borders}) for travel into Canada.
 
 **Munsee-Delaware Nation, Nation Office**
@@ -239,6 +243,8 @@ In its own language the Nation is Eelünaapéewi Lahkéewiit. It writes, “Our 
 It says its people were forced to give up land and move. With Moravian missionaries, they built 30 villages, called Moravian Towns, between 1740 and 1815. In 1782 more than 90 Lunaapeew people, women and children among them, were killed by American militia at one of these villages, Gnadenhutten, in Ohio. By 1792 the people had started a new community, Fairfield, on the Thames River in what is now Ontario. On October 5, 1813, American soldiers burned Fairfield to the ground. The people later built another community on the river’s southern side.
 
 **Recognition:** Recognized by Canada. It is not on the United States’ federal list, and New York’s Indian Law does not name it.
+
+A close-up map of this land today is under “The Nations’ Land Today, Close Up” (p. {p:The Nations’ Land Today, Close Up}).
 
 See “Membership, Recognition and Proof” (p. {guide:Membership, Recognition and Proof}) for crossing into the United States and living here, and “Native Nations Across Borders” (p. {guide:Native Nations Across Borders}) for travel into Canada.
 
@@ -285,6 +291,8 @@ In the 1670s New York’s governor invited Native people driven out of New Engla
 
 **Recognition:** Connecticut recognizes the Schaghticoke. Neither organization is on the federal list, and New York’s Indian Law does not name them. The U.S. acknowledged the Schaghticoke Tribal Nation in 2004 and reversed that decision in 2005. In 2025 the Tribal Nation asked for permission to petition again. In January 2026 the U.S. proposed to find that the Schaghticoke Indian Tribe had met the first part of the federal test. That is not a final decision.
 
+A close-up map of the reservation in Kent, Connecticut, is under “The Nations’ Land Today, Close Up” (p. {p:The Nations’ Land Today, Close Up}).
+
 Sources, read in December 2026: Town of Schaghticoke, https://townofschaghticoke.gov/community/history; City of Mechanicville, https://www.mechanicvilleny.gov/WithApologiestotheSchaghticokes; Connecticut Department of Education, https://portal.ct.gov/sde/publications/teaching-native-american-studies/schaghticoke-tribal-nation; Federal Register, 2004 decision, https://www.govinfo.gov/content/pkg/FR-2004-02-05/html/04-2532.htm and 2005 reversal, https://www.govinfo.gov/content/pkg/FR-2005-10-14/html/05-20719.htm; U.S. Interior Department, January 2026 proposed finding, https://www.bia.gov/sites/default/files/media_document/20260122_sit_phase_i_pf_final_signed.pdf; Federal Register, December 2025, https://www.federalregister.gov/documents/2025/12/30/2025-23954/receipt-of-request-for-authorization-to-re-petition-for-federal-acknowledgment-as-an-american-indian
 
 ### Ramapough
@@ -315,6 +323,8 @@ In 1680 the French Crown granted land there to the Jesuits, “for the benefit o
 
 **Recognition:** Recognized by Canada. It is not on the United States’ federal list, and New York’s Indian Law does not name it.
 
+A close-up map of this land today is under “The Nations’ Land Today, Close Up” (p. {p:The Nations’ Land Today, Close Up}).
+
 See “Membership, Recognition and Proof” (p. {guide:Membership, Recognition and Proof}) for crossing into the United States and living here, and “Native Nations Across Borders” (p. {guide:Native Nations Across Borders}) for travel into Canada.
 
 **Mohawks of Kahnawà:ke, Main Office**
@@ -337,6 +347,8 @@ In 1961 a golf course was built in the Pines, a pine grove near a Mohawk burial 
 
 **Recognition:** Recognized by Canada. It is not on the United States’ federal list, and New York’s Indian Law does not name it.
 
+A close-up map of this land today is under “The Nations’ Land Today, Close Up” (p. {p:The Nations’ Land Today, Close Up}).
+
 See “Membership, Recognition and Proof” (p. {guide:Membership, Recognition and Proof}) for crossing into the United States and living here, and “Native Nations Across Borders” (p. {guide:Native Nations Across Borders}) for travel into Canada.
 
 **Mohawks of Kanehsatà:ke, Main Office**
@@ -357,6 +369,8 @@ The British offered land in what is now Ontario. About 20 families came by canoe
 
 **Recognition:** Recognized by Canada. It is not on the United States’ federal list, and New York’s Indian Law does not name it.
 
+A close-up map of this land today is under “The Nations’ Land Today, Close Up” (p. {p:The Nations’ Land Today, Close Up}).
+
 See “Membership, Recognition and Proof” (p. {guide:Membership, Recognition and Proof}) for crossing into the United States and living here, and “Native Nations Across Borders” (p. {guide:Native Nations Across Borders}) for travel into Canada.
 
 **Mohawks of the Bay of Quinte, Main Office**
@@ -374,6 +388,8 @@ Sources, read in December 2026: Mohawks of the Bay of Quinte, https://mbq-tmt.or
 Wahta’s people came from Kanehsatà:ke (p. {p:Mohawks of Kanehsatà:ke (Quebec)}). Its history says “the conflict over land and religion were what brought about the move.” The Sulpicians, a Catholic order, claimed the land and the timber at Kanehsatà:ke. By 1860 some of the people there had left the Catholic church and become Methodists. In 1881 a group of Protestant Mohawk families moved to Gibson Township in Muskoka, in Ontario, and founded Wahta. About 11,000 acres were later returned to Ontario without the community’s consent. Its site calls the Mohawk Nation “the Eastern Door” of the Confederacy, which protected its easternmost territory and its trade at “what is now Albany, New York.”
 
 **Recognition:** Recognized by Canada. It is not on the United States’ federal list, and New York’s Indian Law does not name it.
+
+A close-up map of this land today is under “The Nations’ Land Today, Close Up” (p. {p:The Nations’ Land Today, Close Up}).
 
 See “Membership, Recognition and Proof” (p. {guide:Membership, Recognition and Proof}) for crossing into the United States and living here, and “Native Nations Across Borders” (p. {guide:Native Nations Across Borders}) for travel into Canada.
 
@@ -395,6 +411,8 @@ The W8banaki Nation calls its ancestral territory Ndakina, “Our Territory.” 
 **Who carries this history today:** The W8banaki Nation, at Odanak and Wôlinak. The Saint Regis Mohawk Tribe says that a band of Abenaki people sought refuge with the Mohawk in 1759, and that some stayed.
 
 **Recognition:** Odanak and Wôlinak are recognized by Canada. New York’s Indian Law does not name the Abenaki, and no Abenaki nation is on the federal list. In 2007 the U.S. declined to acknowledge one Vermont group, the St. Francis/Sokoki Band of Abenakis of Vermont, as a tribe.
+
+Close-up maps of Odanak and Wôlinak are under “The Nations’ Land Today, Close Up” (p. {p:The Nations’ Land Today, Close Up}).
 
 See “Membership, Recognition and Proof” (p. {guide:Membership, Recognition and Proof}) for crossing into the United States and living here, and “Native Nations Across Borders” (p. {guide:Native Nations Across Borders}) for travel into Canada.
 
@@ -444,6 +462,8 @@ It is a separate government from the Oneida Indian Nation (p. {p:!Oneida Indian 
 
 **Recognition:** Recognized by the United States: it is on the federal list. New York’s Indian Law does not name it.
 
+A close-up map of this land today is under “The Nations’ Land Today, Close Up” (p. {p:The Nations’ Land Today, Close Up}).
+
 **Oneida Nation (Wisconsin), Nation Office**
 Best Contact: By phone, (800) 236-2214
 Phone: (800) 236-2214
@@ -471,6 +491,8 @@ Sources, read in December 2026: 2019 statement on land in Clinton, https://oneid
 The Nation’s site says its people “lost their land base in New York State” through many land agreements and treaties. In 1840 more than 200 Oneida men, women and children made their home on the Thames River, in Ontario. They bought the land with their own money, and the Nation prefers that it be called a settlement and not a reserve.
 
 **Recognition:** Recognized by Canada. It is not on the United States’ federal list, and New York’s Indian Law does not name it.
+
+A close-up map of this land today is under “The Nations’ Land Today, Close Up” (p. {p:The Nations’ Land Today, Close Up}).
 
 See “Membership, Recognition and Proof” (p. {guide:Membership, Recognition and Proof}) for crossing into the United States and living here, and “Native Nations Across Borders” (p. {guide:Native Nations Across Borders}) for travel into Canada.
 
@@ -507,6 +529,8 @@ People of all six Haudenosaunee nations live at the Grand River, in Ontario. The
 The British had been the allies of many Haudenosaunee people. On October 25, 1784, Governor Frederick Haldimand granted them land along the whole length of the Grand River, about six miles deep on each side. Much of it was sold, leased or taken by squatters, and by 1847 they held less than 5 percent of it. The community says it still has “only a fraction” of the land it was promised.
 
 **Recognition:** Recognized by Canada. It is not on the United States’ federal list, and New York’s Indian Law does not name it.
+
+A close-up map of this land today is under “The Nations’ Land Today, Close Up” (p. {p:The Nations’ Land Today, Close Up}).
 
 See “Membership, Recognition and Proof” (p. {guide:Membership, Recognition and Proof}) for crossing into the United States and living here, and “Native Nations Across Borders” (p. {guide:Native Nations Across Borders}) for travel into Canada.
 
@@ -748,10 +772,31 @@ Sources, read in December 2026: Museum of the City of New York, https://mcny.org
 
 ## The Nations’ Land Today, Close Up
 
-These maps show the size of the land of sixteen nations and communities today, each with its measurements in miles and kilometers, and in acres and hectares. Several are nations whose homelands are in New York and whose governments are now in Wisconsin, Ontario or Quebec.
+These maps show land of sixteen nations and communities today, close up. For some, it is only part of the land they have. Each has its measurements in miles and kilometers, and in acres and hectares, in the pictures and in the list after them. Several are nations whose homelands are in New York and whose governments are now in Wisconsin, Ontario or Quebec.
 
 {map:20}
 
 {map:21}
 
 {map:22}
+
+**The sixteen places, by the numbers on the maps:**
+
+- **1 Akwesasne**, New York, Ontario and Quebec: 4.7 miles or 7.5 kilometers southeast of Cornwall. 15.4 miles or 24.8 kilometers from edge to edge. About 21,900 acres or 8,850 hectares, counting small islands upriver that the close-up leaves out.
+- **2 Kahnawà:ke**, Quebec: 9.6 miles or 15.4 kilometers southwest of Montreal. 7.3 miles or 11.8 kilometers from edge to edge. About 12,400 acres or 5,040 hectares.
+- **3 Kanehsatà:ke**, Quebec: 26 miles or 41 kilometers west of Montreal. 4.3 miles or 7.0 kilometers from edge to edge. About 3,000 acres or 1,200 hectares.
+- **4 Mohawks of the Bay of Quinte**, Tyendinaga, Ontario: 12 miles or 19 kilometers east of Belleville. 10.2 miles or 16.4 kilometers from edge to edge. About 17,800 acres or 7,190 hectares.
+- **5 Wahta Mohawks**, Ontario: 42 miles or 68 kilometers north of Barrie. 5.9 miles or 9.5 kilometers from edge to edge. About 15,100 acres or 6,110 hectares.
+- **6 Six Nations of the Grand River**, Ontario: 19 miles or 30 kilometers southwest of Hamilton. 13.7 miles or 22.0 kilometers from edge to edge. About 45,800 acres or 18,500 hectares.
+- **7 Oneida Nation of the Thames**, Ontario: 14 miles or 23 kilometers southwest of London. 3.8 miles or 6.0 kilometers from edge to edge. About 5,500 acres or 2,220 hectares.
+- **8 Munsee-Delaware Nation**, Ontario: 18 miles or 29 kilometers southwest of London. 4.8 miles or 7.7 kilometers from edge to edge. About 2,700 acres or 1,110 hectares.
+- **9 Delaware Nation at Moraviantown**, Ontario: 19 miles or 30 kilometers northeast of Chatham. 2.8 miles or 4.6 kilometers from edge to edge. About 3,100 acres or 1,240 hectares.
+- **10 Odanak (W8banaki)**, Quebec: 23 miles or 37 kilometers southwest of Trois-Rivières. 6.4 miles or 10.4 kilometers from edge to edge. About 1,400 acres or 577 hectares.
+- **11 Wôlinak (W8banaki)**, Quebec: 6.0 miles or 9.7 kilometers east of Trois-Rivières. 1.3 miles or 2.0 kilometers from edge to edge. About 200 acres or 79 hectares.
+- **12 Oneida Nation**, Wisconsin: 9.4 miles or 15.1 kilometers west of Green Bay. 13.2 miles or 21.3 kilometers from edge to edge. About 65,500 acres or 26,500 hectares. This is the whole reservation boundary; the Nation does not own all the land inside it.
+- **13 Stockbridge-Munsee Community**, Wisconsin: 50 miles or 81 kilometers northwest of Green Bay. 9.3 miles or 15.0 kilometers from edge to edge. About 16,500 acres or 6,680 hectares in the 2018 file; Wisconsin school materials give 24,773 acres or 10,025 hectares for the reservation.
+- **14 Schaghticoke**, Kent, Connecticut: 2.8 miles or 4.5 kilometers southwest of Kent, and 72 miles or 116 kilometers north of New York City. 4,500 feet or 1,360 meters from edge to edge. About 280 acres or 113 hectares.
+- **15 Cayuga Nation**, at Union Springs, New York: 8.5 miles or 13.8 kilometers southwest of Auburn, and 31 miles or 50 kilometers southwest of Syracuse. 2.6 miles or 4.2 kilometers from edge to edge. About 114 acres or 46 hectares, approved for trust in 2023. The Nation owns other land that is not drawn.
+- **16 Seneca Nation**, in Buffalo, New York: in the city, about 1 mile or 1.6 kilometers southeast of City Hall. 1,800 feet or 540 meters from edge to edge. About 13 acres or 5 hectares. This is a small part of the Nation’s land: its Allegany, Cattaraugus and Oil Spring territories are on the Seneca Nation’s own map. New York disputes the status of about 3.85 of these acres in court.
+
+The shapes come from official boundary files, which are simplified and are not a survey. Acres are measured from those shapes. The sources are under “Nation Maps.”

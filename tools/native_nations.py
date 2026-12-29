@@ -390,7 +390,7 @@ def map_paras(doc: Doc, number: str, m: dict) -> list:
     side = round(min(0, TEXT_WIDTH - m["width"]) / 2 * 1440)  # a wide map reaches a little into both margins
     if side:
         ppr.append(etree.fromstring(f'<w:ind {NS} w:left="{side}" w:right="{side}"/>'))
-    return [p] + [para("MapCaption", run(x)) for x in m["caption"]]
+    return [p] + [para("MapCaption", words(doc, x)) for x in m["caption"]]
 
 
 def nation_maps(doc: Doc) -> None:
@@ -404,9 +404,8 @@ def nation_maps(doc: Doc) -> None:
         old.append(e)
     new = []
     for i, b in enumerate(x.strip() for x in re.split(r"\n\s*\n", intro) if x.strip()):
-        m = re.match(r"\*\*(.+?)\*\*(.*)", b)
         kind = "MapCaption" if b.startswith("Map sources: ") else "BodyText" if i else "FirstParagraph"
-        new.append(para(kind, run(m[1], BOLD) + run(m[2]) if m else run(b)))
+        new.append(para(kind, bold_start(doc, b)))
     for e in old:
         drop(e)
     put_after(head, new)
@@ -480,6 +479,8 @@ def homelands(doc: Doc) -> None:
             anchor = doc.bookmark(nation_mark("note " + note[1])) if note else ""
             out.append(para("FirstParagraph" if was_heading else "BodyText",
                             anchor + bold_start(doc, b)))
+            if re.fullmatch(r"\*\*[^*]+:\*\*", b):  # it opens a list, so it stays with it
+                out[-1].find(W + "pPr").append(etree.fromstring(f"<w:keepNext {NS}/>"))
     name = mark(title)
     start = next((e for e in doc.body if e.tag == W + "bookmarkStart" and e.get(W + "name") == name), None)
     if start is None:  # after the last Nation's page: the marks that close there first, then this section

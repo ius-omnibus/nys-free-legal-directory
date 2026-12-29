@@ -1289,6 +1289,15 @@ def build(src: Path) -> None:
             return m.group(0)
         return f'<a href="\x00{rel(here_path[0], dest)}">{m.group(1)}</a>'
 
+    map_names = {html.escape(alt.strip(), quote=False): title for title, alt in re.findall(
+        r"^## \d+ \| (.+?) \|.*\nAlt: (.*)$", (REPO / "text/native-nations/maps/maps.md").read_text(encoding="utf-8"), re.M)}
+
+    def open_larger(m):
+        """A map, as a link to its picture, and a line that says so."""
+        img, alt, src = m.groups()
+        return (f'<p><a class="map" href="{src}">{img}</a></p>\n<p class="map-open"><a href="{src}">Open this map larger: '
+                f'{map_names[alt]}</a>. Use the browser’s Back button to return.</p>')
+
     here_path = [""]
     any_name = re.compile("(" + "|".join(re.escape(html.escape(x, quote=False)) for x in
                                          sorted(page_names.values(), key=len, reverse=True))
@@ -1318,7 +1327,7 @@ def build(src: Path) -> None:
             h = head + sep + part + end + rest
         h = keep_images(h, path)
         # Each map opens larger when it is chosen; the cover does not.
-        h = re.sub(r'<img [^>]*?alt="(?:Map|Close-up maps)[^>]*?src="([^"]+)"[^>]*>', r'<a class="map" href="\1">\g<0></a>', h)
+        h = re.sub(r'<p>(<img [^>]*?alt="((?:Map|Close-up maps)[^"]*)"[^>]*?src="([^"]+)"[^>]*>)</p>', open_larger, h)
         files = []
         if t == "Introduction":
             files = dl.files("3 Resources for Native Nations", "Resources for Native Nations", "native-nations")
