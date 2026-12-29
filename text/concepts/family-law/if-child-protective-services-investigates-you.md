@@ -25,6 +25,7 @@
 - If a child is taken without a court order, a court hearing must be held no later than the next court day after the case is filed.^15^
 - A parent can ask Family Court to return the child. Unless there is good cause, the court must hold the hearing within three court days of the request, and the hearing cannot be postponed. The judge must return the child unless doing so presents an imminent risk to the child’s life or health.^16^
 - If the child is a member of a federally recognized Native nation, or is eligible and is the child of a member, a federal law, the Indian Child Welfare Act, adds rules to a Family Court case that could lead to foster care or the end of parental rights. The nation can join the case. New York applies most of these rules also to nations recognized only by the State (see “Membership, Recognition and Proof”).^17^
+- In Resources for Native Nations, the page of each federally recognized Nation in New York gives its office for child welfare cases. For All Native Nations: Where to Turn lists other places to call.
 
 **Immigration status and caseworkers**
 

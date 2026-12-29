@@ -29,5 +29,6 @@ danger: yes
 - “When a Child Is Being Abused”
 - “When Someone at Home Is Hurting a Young Person”
 - “If Child Protective Services Investigates You”
+- Resources for Native Nations: Where to Turn, if the child is Native, or could be
 
 **Free legal help for this:** A child is being abused · A child-protective (neglect or abuse) case

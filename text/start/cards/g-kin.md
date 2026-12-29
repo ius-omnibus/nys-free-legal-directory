@@ -19,5 +19,6 @@ group: If you’re caring for family, or getting older
 
 **Articles to read**
 - “Raising a Relative’s Child: All the Options”
+- Resources for Native Nations: Where to Turn, if the child is Native, or could be
 
 **Free legal help for this:** Raising a relative’s child; guardianship of a child
