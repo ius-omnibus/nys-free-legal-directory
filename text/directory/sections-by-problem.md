@@ -377,7 +377,7 @@ Membership, Recognition and Proof; Whose Law Applies in Native Jurisdictions
 RNN 4.1 2.4 or 3.2
 Native Nations’ Sovereignty in U.S. Law; Treaties and Land Rights in New York; Recognition by Other Governments; Native Nations Across Borders; Protecting Cultural Heritage through Intellectual Property; Religious and Cultural Practice; When a Native Burial Place Is Found or Threatened; Living Away from Nation Lands; Wills and Inheritance on Nation Land
 
-## A Native burial place found or threatened {native-burial}
+## A burial place found or threatened: Native, African American or any other unmarked burial {native-burial}
 RNN 4.1 2.4
 When a Native Burial Place Is Found or Threatened; Religious and Cultural Practice; Making Your Voice Heard
 
