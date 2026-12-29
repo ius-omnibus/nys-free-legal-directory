@@ -1298,6 +1298,27 @@ def build(src: Path) -> None:
         return (f'<p><a class="map" href="{src}">{img}</a></p>\n<p class="map-open"><a href="{src}">Open this map larger: '
                 f'{map_names[alt]}</a>. Use the browser’s Back button to return.</p>')
 
+    # The maps that only the site has: one or two on each page of a nation or people with homelands in New York.
+    page_maps: dict[str, list] = {}
+    for block in re.split(r"^## ", (REPO / "text/native-nations/maps/pages/pages.md").read_text(encoding="utf-8"), flags=re.M)[1:]:
+        head, alt, *words = [x.strip() for x in block.split("\n") if x.strip()]
+        number, entry, label = [x.strip() for x in head.split("|")]
+        page_maps.setdefault(entry, []).append((number, label, alt.removeprefix("Alt: "), words))
+    if set(page_maps) != set(home_heads):
+        raise SystemExit(f"maps/pages/pages.md and the homelands entries differ: {set(page_maps) ^ set(home_heads)}")
+
+    def with_page_maps(h, entry, here):
+        """A page of the homelands section, with its maps after its first paragraph."""
+        out = ""
+        for number, label, alt, words in page_maps[entry]:
+            img = keep_images(f'<img alt="{html.escape(alt)}" src="{REPO}/text/native-nations/maps/pages/{number}.jpg"/>', here)
+            src = re.search(r'src="([^"]+)"', img)[1]
+            out += (f'\n<p><a class="map" href="{src}">{img}</a></p>\n<p class="map-open"><a href="{src}">Open this map larger: '
+                    f'{html.escape(label, quote=False)}</a>. Use the browser’s Back button to return.</p>\n'
+                    + "\n".join(f"<p>{html.escape(w, quote=False)}</p>" for w in words))
+        first, end, rest = h.partition("</p>")
+        return first + end + out + rest
+
     here_path = [""]
     any_name = re.compile("(" + "|".join(re.escape(html.escape(x, quote=False)) for x in
                                          sorted(page_names.values(), key=len, reverse=True))
@@ -1328,6 +1349,8 @@ def build(src: Path) -> None:
         h = keep_images(h, path)
         # Each map opens larger when it is chosen; the cover does not.
         h = re.sub(r'<p>(<img [^>]*?alt="((?:Map|Close-up maps)[^"]*)"[^>]*?src="([^"]+)"[^>]*>)</p>', open_larger, h)
+        if t in home_heads:
+            h = with_page_maps(h, t, path)
         files = []
         if t == "Introduction":
             files = dl.files("3 Resources for Native Nations", "Resources for Native Nations", "native-nations")
