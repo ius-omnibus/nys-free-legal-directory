@@ -14,6 +14,7 @@
 - A later written appointment cancels an earlier one. Naming a spouse or domestic partner as agent is cancelled by a divorce, a legal separation or the end of the domestic partnership, unless the appointment says otherwise.^9^
 - If there is no appointment form, an agent named or directions given in a will can be treated as showing the person’s wishes, under conditions the law sets.^10^
 - The person in control must carry out the directions of the person who died as far as they are lawful and practicable, taking into account the money in the estate and other resources, and in a way consistent with that person’s moral and individual beliefs and wishes.^11^
+- For an old or unmarked burial found while digging, see “When a Native Burial Place Is Found or Threatened.” The State’s law on unmarked burials covers everyone’s, not only Native people’s.
 
 **If people disagree**
 

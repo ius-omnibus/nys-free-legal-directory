@@ -80,7 +80,7 @@ ORDER = ["g-hurt", "g-crisis", "g-abuse", "g-sexassault", "g-child", "g-olderhar
          "g-arrested", "g-charged", "g-missedcourt", "g-immagents", "g-released",
          "g-wages", "g-fired", "g-injury", "g-business",
          "g-kin", "g-divorce", "g-relative", "g-older", "g-will",
-         "g-unfair", "g-pregnant", "g-name", "g-immpapers", "g-unsure", "g-multiple", "g-nomoney",
+         "g-unfair", "g-pregnant", "g-name", "g-immpapers", "g-burial", "g-unsure", "g-multiple", "g-nomoney",
          "g-interpreter", "g-deaf", "g-accommodation", "g-reading"]
 
 # The parts about the person that put their phone lines before anything else.
