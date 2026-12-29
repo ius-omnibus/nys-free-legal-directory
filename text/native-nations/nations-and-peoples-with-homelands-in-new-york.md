@@ -44,6 +44,7 @@ A member of one of these nations may live anywhere in New York. Enrollment, iden
 See “Living Away from Nation Lands” (p. {guide:Living Away from Nation Lands}).
 See “Membership, Recognition and Proof” (p. {guide:Membership, Recognition and Proof}).
 See “Native Nations Across Borders” (p. {guide:Native Nations Across Borders}).
+See “When a Native Burial Place Is Found or Threatened” (p. {guide:When a Native Burial Place Is Found or Threatened}).
 
 Sources: 18 NYCRR 431.18, the New York child welfare regulation, https://nill.narf.org/documents/icwa/state/newyork/regulations/18-431.18.html; 25 USC 1903, for which nations the federal Act covers, https://www.law.cornell.edu/uscode/text/25/1903; State Parks policy HP-POL-005, https://parks.ny.gov/documents/inside-our-agency/PublicDocuments/GuidancePolicies/ConsultationofIndianNationsTribes.pdf; Department of Environmental Conservation policy CP-42, https://extapps.dec.ny.gov/docs/permits_ej_operations_pdf/cp42.pdf; U.S. Citizenship and Immigration Services, on the ancestry rule, https://www.uscis.gov/green-card/green-card-eligibility/green-card-for-an-american-indian-born-in-canada
 
