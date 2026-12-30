@@ -8,7 +8,7 @@ These are present ties. The Stockbridge-Munsee Community has owned land in Renss
 
 Each entry gives the history first. Where there is a nation or group today that this book could name, it then says who recognizes it, and gives its offices where there are any. The entries are grouped by where in New York the homelands are. Some homelands reach into more than one region. The order of the entries is not a ranking.
 
-This section has a map of the State, a map at the start of each region, and, at the end, maps of nations’ land today close up (p. {p:The Nations’ Land Today, Close Up}). “Nation Maps,” near the start of this collection, explains them.
+This section has a map of the State, a map at the start of each region, and, at the end, maps of nations’ land today close up (p. {p:The Nations’ Land Today, Close Up}). On the website, the page of each nation and people here also has a map of its own. “Nation Maps,” near the start of this collection, explains the maps.
 
 {contents}
 
@@ -67,7 +67,7 @@ Sources for the Mohawk Council of Akwesasne: its Office of Vital Statistics, htt
 
 - Akwesasne, a Mohawk community with more than one government, also called St. Regis in older records: Saint Regis Mohawk Tribe (p. {p:!Saint Regis Mohawk Tribe})
 - Attiwandaron, Chonnonton: Neutral (p. {p:Neutral (Attiwandaron)})
-- Brotherton: Brothertown Indian Nation (p. {p:Brothertown Indian Nation})
+- Brotherton: Brothertown Indian Nation (p. {p:Brothertown Indian Nation}). The Lenape people of Brotherton, in New Jersey, were a separate community. They joined the Stockbridge in New York by 1802: Stockbridge-Munsee Community (p. {p:Stockbridge-Munsee Community})
 - Canarsie: Canarsee (p. {p:Canarsee, Rockaway, Merrick, Massapequa, Secatogue and Nissequogue})
 - Caughnawaga, Kahnawake: Mohawks of Kahnawà:ke (p. {p:Mohawks of Kahnawà:ke (Quebec)})
 - Conestoga: Susquehannock (p. {p:Susquehannock})
@@ -119,7 +119,7 @@ Source for this note, on the Munsee language: Radio Catskill, May 2026, https://
 
 The Stockbridge-Munsee Community is a nation of Mohican and Munsee people. The Mohican homeland runs along the Hudson River. The Community describes “our homeland region, which encompasses parts of Connecticut, Massachusetts, New Jersey, New York, Pennsylvania and Vermont,” and says its people were “forced from here.”
 
-In the 1730s many Mohican people came to live at a mission in western Massachusetts that colonists named Stockbridge. Munsee and Wappinger people joined them. In the American Revolution the Stockbridge people fought on the American side. By 1784 they had lost political control of their own town. The Community’s history says that settlers there used “unscrupulous means to gain title to the land.” The Oneida offered them land, and in the mid-1780s they moved to New Stockbridge, near Oneida Lake. They were made to move again. The history says that land companies wanted to profit from the land, and “proposed that New York State remove all Indians from within its borders.” Agents of New York State and of the U.S. War Department negotiated for land to send them to. A treaty in 1822 set land aside in what is now Wisconsin, and over the next years they went there. More Munsee people joined them in Wisconsin.
+In the 1730s many Mohican people came to live at a mission in western Massachusetts that colonists named Stockbridge. Munsee and Wappinger people joined them. In the American Revolution the Stockbridge people fought on the American side. By 1784 they had lost political control of their own town. The Community’s history says that settlers there used “unscrupulous means to gain title to the land.” The Oneida offered them land, and in the mid-1780s they moved to New Stockbridge, near Oneida Lake. The Town of Stockbridge in Madison County is named for them. They were made to move again. The history says that land companies wanted to profit from the land, and “proposed that New York State remove all Indians from within its borders.” Agents of New York State and of the U.S. War Department negotiated for land to send them to. A treaty in 1822 set land aside in what is now Wisconsin, and over the next years they went there. More Munsee people joined them in Wisconsin.
 
 The Community speaks of “our historic and ongoing presence in our homelands.” In 2021 it regained ownership of the Papscanee Island Nature Preserve, on the Hudson River in Rensselaer County.
 
@@ -145,7 +145,7 @@ Hours: Mon–Fri 8 a.m.–3:30 p.m.
 Website: https://mohican-nsn.gov/judiciary/
 Checked: December 27, 2026 · Ref. RES-1585
 
-Sources, read in December 2026: Tribal Liaison, https://mohican-nsn.gov/tribal-liaison/; Enrollment, https://mohican-nsn.gov/enrollment/; Indian Child Welfare, https://mohican-nsn.gov/indian-child-welfare/; Historic Preservation, https://mohican-nsn.gov/historic-preservation/; Judiciary, https://mohican-nsn.gov/judiciary/; Laws, https://law.mohican.com/; Papscanee Island booklet, https://mohican-nsn.gov/wp-content/uploads/2025/07/papscanee-island-booklet-1.pdf; WAMC on the 2021 return, https://www.wamc.org/capital-region-news/2021-05-14/papscanee-island-nature-preserve-returned-to-stockbridge-munsee-community; *A Brief History of the Mohican Nation*, by the Community’s Historical Committee, revised 2017, https://mohican-nsn.gov/wp-content/uploads/2025/07/2017breif-history-1.pdf; *American Indian* magazine, Smithsonian, https://www.americanindianmagazine.org/story/road-kingsbridge-daniel-nimham-and-stockbridge-indian-company-american-revolution
+Sources, read in December 2026: Tribal Liaison, https://mohican-nsn.gov/tribal-liaison/; Enrollment, https://mohican-nsn.gov/enrollment/; Indian Child Welfare, https://mohican-nsn.gov/indian-child-welfare/; Historic Preservation, https://mohican-nsn.gov/historic-preservation/; Judiciary, https://mohican-nsn.gov/judiciary/; Laws, https://law.mohican.com/; Papscanee Island booklet, https://mohican-nsn.gov/wp-content/uploads/2025/07/papscanee-island-booklet-1.pdf; WAMC on the 2021 return, https://www.wamc.org/capital-region-news/2021-05-14/papscanee-island-nature-preserve-returned-to-stockbridge-munsee-community; *A Brief History of the Mohican Nation*, by the Community’s Historical Committee, revised 2017, https://mohican-nsn.gov/wp-content/uploads/2025/07/2017breif-history-1.pdf; *American Indian* magazine, Smithsonian, https://www.americanindianmagazine.org/story/road-kingsbridge-daniel-nimham-and-stockbridge-indian-company-american-revolution; Dartmouth’s Occom Circle on the Town of Stockbridge, https://collections.dartmouth.edu/occom/html/ctx/placeography/place0165.ocp.html
 
 ### Delaware Nation
 
@@ -365,7 +365,7 @@ Sources, read in December 2026: Mohawk Language Custodian Association, *Kanehsat
 
 The community writes, “The ancestral homeland of the Mohawk Nation is the Mohawk River Valley, which is in present day New York State.” In the American Revolution its ancestors were allies of the British, who promised to restore their villages. The peace treaty of 1783 gave their homeland to the United States instead.
 
-The British offered land in what is now Ontario. About 20 families came by canoe and landed on the Bay of Quinte on May 22, 1784. In 1793 they received a deed for about 92,700 acres, less than they had been promised. Between 1820 and 1843 two-thirds of it was lost to settlers. The community has about 18,000 acres today.
+The British offered land in what is now Ontario. About 20 families came by canoe and landed on the Bay of Quinte on May 22, 1784. In 1793 they received a deed for about 92,700 acres, less than they had been promised. Between 1820 and 1843 two-thirds of it was lost to settlers. The community has about 18,000 acres today. In 2021 its members approved a partial settlement that restored about 299 acres, or 121 hectares, of a tract of 923 acres. The community can still pursue the rest.
 
 **Recognition:** Recognized by Canada. It is not on the United States’ federal list, and New York’s Indian Law does not name it.
 
@@ -381,11 +381,11 @@ Hours: Mon–Fri 8:30 a.m.–4:30 p.m.; the membership office asks for an appoin
 Website: https://mbq-tmt.org/mbq-contacts/
 Checked: December 28, 2026 · Ref. RES-1601
 
-Sources, read in December 2026: Mohawks of the Bay of Quinte, https://mbq-tmt.org/history/
+Sources, read in December 2026: Mohawks of the Bay of Quinte, https://mbq-tmt.org/history/ and, on the 2021 vote, https://mbq-tmt.org/culbertson-tract/; Government of Canada, https://www.canada.ca/en/crown-indigenous-relations-northern-affairs/news/2022/10/mohawks-of-the-bay-of-quinte-and-canada-take-a-step-toward-reconciliation-with-partial-settlement-of-historic-claim.html
 
 ### Wahta Mohawks (Ontario)
 
-Wahta’s people came from Kanehsatà:ke (p. {p:Mohawks of Kanehsatà:ke (Quebec)}). Its history says “the conflict over land and religion were what brought about the move.” The Sulpicians, a Catholic order, claimed the land and the timber at Kanehsatà:ke. By 1860 some of the people there had left the Catholic church and become Methodists. In 1881 a group of Protestant Mohawk families moved to Gibson Township in Muskoka, in Ontario, and founded Wahta. About 11,000 acres were later returned to Ontario without the community’s consent. Its site calls the Mohawk Nation “the Eastern Door” of the Confederacy, which protected its easternmost territory and its trade at “what is now Albany, New York.”
+Wahta’s people came from Kanehsatà:ke (p. {p:Mohawks of Kanehsatà:ke (Quebec)}). Its history says “the conflict over land and religion were what brought about the move.” The Sulpicians, a Catholic order, claimed the land and the timber at Kanehsatà:ke. By 1860 some of the people there had left the Catholic church and become Methodists. In 1881 a group of Protestant Mohawk families moved to Gibson Township in Muskoka, in Ontario, and founded Wahta. About 11,000 acres were later returned to Ontario without the community’s consent. A settlement announced in 2005 set aside about 8,300 acres, or 3,360 hectares, to be added to its land, and about $9.7 million in Canadian money. Its site calls the Mohawk Nation “the Eastern Door” of the Confederacy, which protected its easternmost territory and its trade at “what is now Albany, New York.”
 
 **Recognition:** Recognized by Canada. It is not on the United States’ federal list, and New York’s Indian Law does not name it.
 
@@ -402,7 +402,7 @@ Website: https://wahtamohawks.com/
 Email: info@wahtamohawks.ca
 Checked: December 28, 2026 · Ref. RES-1604
 
-Sources, read in December 2026: Wahta Mohawks, https://wahtamohawks.com/ and its history, https://wahtamohawks.com/wahta-mohawk-history/, and its membership page, https://wahtamohawks.com/membership/
+Sources, read in December 2026: Wahta Mohawks, https://wahtamohawks.com/ and its history, https://wahtamohawks.com/wahta-mohawk-history/, and its membership page, https://wahtamohawks.com/membership/; Government of Canada, on the 2005 settlement, https://www.canada.ca/en/news/archive/2005/02/wahta-mohawks-land-claim-settled.html, and Ontario, https://www.ontario.ca/page/settled-land-claims-and-other-agreements
 
 ### Abenaki (W8banaki)
 
@@ -526,7 +526,7 @@ Sources, read in December 2026: Home page, https://brothertownindians.org/; The 
 
 People of all six Haudenosaunee nations live at the Grand River, in Ontario. The community writes, “We are currently the only First Nation community that includes all six Haudenosaunee nations.” Tutelo, Delaware and Nanticoke people also settled there. During the American Revolution the army of the United States burned Haudenosaunee towns across central and western New York, and the peace treaty of 1783 did not provide for them.
 
-The British had been the allies of many Haudenosaunee people. On October 25, 1784, Governor Frederick Haldimand granted them land along the whole length of the Grand River, about six miles deep on each side. Much of it was sold, leased or taken by squatters, and by 1847 they held less than 5 percent of it. The community says it still has “only a fraction” of the land it was promised.
+The British had been the allies of many Haudenosaunee people. On October 25, 1784, Governor Frederick Haldimand granted them land along the whole length of the Grand River, about six miles deep on each side. Much of it was sold, leased or taken by squatters, and by 1847 they held less than 5 percent of it. The community says it still has “only a fraction” of the land it was promised. In a case begun in 1995, it says that the Crown failed to protect this land and mismanaged the money from it. The trial opened in Toronto in October 2026. The case asks the governments for money, not for anyone’s land. Canada and Ontario dispute the claim.
 
 **Recognition:** Recognized by Canada. It is not on the United States’ federal list, and New York’s Indian Law does not name it.
 
@@ -542,7 +542,7 @@ Hours: Mon–Fri 8:30 a.m.–4:30 p.m.
 Website: https://www.sixnations.ca/contact-us/
 Checked: December 28, 2026 · Ref. RES-1600
 
-Sources, read in December 2026: Six Nations of the Grand River, https://www.sixnations.ca/about/who-we-are/ and its lands and membership office, https://www.sixnations.ca/departments/lands-membership/; Binghamton University, on the Tutelo, Delaware and Nanticoke, https://www.binghamton.edu/programs/public-archaeology-facility/projects/chemung-battlefield/historical-perspectives.html; The Canadian Encyclopedia, on the Haldimand Proclamation, https://thecanadianencyclopedia.ca/index.php/en/article/haldimand-proclamation; National Park Service, on the 1779 campaign, https://www.nps.gov/articles/000/the-clinton-sullivan-campaign-of-1779.htm
+Sources, read in December 2026: Six Nations of the Grand River, https://www.sixnations.ca/about/who-we-are/ and its lands and membership office, https://www.sixnations.ca/departments/lands-membership/; Six Nations of the Grand River, on its court case, https://sngrlitigation.com/; Two Row Times, October 2026, https://tworowtimes.com/local-news/six-nations-litigation-against-canada-begins-in-toronto/; Binghamton University, on the Tutelo, Delaware and Nanticoke, https://www.binghamton.edu/programs/public-archaeology-facility/projects/chemung-battlefield/historical-perspectives.html; The Canadian Encyclopedia, on the Haldimand Proclamation, https://thecanadianencyclopedia.ca/index.php/en/article/haldimand-proclamation; National Park Service, on the 1779 campaign, https://www.nps.gov/articles/000/the-clinton-sullivan-campaign-of-1779.htm
 
 ### Susquehannock
 
@@ -797,9 +797,9 @@ These maps show land of seventeen nations and communities today, close up. For s
 - **11 Wôlinak (W8banaki)**, Quebec: 6.0 miles or 9.7 kilometers east of Trois-Rivières. 1.3 miles or 2.0 kilometers from edge to edge. About 200 acres or 79 hectares.
 - **12 Oneida Nation**, Wisconsin: 9.4 miles or 15.1 kilometers west of Green Bay. 13.2 miles or 21.3 kilometers from edge to edge. About 65,500 acres or 26,500 hectares. This is the whole reservation boundary; the Nation does not own all the land inside it.
 - **13 Stockbridge-Munsee Community**, Wisconsin: 50 miles or 81 kilometers northwest of Green Bay. 9.3 miles or 15.0 kilometers from edge to edge. About 16,500 acres or 6,680 hectares in the 2018 file; Wisconsin school materials give 24,773 acres or 10,025 hectares for the reservation.
-- **14 Schaghticoke**, Kent, Connecticut: 2.8 miles or 4.5 kilometers southwest of Kent, and 72 miles or 116 kilometers north of New York City. 4,500 feet or 1,360 meters from edge to edge. About 280 acres or 113 hectares.
+- **14 Schaghticoke**, Kent, Connecticut: 2.8 miles or 4.5 kilometers southwest of Kent, and 72 miles or 116 kilometers north of New York City. 4,500 feet or 1,360 meters from edge to edge. About 280 acres or 113 hectares in this file. Both Schaghticoke organizations there give 400 acres or 162 hectares.
 - **15 Cayuga Nation**, at Union Springs, New York: 8.5 miles or 13.8 kilometers southwest of Auburn, and 31 miles or 50 kilometers southwest of Syracuse. 2.6 miles or 4.2 kilometers from edge to edge. About 114 acres or 46 hectares, approved for trust in 2023. The Nation owns other land that is not drawn.
 - **16 Seneca Nation**, in Buffalo, New York: in the city, about 1 mile or 1.6 kilometers southeast of City Hall. 1,800 feet or 540 meters from edge to edge. About 13 acres or 5 hectares. This is a small part of the Nation’s land: its Allegany, Cattaraugus and Oil Spring territories are on the Seneca Nation’s own map. New York disputes the status of about 3.85 of these acres in court.
-- **17 Oneida Indian Nation**, New York: in Oneida and Madison counties, around Verona, Vernon, Oneida and Canastota. 23.5 miles or 37.9 kilometers from edge to edge. About 17,700 acres or 7,160 hectares that the State’s 2025 tax roll lists as held in trust for the Nation by the United States, in many pieces with other people’s land between them. Federal decisions of 2008 and 2023 name 304 of the 491 lots, about 13,100 acres or 5,300 hectares. For the other 187, about 4,600 acres or 1,870 hectares, no published decision was found. Madison County’s outlines are not published by the State, so round marks there show place and amount, not shape.
+- **17 Oneida Indian Nation**, New York: in Oneida and Madison counties, around Verona, Vernon, Oneida and Canastota. 23.5 miles or 37.9 kilometers from edge to edge. About 17,700 acres or 7,160 hectares that the State’s 2025 tax roll lists as held in trust for the Nation by the United States, in many separate pieces. Federal decisions of 2008 and 2023 name 304 of the 491 lots, about 13,100 acres or 5,300 hectares. For the other 187, about 4,600 acres or 1,870 hectares, no published decision was found. Madison County’s outlines are not published by the State, so round marks there show place and amount.
 
 The shapes come from official boundary files, which are simplified and are not a survey. Acres are measured from those shapes. The sources are under “Nation Maps.”
