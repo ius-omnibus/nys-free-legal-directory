@@ -12,6 +12,7 @@
 
 - Stalking is a family offense. When the person stalking is a family or household member, including a current or former intimate partner, the survivor can go to Family Court, criminal court, or both (see “Orders of Protection”). No criminal case is needed to go to Family Court.^5^
 - When the person stalking is not family and not an intimate partner, such as a co-worker, neighbor, acquaintance or stranger, Family Court cannot hear the case. While a criminal case is open, the criminal court can give a temporary order of protection.^6^
+- A law signed on December 19, 2026, the “CREEP Behavior Act,” will add a civil “anti-stalking order” against a person who is not family or an intimate partner, with no criminal case needed. It takes effect about June 17, 2027; until then, this order is not available. The case will go to the Supreme Court, not Family Court, with no filing fee. The person asking will have to show two or more acts, at least one in the 90 days before filing. A final order can last up to 5 years. The Governor and the Legislature have agreed to change parts of the law, so check the details before filing.^6a^
 - That order can tell the person to stay away from the survivor’s home, school, business and workplace; not to harass, intimidate or threaten the survivor or their family; not to harm a pet; and not to remotely control connected devices in the survivor’s home or car.^7^
 - The criminal court can also let the survivor end their lease early.^8^ If the person is convicted, the court can issue a longer order of protection.^9^
 
@@ -50,6 +51,8 @@ Related Directory Sections: 1.1 Courts, 2.2 Criminal and Family Court, 2.4 Speci
 5\. Family Ct Act § 812 (1); New York State Office for the Prevention of Domestic Violence, Law Enforcement and Public Safety, supra note 4.
 
 6\. Family Ct Act § 812 (1); CPL 530.13 (1).
+
+6a\. L. 2026, ch. 563 (S3394-A/A3226-A) (adding CPLR art. 63-B; in effect 180 days after signing), available at https://www.nysenate.gov/legislation/bills/2025/S3394; New York Focus, CREEP Act (S3394) (approval memo 92, on the agreed changes), available at https://nysfocus.com/interactives/2026-veto-watch/bills/S3394/ (last accessed Jan. 2, 2027).
 
 7\. CPL 530.13 (1) (a)-(d).
 

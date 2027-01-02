@@ -17,7 +17,7 @@
 
 **What a state prison gives at release**
 
-- At least \$200; no one is released without money.^7^
+- At least \$200; no one is released without money.^7^ When money comes on a release debit card, the company must give the person a clear, separate list of the card’s fees. This has been the law since December 19, 2026.^7a^
 - The DOCCS photo ID card, and the person’s birth certificate and Social Security card if the person applied for them or gave copies.^8^
 - A 14-day supply of medication and a prescription for another 30 days, health supplies and a summary of the person’s medical record. A person getting mental health care from the Office of Mental Health gets a 14-day supply and a prescription for 14 more days.^9^
 - Clothing, if family or friends did not bring it, and the person’s property.^10^
@@ -28,6 +28,7 @@
 - A person who had Medicaid right before going into a state prison or a local jail stays eligible while inside, but Medicaid does not pay for care there, with some exceptions such as an outside hospital stay.^12^
 - On release, the person stays eligible until the state finds they no longer qualify. Time inside does not count toward the next renewal date.^13^ A person on parole who has no Medicaid card can ask the local department of social services for a temporary authorization and a new card.^14^
 - State law lets Medicaid pay for some care in the 30 days before release, where federal funds allow.^15^
+- A law signed on December 19, 2026 will have state prisons, and local jails where practicable, sign up people who qualify for Medicaid while they are inside, unless they say no. It takes effect about June 17, 2027. The Medicaid card will be kept in the person’s file until release.^15a^
 - A person who did not have Medicaid can apply after release (see “Applying for Public Assistance, SNAP and Medicaid” and “Health Insurance and Medicaid Coverage”).
 
 **Social Security and SSI**
@@ -76,7 +77,9 @@ Related Directory Sections: 2.1 Civil Legal Help, 2.4 Specialized Legal Help, 4.
 
 7\. DOCCS, Coming Home Checklist, supra note 1.
 
-8\. Id.
+7a\. Correction Law § 125-a, as added by L. 2026, ch. 572 (S6365), available at https://www.nysenate.gov/legislation/bills/2025/S6365 (last accessed Jan. 2, 2027).
+
+8\. DOCCS, Coming Home Checklist, supra note 1.
 
 9\. Id.
 
@@ -91,6 +94,8 @@ Related Directory Sections: 2.1 Civil Legal Help, 2.4 Specialized Legal Help, 4.
 14\. New York State Department of Health, 08 OHIP/ADM-3, supra note 3.
 
 15\. Soc. Serv. Law § 366 (1-a).
+
+15a\. L. 2026, ch. 555 (S614-B) (in effect 180 days after signing), available at https://www.nysenate.gov/legislation/bills/2025/S614 (last accessed Jan. 2, 2027).
 
 16\. Social Security Administration, Benefits after Incarceration, supra note 6.
 

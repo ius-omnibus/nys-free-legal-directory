@@ -35,6 +35,7 @@
 **Police and courts**
 
 - When police or a district attorney look into a family offense, they must tell the person about shelters and services and give a written notice of rights. The notice says police will give the person a free copy of the police report before they leave the scene.^11^
+- Under a law signed on December 19, 2026, police who answer a domestic violence call are to ask the survivor a set of standard questions about how much danger they are in, tell them the result, and refer them to the local domestic violence program and the state hotline. The new police form is due by January 1, 2028, and all officers must be trained by January 1, 2029, so police may not be doing this everywhere yet.^11a^
 - When Family Court is closed, local town and city courts can issue temporary orders of protection for Family Court. The person then goes to Family Court once it opens.^12^ How orders work is in “Orders of Protection.”
 - A person protected by a final order of protection can get a free Hope Card: a wallet-sized card that summarizes the order, a digital image of the order, or both. Police treat a Hope Card the same as a copy of the order. It can be asked for in court when the order is made, or later online or on a paper form at any court that issues orders of protection.^13^
 - A court can also order a person who is likely to cause serious harm not to have guns (see “Firearm Licenses in New York,” which covers extreme risk protection orders).
@@ -106,6 +107,8 @@ Related Directory Sections: 2.2 Criminal and Family Court, 2.4 Specialized Legal
 10sl\. 18 NYCRR 452.9 (a) (9) (i) (f).
 
 11\. CPL 530.11 (6).
+
+11a\. L. 2026, ch. 560 (S2280-C), available at https://www.nysenate.gov/legislation/bills/2025/S2280 (last accessed Jan. 2, 2027).
 
 12\. New York State Office for the Prevention of Domestic Violence, Orders of Protection, available at https://opdv.ny.gov/orders-protection.
 

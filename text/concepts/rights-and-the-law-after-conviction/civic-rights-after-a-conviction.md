@@ -25,7 +25,7 @@
 
 - To serve on a jury in New York, a person must not have been convicted of a felony. The law sets no time limit on this bar.^18^ A misdemeanor or violation conviction is not on the list of things that disqualify a juror.^19^
 - With a certificate of relief from disabilities or a certificate of good conduct, the conviction is not deemed “a conviction within the meaning of any provision of law that imposes, by reason of a conviction, … a disability to exercise any right” (see “Certificates of Relief and Good Conduct”).^20^
-- A bill to end the jury bar for people with felony convictions passed both houses in 2024 and was vetoed by the Governor on December 21, 2024.^21^ A new version (S2240A/A5414A) would remove the bar and excuse from jury service anyone in prison for a felony. As of December 17, 2026, it was still in committee in both houses. It expires when the 2025–2026 term ends on December 31, 2026.^22^
+- A bill to end the jury bar for people with felony convictions passed both houses in 2024 and was vetoed by the Governor on December 21, 2024.^21^ A new version (S2240A/A5414A) would remove the bar and excuse from jury service anyone in prison for a felony. It was still in committee in both houses when the 2025–2026 term ended on December 31, 2026, so it would have to be introduced again.^22^
 
 **Public office and civil rights**
 
@@ -88,7 +88,7 @@ Related Directory Sections: 2.4 Specialized Legal Help, 4.1 Government Offices a
 
 21\. New York State Senate, Senate Bill S206B (2023–2024), available at https://www.nysenate.gov/legislation/bills/2023/S206 (passed Senate June 6, 2024; passed Assembly June 7, 2024; vetoed Dec. 21, 2024, Veto Memo 139).
 
-22\. New York State Senate, Senate Bill S2240A (2025–2026), available at https://www.nysenate.gov/legislation/bills/2025/S2240; New York State Senate, Assembly Bill A5414A (2025–2026), available at https://www.nysenate.gov/legislation/bills/2025/A5414 (last accessed Dec. 17, 2026).
+22\. New York State Senate, Senate Bill S2240A (2025–2026), available at https://www.nysenate.gov/legislation/bills/2025/S2240; New York State Senate, Assembly Bill A5414A (2025–2026), available at https://www.nysenate.gov/legislation/bills/2025/A5414 (last accessed Jan. 2, 2027).
 
 23\. Civil Rights Law § 79 (1).
 

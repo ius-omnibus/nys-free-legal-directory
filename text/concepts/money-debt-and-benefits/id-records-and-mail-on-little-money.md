@@ -20,7 +20,7 @@
 **IDNYC (New York City)**
 
 - IDNYC, New York City’s identity card, is open to city residents 10 and older. The city says it will not ask about immigration status.^9^
-- As of December 2026, the city says the card is free for people who apply through December 31, 2026.^10^
+- As of January 2027, the city says the card is free for people who apply through December 31, 2027.^10^
 - A letter from a homeless shelter or a city agency can serve as proof of living in the city. A person with no home address, or in a shelter where stays are 30 days or less, gets a card without an address. A letter from a community or religious organization can let the card show that organization’s address, “care of.”^11^
 - The program returns original documents right away and does not keep them.^12^
 
@@ -58,7 +58,7 @@ Related Directory Sections: 4.1 Government Offices and 4.3 Community Support.
 
 9\. New York City, IDNYC, Frequently Asked Questions, available at https://www.nyc.gov/site/idnyc/frequently-asked-questions/frequently-asked-questions.page.
 
-10\. Id.
+10\. Id. (last accessed Jan. 2, 2027).
 
 11\. Id.
 

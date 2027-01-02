@@ -46,7 +46,7 @@
 
 **Pleas and plea bargains**
 
-- A person charged can always plead not guilty. With the court’s permission and the prosecutor’s consent, the person can plead guilty to some of the charges or to a lesser offense; this is often called a plea bargain. For some serious charges, the law limits how low the plea can go.^25^
+- A person charged can always plead not guilty. With the court’s permission and the prosecutor’s consent, the person can plead guilty to some of the charges or to a lesser offense; this is often called a plea bargain. For some serious charges, the law limits how low the plea can go.^25^ Since November 20, 2026, the court can allow a plea below those limits if the prosecutor consents. When a person’s earlier felony conviction would call for a longer sentence, a plea can also set a lower one than the law would otherwise require, if the prosecutor consents and the court finds it is in the interest of justice.^25a^
 - A guilty plea is a conviction, just as a guilty verdict is. By pleading guilty, the person gives up the privilege against self-incrimination, the right to a jury trial and the right to confront the witnesses against them, and the plea must be made voluntarily, knowingly and intelligently. Before sentencing, the court may, in its discretion, let the person withdraw a guilty plea; the charges are then restored.^26^
 - Before accepting a guilty plea to a felony in an indictment or superior court information, the court must tell the person on the record that, if they are not a U.S. citizen, the plea may lead to deportation, exclusion from the United States or denial of naturalization. Under the statute, a failure to say this does not by itself make the plea or conviction invalid. The Senate’s text of the law marks this rule as repealed on September 1, 2027.^27^
 - Separately, due process requires the court to tell a person pleading guilty to a felony that, if they are not a U.S. citizen, they may be deported. A person who was not told can undo the plea only by showing a reasonable probability that they would have gone to trial if warned. A defense lawyer must also tell a noncitizen client whether a plea carries a risk of deportation; that rule comes from the U.S. Supreme Court and is binding in every state.^28^
@@ -121,6 +121,8 @@ Related Directory Sections: 1.1 Courts, 2.2 Criminal and Family Court and 2.4 Sp
 24\. CPL 210.20 (1); CPL 170.30 (1).
 
 25\. CPL 220.10 (1), (3), (4), (5).
+
+25a\. CPL 220.10 (5) (i), (j); CPL 220.30 (3) (b) (x), as added by L. 2026, ch. 404 (S8944/A10024), available at https://www.nysenate.gov/legislation/bills/2025/A10024 (last accessed Jan. 2, 2027).
 
 26\. CPL 1.20 (13); People v Tyrell, 22 NY3d 359, 365 (2013), available at https://www.nycourts.gov/reporter/3dseries/2013/2013\_08288.htm; CPL 220.60 (3).
 

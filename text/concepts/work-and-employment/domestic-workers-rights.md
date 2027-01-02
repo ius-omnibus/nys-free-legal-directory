@@ -45,7 +45,7 @@
 
 **Bills (2025–2026 session)**
 
-- Bills to require employers of one or more domestic workers to give up to 40 hours of paid sick leave a year passed the Senate in the 2023–2024 term (S1801) and on March 4, 2025 and May 12, 2026 (S4515/A4996). As of December 17, 2026, the Assembly had not passed them. S4515/A4996 expires if it has not passed both houses when the 2025–2026 term ends on December 31, 2026.^26^
+- Bills to require employers of one or more domestic workers to give up to 40 hours of paid sick leave a year passed the Senate in the 2023–2024 term (S1801) and on March 4, 2025 and May 12, 2026 (S4515/A4996). The Assembly did not pass them. The 2025–2026 term ended on December 31, 2026, so a bill like this would have to be introduced again.^26^
 
 This guide gives general information, not legal advice for a particular case. Deadlines and rules can turn on details; the free legal programs in the Directory can advise on a specific case.
 
@@ -105,4 +105,4 @@ Related Directory Sections: 2.1 Civil Legal Help, 2.4 Specialized Legal Help and
 
 25\. Penal Law § 135.35 (2).
 
-26\. S4515, 2025–2026 Reg. Sess. (N.Y. 2025), available at https://www.nysenate.gov/legislation/bills/2025/S4515; A4996, 2025–2026 Reg. Sess. (N.Y. 2025), available at https://www.nysenate.gov/legislation/bills/2025/A4996; S1801, 2023–2024 Reg. Sess. (N.Y. 2023), available at https://www.nysenate.gov/legislation/bills/2023/S1801 (last accessed Dec. 17, 2026).
+26\. S4515, 2025–2026 Reg. Sess. (N.Y. 2025), available at https://www.nysenate.gov/legislation/bills/2025/S4515 (last accessed Jan. 2, 2027); A4996, 2025–2026 Reg. Sess. (N.Y. 2025), available at https://www.nysenate.gov/legislation/bills/2025/A4996; S1801, 2023–2024 Reg. Sess. (N.Y. 2023), available at https://www.nysenate.gov/legislation/bills/2023/S1801 (last accessed Dec. 17, 2026).

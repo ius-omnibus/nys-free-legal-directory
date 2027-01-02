@@ -31,7 +31,7 @@
 
 - New York has no sealing rule just for veterans. The usual rules apply: cases that end in the person’s favor are sealed, and older convictions can be sealed (see “Sealing a Record”).
 - A veteran who finished a court-approved drug or alcohol treatment program, such as a treatment court’s, for certain drug offenses can ask the court to seal that conviction and up to three earlier drug misdemeanors. The court decides, after the district attorney has had at least 30 days to comment.^16^
-- A bill, S1192/A6863, the “Justice for Our Veterans Act”, would let a court send a veteran or service member whose service-connected condition may have contributed to a charged crime to a treatment program, and dismiss or reduce the charge on completion. The Senate passed it on May 28, 2026. The Assembly had not passed it in December 2026, and it expires when the term ends December 31, 2026.^17^
+- A bill, S1192/A6863, the “Justice for Our Veterans Act”, would have let a court send a veteran or service member whose service-connected condition may have contributed to a charged crime to a treatment program, and dismiss or reduce the charge on completion. The Senate passed it on May 28, 2026. The Assembly did not pass it before the term ended on December 31, 2026, so it would have to be introduced again.^17^
 
 **Discharge and benefits**
 
@@ -78,4 +78,4 @@ Related Directory Sections: 2.2 Criminal and Family Court, 2.4 Specialized Legal
 
 16\. CPL 160.58 (1), (2).
 
-17\. S1192, 2025-2026 Reg. Sess. (N.Y. 2026), available at https://nysenate.gov/legislation/bills/2025/S1192; A6863, 2025-2026 Reg. Sess. (N.Y. 2026), available at https://www.nysenate.gov/legislation/bills/2025/A6863.
+17\. S1192, 2025-2026 Reg. Sess. (N.Y. 2026), available at https://nysenate.gov/legislation/bills/2025/S1192; A6863, 2025-2026 Reg. Sess. (N.Y. 2026), available at https://www.nysenate.gov/legislation/bills/2025/A6863 (last accessed Jan. 2, 2027).

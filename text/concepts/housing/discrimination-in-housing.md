@@ -26,7 +26,7 @@
 - The state Attorney General gives examples of what is illegal: ads saying “no Section 8/no DSS/no SSI” or “no payment programs”; refusing to count a household member’s Social Security income; steering a voucher holder to less desirable apartments; insisting on proof of employment before a person can apply; and raising the advertised rent because of a person’s source of income.^14^
 - New York City has protected source of income since 2008, including Section 8, SSI, HASA, CityFHEPS and G.I. Bill housing allowances. The City Commission on Human Rights says most rentals are covered whatever the number of units, with exceptions for small owner-occupied buildings and units that are not publicly advertised. City law says it is illegal to refuse a CityFHEPS subsidy.^15^
 - The City Commission lists, as phrases that can signal discrimination, “Your Section 8 Voucher does not count as income so you don’t meet the minimum income requirement” and “We accept everything except CITYFHEPS.” A landlord must make the repairs needed to pass the program’s inspection.^16^
-- A bill to bar minimum income requirements for renters whose voucher or subsidy is paid directly to the landlord, S1130/A4120, passed the Senate on June 11, 2025 and again on February 25, 2026. As of December 17, 2026, it was in the Assembly Housing Committee. It expires if it has not passed both houses when the 2025–2026 term ends on December 31, 2026.^17^
+- A bill to bar minimum income requirements for renters whose voucher or subsidy is paid directly to the landlord, S1130/A4120, passed the Senate on June 11, 2025 and again on February 25, 2026. It was still in the Assembly Housing Committee when the 2025–2026 term ended on December 31, 2026, so it would have to be introduced again.^17^
 
 **Disability, families and immigrants**
 
@@ -101,7 +101,7 @@ Related Directory Sections: 2.1 Civil Legal Help, 2.4 Specialized Legal Help and
 
 16\. New York City Commission on Human Rights, Vouchers Pay. Discrimination Doesn’t. (March 2023), available at https://www.nyc.gov/assets/cchr/downloads/pdf/materials/SourceOfIncomeFactSheet.pdf.
 
-17\. Senate Bill S1130 (2025–2026), available at https://www.nysenate.gov/legislation/bills/2025/S1130 (last accessed Dec. 17, 2026); Assembly Bill A4120 (2025–2026) (same as S1130).
+17\. Senate Bill S1130 (2025–2026), available at https://www.nysenate.gov/legislation/bills/2025/S1130 (last accessed Jan. 2, 2027); Assembly Bill A4120 (2025–2026) (same as S1130).
 
 18\. Exec. Law § 296 (18) (1), (2); 42 USC § 3604 (f) (3) (A), (B); see “Disability Rights” and “Getting Help with Mental Health.”
 

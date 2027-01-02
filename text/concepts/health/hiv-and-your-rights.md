@@ -54,7 +54,7 @@
 
 **HIV and criminal law**
 
-- Public Health Law § 2307 makes it a misdemeanor for a person who knows they have “an infectious venereal disease” to have sexual intercourse with another person. The statute does not name HIV. The sponsor of a bill to repeal it (S4545-A) calls it “New York’s HIV and STI criminalization law.” Bills to repeal it passed the Senate in the 2023–2024 term (S4603) and on June 12, 2025 (S4545-A). As of December 17, 2026, the Assembly had not voted on S4545-A, which expires if it has not passed both houses when the 2025–2026 term ends on December 31, 2026.^42^
+- Public Health Law § 2307 makes it a misdemeanor for a person who knows they have “an infectious venereal disease” to have sexual intercourse with another person. The statute does not name HIV. The sponsor of a bill to repeal it (S4545-A) calls it “New York’s HIV and STI criminalization law.” Bills to repeal it passed the Senate in the 2023–2024 term (S4603) and on June 12, 2025 (S4545-A). The Assembly did not vote on S4545-A before the 2025–2026 term ended on December 31, 2026, so it would have to be introduced again.^42^
 - A person’s body, including teeth and saliva, cannot be a “dangerous instrument” that raises an assault charge, and the saliva of a person with HIV is not treated differently.^43^
 
 This guide gives general information, not legal advice for a particular case. Deadlines and rules can turn on details; the free legal programs in the Directory can advise on a specific case.
@@ -147,6 +147,6 @@ Related Directory Sections: 2.1 Civil Legal Help, 2.4 Specialized Legal Help, 4.
 
 41\. New York City Administrative Code §§ 21-127, 21-128 (c) (2), (3); New York City Local Law No. 53 of 2025, supra note 39.
 
-42\. Pub. Health Law § 2307; New York State Senate, S4545A (2025–2026 session), Sponsor Memo and Actions, available at https://www.nysenate.gov/legislation/bills/2025/S4545 (last accessed Dec. 17, 2026); New York State Senate, S4603 (2023–2024 session), available at https://www.nysenate.gov/legislation/bills/2023/S4603 (last accessed Dec. 17, 2026).
+42\. Pub. Health Law § 2307; New York State Senate, S4545A (2025–2026 session), Sponsor Memo and Actions, available at https://www.nysenate.gov/legislation/bills/2025/S4545 (last accessed Jan. 2, 2027); New York State Senate, S4603 (2023–2024 session), available at https://www.nysenate.gov/legislation/bills/2023/S4603 (last accessed Dec. 17, 2026).
 
 43\. People v Plunkett, 19 NY3d 400, 403, 408 (2012).

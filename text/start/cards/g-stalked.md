@@ -15,7 +15,7 @@ danger: yes
 **Rights to remember**
 - Stalking can be a crime, and it includes tracking a person’s location without permission.
 - When the person is family or a current or former partner, a survivor can go to Family Court, with no criminal case needed.
-- When the person is a co-worker, neighbor or stranger, Family Court can’t hear the case, but a criminal court can give an order of protection while a criminal case is open.
+- When the person is a co-worker, neighbor or stranger, Family Court can’t hear the case, but a criminal court can give an order of protection while a criminal case is open. From about June 17, 2027, a new law will let a person ask the Supreme Court for an anti-stalking order, with no criminal case needed.
 - The state’s Address Confidentiality Program, which gives a substitute address, is open to survivors of stalking.
 - Sick leave can be used for safety planning, moving, court and meetings about stalking.
 
