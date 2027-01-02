@@ -39,6 +39,7 @@
 - Since August 1, 2025, phone calls from state prisons, by tablet or facility phone, have been free. A person can call up to 15 approved numbers. Calls can be monitored and recorded.^37^ In New York City jails, calls are paid for by the city.^38^
 - State prisons: maximum security prisons usually have visits every day, and medium security prisons on weekends and holidays. Visitors need a valid photo ID. Children of the incarcerated person can visit, and those 16 or older can come without an adult.^39^ The Family Reunion Program lets approved families meet in private, in a home-like setting.^40^
 - County jails must allow at least two hours of visits each week, with each visit at least 30 minutes, and a visit within 24 hours of admission.^41^ New York City jails allow people awaiting trial three visits a week and sentenced people two, each up to one hour.^42^
+- A law signed on December 19, 2026 sets rules for visits in every prison and jail. It takes effect about April 18, 2027. Visits must allow in-person contact, and some hours must be in the evening or on weekends. A visit in a local jail must last at least an hour. Video calls can be added, but cannot take the place of visits in person. The Governor and the Legislature have agreed to change the part about local jails.^42a^
 - In a state prison, legal mail (such as letters from a lawyer or court) may be opened only in front of the person it is addressed to. It cannot be read without the superintendent’s written permission, given only if there is reason to believe it breaks a rule or threatens safety.^43^
 - When it is practical, and if the parent agrees and it is in the child’s best interests, DOCCS must place a parent of a minor child in the prison closest to the child’s home.^44^ Prison officials must work with child welfare agencies to arrange visits between a parent and their child.^45^
 - A baby born to a person in custody can stay with the parent in the facility until age 1 (in rare cases, 18 months). Restraints cannot be used in the hospital, or during labor. While a person is pregnant, and for 12 weeks after a pregnancy ends in any way, they cannot be used during transport either, except in an emergency with an immediate risk of serious injury (see “Parents in Jail or Prison”).^46^
@@ -143,6 +144,8 @@ Related Directory Sections: 2.4 Specialized Legal Help, 4.1 Government Offices a
 41\. 9 NYCRR 7008.3, 7008.4.
 
 42\. New York City Department of Correction, Handbook for Incarcerated Individuals, supra note 2, at 47.
+
+42a\. Correction Law § 138-c, as added by L. 2026, ch. 496 (A4603-A) (in effect 120 days after signing), available at https://www.nysenate.gov/legislation/bills/2025/A4603; New York Focus, A4603 (approval memo 41), available at https://nysfocus.com/interactives/2026-veto-watch/bills/A4603/ (last accessed Jan. 2, 2027).
 
 43\. 7 NYCRR 721.3 (a) (3) (iv) (a), (b) (1), (c) (1).
 

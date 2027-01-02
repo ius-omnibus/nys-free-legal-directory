@@ -44,7 +44,7 @@
 **Harassment and stalking**
 
 - Aggravated harassment in the second degree includes threatening a person, with intent to harass them, by telephone, by computer or any other electronic means, or by mail. The threat is to cause physical harm to that person or their family or household, or unlawful harm to their property, and the person making it knows or reasonably should know it will cause a reasonable fear of that harm. It is a class A misdemeanor.^30^
-- It also includes making a telephone call, with intent to harass or threaten, whether or not a conversation follows, with no purpose of legitimate communication.^31^
+- It also includes making a telephone call, with intent to harass or threaten, whether or not a conversation follows, with no purpose of legitimate communication. From November 1, 2027, this will also cover texts, private and direct messages, email and other electronic messages.^31^
 - Harassment in the second degree includes, with intent to harass, annoy or alarm another person, engaging in a course of conduct or repeatedly committing acts that alarm or seriously annoy that person and serve no legitimate purpose. It is a violation, not a crime.^32^
 - Harassment in the first degree is intentionally and repeatedly harassing another person by following them in or about a public place, or by a course of conduct or repeated acts that place them in reasonable fear of physical injury. It is a class B misdemeanor.^33^
 - Stalking is intentionally, and for no legitimate purpose, engaging in a course of conduct directed at a specific person that is likely to cause a reasonable fear of material harm. It is also stalking if the conduct harms the person’s mental or emotional health by following, telephoning or initiating communication or contact after the person doing it was clearly told to stop. There are four degrees: the fourth degree is a class B misdemeanor, the third a class A misdemeanor, the second a class E felony and the first a class D felony.^34^
@@ -126,7 +126,7 @@ Related Directory Sections: 1.1 Courts, 2.1 Civil Legal Help, 2.2 Criminal and F
 
 30\. Penal Law § 240.30 (1).
 
-31\. Penal Law § 240.30 (2).
+31\. Penal Law § 240.30 (2), as amended by L. 2026, ch. 422 (A2239), available at https://www.nysenate.gov/legislation/bills/2025/A2239 (last accessed Jan. 2, 2027).
 
 32\. Penal Law § 240.26 (3).
 

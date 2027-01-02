@@ -17,7 +17,7 @@
 - The Office of Language Access, part of the Office of General Services (not the courts’ office of the same name), oversees state agencies’ compliance and publishes a yearly report on each agency’s progress.^9^
 - The law covers state agencies. It does not list counties, cities, towns or villages. New York City has its own law for city agencies (below).^10^
 - If a state agency did not provide an interpreter or a translated document, a complaint can be made on the state’s online Language Access Complaint Form at languageaccess.ny.gov. Some agencies, such as the Department of State and the DMV, also post a paper version of the form.^11^
-- A bill, the “Language Access Expansion Act” (S5535/A4875), would extend translation and interpretation requirements to state authorities and counties and add other requirements, such as American Sign Language accommodations. It passed the Senate on April 2, 2025 and April 1, 2026. As of December 17, 2026, the Assembly had not passed it, and it expires when the 2025–2026 term ends on December 31, 2026.^12^
+- A bill, the “Language Access Expansion Act” (S5535/A4875), would have extended translation and interpretation requirements to state authorities and counties and added other requirements, such as American Sign Language accommodations. It passed the Senate on April 2, 2025 and April 1, 2026. The Assembly did not pass it before the 2025–2026 term ended on December 31, 2026, so it would have to be introduced again.^12^
 
 **New York City agencies**
 
@@ -93,7 +93,7 @@ Related Directory Sections: 2.1 Civil Legal Help, 2.4 Specialized Legal Help and
 
 11\. New York State Office of General Services, New York State Language Access Law, supra note 2; New York State Office of General Services, Office of Language Access, supra note 9; New York State Department of State, Language Access, supra note 4; New York State Department of Motor Vehicles, Language Assistance, supra note 7.
 
-12\. S5535, 2025–2026 Reg. Sess. (N.Y.), available at https://www.nysenate.gov/legislation/bills/2025/S5535 (last accessed Dec. 17, 2026); A4875, 2025–2026 Reg. Sess. (N.Y.), available at https://www.nysenate.gov/legislation/bills/2025/A4875.
+12\. S5535, 2025–2026 Reg. Sess. (N.Y.), available at https://www.nysenate.gov/legislation/bills/2025/S5535 (last accessed Jan. 2, 2027); A4875, 2025–2026 Reg. Sess. (N.Y.), available at https://www.nysenate.gov/legislation/bills/2025/A4875.
 
 13\. Local Law No. 30 of 2017 of the City of New York, § 23-1101 (“covered agency”), available at https://www.nyc.gov/assets/immigrants/downloads/pdf/Local\_Law\_30.pdf; NYC Admin. Code § 23-1102 (a), supra note 1.
 

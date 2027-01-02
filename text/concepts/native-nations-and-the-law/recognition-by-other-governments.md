@@ -11,7 +11,7 @@ Recognition is a decision by another government to deal with a Native nation in 
 - New York has no administrative process for recognition. In the words of a 2013 Senate sponsor’s memo, the Legislature has “granted recognition or acknowledgment to Indian groups in the state of New York by an act of the Legislature,” and “\[t\]here have not been any objective standards enacted to consider a request by an Indian group.”^3^
 - In 2013 the Legislature passed a bill under which the Montaukett could have sent “a documented petition to the secretary of state,” who would have applied “the mandatory criteria for federal acknowledgment” and made “a recommendation to the legislature”; the Governor vetoed it on September 27, 2013.^4^
 - Since 2017, bills to restore the State’s recognition of the Montaukett have passed both houses seven times (2017, 2018, 2022, 2023, 2024, 2025 and 2026), and the Governor vetoed each one, most recently on December 19, 2026 (veto memo 111).^5^
-- A separate bill to create a State Office of Native American Affairs passed both houses in 2023 and was vetoed on November 17, 2023 (S4648). Versions passed the Senate on June 12, 2025 and May 18, 2026 (S2602). As of December 17, 2026, the Assembly had not passed its version (A9663), and the bill expires when the 2025–2026 term ends on December 31, 2026. These bills do not deal with recognition.^6^
+- A separate bill to create a State Office of Native American Affairs passed both houses in 2023 and was vetoed on November 17, 2023 (S4648). Versions passed the Senate on June 12, 2025 and May 18, 2026 (S2602). The Assembly did not pass its version (A9663) before the 2025–2026 term ended on December 31, 2026, so the bill would have to be introduced again. These bills do not deal with recognition.^6^
 - How a bill moves through the two-year session is explained in “How Laws Are Made in New York,” and comments on a pending bill can go to its sponsors or to a person’s own legislators (see “Making Your Voice Heard”).
 
 **What state recognition does**
@@ -109,7 +109,7 @@ Related Directory Sections: 2.4 Specialized Legal Help and 4.1 Government Office
 
 5\. New York State Senate, S3308, 2025–2026 Regular Sessions, sponsor memo (legislative history) and actions (veto memo 129, Dec. 19, 2025), available at https://www.nysenate.gov/legislation/bills/2025/S3308 (last accessed Oct. 24, 2026); New York State Senate, Assembly Bill A10129, 2025–2026 Regular Sessions (same as S9092), actions (veto memo 111, Dec. 19, 2026), supra note 1 (last accessed Dec. 22, 2026).
 
-6\. New York State Assembly, A9663, 2025–2026 Regular Sessions, §§ 328-d (1), 328-e, available at https://www.nysenate.gov/legislation/bills/2025/A9663; New York State Senate, S2602, 2025–2026 Regular Sessions, available at https://www.nysenate.gov/legislation/bills/2025/S2602; New York State Senate, S4648, 2023–2024 Regular Sessions, actions (veto memo 77, Nov. 17, 2023), available at https://www.nysenate.gov/legislation/bills/2023/S4648 (last accessed Dec. 17, 2026).
+6\. New York State Assembly, A9663, 2025–2026 Regular Sessions, §§ 328-d (1), 328-e, available at https://www.nysenate.gov/legislation/bills/2025/A9663; New York State Senate, S2602, 2025–2026 Regular Sessions, available at https://www.nysenate.gov/legislation/bills/2025/S2602 (last accessed Jan. 2, 2027); New York State Senate, S4648, 2023–2024 Regular Sessions, actions (veto memo 77, Nov. 17, 2023), available at https://www.nysenate.gov/legislation/bills/2023/S4648 (last accessed Dec. 17, 2026).
 
 7\. 18 USC 1159 (c) (1), (3).
 

@@ -40,6 +40,7 @@
 **Domestic violence and safety**
 
 - If one side says under oath, in the court papers, that the other side committed domestic violence against them or against a member of either side’s family or household, and proves it is more likely true than not (a “preponderance of the evidence”), the court must consider how that violence affects the child’s best interests. The court must also say on the record how its findings affected its decision. This applies in both Family Court and the Supreme Court (Domestic Relations Law § 240 (1) (a)).^20^
+- A law signed on December 17, 2026, “Kyra’s Law,” adds to these rules. It takes effect about September 13, 2027. When a party makes credible claims about a child’s safety, such as domestic violence, the court must hold a prompt hearing. The court must start from the view that a parent who poses a substantial risk to the child should not have unsupervised time with the child; that parent can try to prove otherwise. The Governor and the Legislature have agreed to technical changes, so some details may change first.^20a^
 - The court can make temporary custody and visitation orders while the case goes on. Before it issues any permanent order, or the first temporary order, of custody or visitation, the court must check records that include past child abuse and neglect decisions, warrants, the statewide registry of orders of protection, and the sex offender registry.^21^
 - In a Family Court custody or visitation case, the court can also issue a temporary order of protection for good cause (see “Orders of Protection”).^22^
 - A survivor of domestic violence can ask to keep their address secret from the other side in the court papers.^23^
@@ -102,6 +103,8 @@ Related Directory Sections: 1.1 Courts, 1.2 Court Services, 2.1 Civil Legal Help
 19\. Family Ct Act § 249 (a); New York Codes, Rules and Regulations, title 22, § 7.2 (d) (2), (3); New York State Unified Court System, Rules of the Chief Judge, Part 7, Law Guardians, available at https://www.nycourts.gov/rules/part-7-law-guardians (last accessed Nov. 19, 2026); Family Ct Act § 251 (a); New York State Unified Court System, Custody and Visitation Hearings, available at https://www.nycourts.gov/help/family-issues-divorce/custody-and-visitation-hearings.
 
 20\. DRL 240 (1) (a); Family Ct Act § 651 (a), (b).
+
+20a\. L. 2026, ch. 480 (S5998-C/A6194-C) (amending DRL 240 and adding DRL 240-e; in effect 270 days after signing), available at https://www.nysenate.gov/legislation/bills/2025/S5998; New York Focus, Kyra’s Law (S5998) (approval memo 27), available at https://nysfocus.com/interactives/2026-veto-watch/bills/S5998/ (last accessed Jan. 2, 2027).
 
 21\. DRL 240 (1) (a-1); Family Ct Act § 651 (e).
 
